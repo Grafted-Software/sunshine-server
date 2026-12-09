@@ -36,7 +36,7 @@ export function issueLine(t: string): string | null {
   const old = /^Thresholds changed from ([\d.]+)\/([\d.]+) to ([\d.]+)\/([\d.]+)$/.exec(t);
   if (old) return sensitivityLine(...(old.slice(1).map(Number) as [number, number, number, number]));
   if (t === "Signed out of Soulair") return "Signed out of Sunshine";
-  return t === "Safari monitoring turned off" || t === "Windows monitoring turned off" || t === "Mac monitoring turned off" || t === APPS_OFF || t === "Signed out of Sunshine" ||
+  return t === "Safari monitoring turned off" || t === "Windows monitoring turned off" || t === "Mac monitoring turned off" || t === "Android monitoring turned off" || t === APPS_OFF || t === "Signed out of Sunshine" ||
     /^(Removed \d+ apps? from blocking|Screen Time access revoked|Sensitivity changed|Device removed|Device re-registered)/.test(t) ? t : null;
 }
 
@@ -90,8 +90,13 @@ export const deletedEmail = (name: string, base: string) =>
 
 /** The device that saw it, when known: a Windows PC's alerts said "Screen share" until Nov 3. */
 type Seen = { source: string; channel?: string; platform?: string | null };
-/** A computer's name for its screen channel (Windows, and Mac from Dec 7); null on a phone. */
-export const computer = (platform?: string | null) => (platform === "windows" ? "Windows" : platform === "macos" ? "Mac" : null);
+/**
+ * The name of an always-on client's screen channel (Windows, Mac from Dec 7, Android from Dec 9); null on an iPhone,
+ * whose screen share stops on its own. Android monitors through an accessibility service that stays on, so turning it
+ * off is deliberate, as on a computer.
+ */
+export const computer = (platform?: string | null) =>
+  platform === "windows" ? "Windows" : platform === "macos" ? "Mac" : platform === "android" ? "Android" : null;
 export const where = (e: Seen) => {
   const pc = computer(e.platform);
   return e.channel === "safari" ? `Safari — ${e.source}` : pc ? `${pc} — ${e.source}` : e.source;

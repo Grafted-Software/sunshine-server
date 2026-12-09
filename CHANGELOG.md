@@ -2,6 +2,13 @@
 
 All dates are 2026. New entries go at the top.
 
+## Android client prep (Dec 9)
+- An Android device's screen off emails partners and goes in the digest, as on Windows and Mac: the Android client
+  monitors through an accessibility service that stays on, so turning it off is deliberate. Its alerts and change lines
+  say "Android".
+- `GET /v1/config?client=android` serves `tuning-android.json`; built-in defaults in `config/tuning-android.example.json`
+  (the Windows fields, without `ocr.*` and `windowCheckSeconds`).
+
 ## Self-hosting page (Dec 9)
 The website has a `/self-host` page: what the server does, why and how to host it with Docker, how Docker differs from
 the Workers build Grafted Software runs, the detection-model limit on a self-hosted server, and a prompt to copy into an
