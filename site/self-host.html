@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Self-host · Run your own Sunshine server</title>
-<meta name="description" content="Sunshine's server is open source. Use the free server Grafted Software runs, or run your own with Docker on your own hardware or behind your own Cloudflare account. Copy a ready-made prompt for your AI agent to set it up.">
+<meta name="description" content="Sunshine's server is open source. Use the free server Grafted Software runs, or run your own with Docker on your own hardware. Copy a ready-made prompt for your AI agent to set it up.">
 <link rel="canonical" href="https://sunshine.graftedsoftware.com/self-host">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -76,19 +76,6 @@
         </ul>
         <p class="opt-foot">Full control, and you open one HTTPS port.</p>
       </div>
-      <div class="card">
-        <span class="chip chip-sharing">Docker</span>
-        <h3>Your hardware, behind your Cloudflare</h3>
-        <ul>
-          <li><strong>Cost:</strong> as on the left, with Cloudflare's free plan</li>
-          <li><strong>Runs on:</strong> the same Docker server</li>
-          <li><strong>Sign-in:</strong> username and password</li>
-          <li><strong>Email:</strong> your Resend API key or your SMTP server</li>
-          <li><strong>Reached at:</strong> your domain through a Cloudflare Tunnel, with no open ports</li>
-          <li><strong>Updates and backups:</strong> yours</li>
-        </ul>
-        <p class="opt-foot">Good for a home connection. Your domain has to be on Cloudflare.</p>
-      </div>
     </div>
   </section>
 
@@ -97,7 +84,7 @@
     <p class="intro">One codebase builds two servers. They store the same things and send the same emails.</p>
     <div class="grid">
       <div class="card"><h3>Docker</h3><p>The self-hosted build. Bun and SQLite in one container, with a username and password sign-in, mail through Resend or SMTP, and data on a Docker volume. Use this one to host Sunshine yourself.</p></div>
-      <div class="card"><h3>Cloudflare Workers (wrangler)</h3><p>The build Grafted Software runs, on Workers, D1, R2 and Queues. It signs in through WorkOS, which the apps use only with Grafted Software's server; at any other address they sign in with a username and password. So for now the apps can't connect to a Worker you deploy yourself. To use your own Cloudflare account, run the Docker server and put a Cloudflare Tunnel in front of it.</p></div>
+      <div class="card"><h3>Cloudflare Workers (wrangler)</h3><p>The build Grafted Software runs, on Workers, D1, R2 and Queues. It signs in through WorkOS, which the apps use only with Grafted Software's server; at any other address they sign in with a username and password. So for now the apps can't connect to a Worker you deploy yourself.</p></div>
     </div>
   </section>
 
@@ -116,13 +103,12 @@
       <li><strong>A computer that stays on</strong> with Docker: a Linux box, NAS, mini PC or cloud VM. Partner emails go out from it every 15 minutes.</li>
       <li><strong>A domain name</strong> for an HTTPS address. Partners open confirm and stop links from their email, so it has to be reachable from the internet.</li>
       <li><strong>A way to send email:</strong> a send-only API key from <a href="https://resend.com">Resend</a> with a domain you verified there, or an SMTP account.</li>
-      <li><strong>A Cloudflare account</strong> with your domain on it, only for the tunnel option.</li>
     </ul>
   </section>
 
   <section id="agent" class="wrap">
     <h2>Set it up with your AI agent</h2>
-    <p class="intro">Copy a prompt and paste it into an AI coding agent that can run commands on your server. It reads the setup guide in the repository, asks you for your domain and email details, and walks through each step with you.</p>
+    <p class="intro">Copy the prompt and paste it into an AI coding agent that can run commands on your server. It reads the setup guide in the repository, asks you for your domain and email details, and walks through each step with you.</p>
     <div class="prompts">
       <div class="card prompt">
         <h3>Docker on your own server</h3>
@@ -151,61 +137,6 @@ Steps:
 9. Tell me how to connect the apps: on the sign-in screen choose "Use a different server", enter my PUBLIC_URL, then "New here? Create an account". The first account created is mine.
 
 Known limit to tell me about: on a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files myself (README step 8, MODEL_DIR). Windows includes its models. Ask whether I want to set that up later; don't do it now.</pre></details>
-      </div>
-      <div class="card prompt">
-        <h3>Docker behind your own Cloudflare</h3>
-        <p>The same server, reached through a Cloudflare Tunnel, so you open no ports at home.</p>
-        <p><button class="btn btn-amber copy" type="button" data-copy="p-tunnel">Copy prompt</button></p>
-        <details><summary>Show the prompt</summary><pre id="p-tunnel">I want to self-host the Sunshine accountability server with Docker on this machine and reach it through a Cloudflare Tunnel on my own Cloudflare account. Please set it up with me step by step.
-
-Source of truth: https://github.com/Grafted-Software/sunshine-server. Clone it and read README.md ("Self-host with Docker"), .env.example and docker-compose.yml before doing anything, and follow them where they differ from this prompt.
-
-What Sunshine server is: it receives label-only alerts from the Sunshine apps (iPhone, iPad, Mac, Windows) and emails the user's accountability partners. The Docker build runs Bun and SQLite in one container, signs users in with a username and password, sends mail through Resend or SMTP, and listens on 127.0.0.1:8092 by default.
-
-Note: the repository also has a Cloudflare Workers build (wrangler.toml), but that's the one Grafted Software runs. It signs in through WorkOS, and the apps only accept a username-and-password server at any address other than Grafted Software's. Don't deploy the Worker; use the Docker server with a tunnel.
-
-Steps:
-1. Check that Docker and Docker Compose are installed, and that this machine stays on. If Docker is missing, tell me how you'd install it and ask before you do.
-2. Clone the repository and copy .env.example to .env.
-3. Ask me for:
-   - the hostname to use on a domain that's on my Cloudflare account (for example sunshine.example.org). PUBLIC_URL is https:// plus that hostname, with no trailing slash.
-   - MAIL_FROM, such as "Sunshine Accountability &lt;reports@example.org&gt;".
-   - how to send mail: a Resend send-only API key (MAIL_FROM must be on a domain verified in Resend), or an SMTP_URL (percent-encode special characters in the user and password).
-   - whether other people should be able to create accounts (OPEN_SIGNUP=1) or only me.
-   Write these into .env with TRUST_PROXY=cloudflare and BIND_ADDR=127.0.0.1. Never print my API key or password back to me or into logs.
-4. Run docker compose up -d --build, and check curl -s http://127.0.0.1:8092/v1/info returns JSON with "mode":"self" and "auth":"local".
-5. Install cloudflared and create a named tunnel (not a quick tunnel): cloudflared tunnel login, cloudflared tunnel create sunshine, cloudflared tunnel route dns sunshine &lt;my hostname&gt;, and a config whose ingress sends that hostname to http://127.0.0.1:8092 with a final http_status:404 rule. Install it as a system service so it starts on boot. A token-based tunnel made in the Cloudflare dashboard (Zero Trust, Networks, Tunnels) is fine too if I prefer.
-6. Verify https://my-hostname/v1/info from outside this machine. Read docker compose logs and the cloudflared logs if it fails.
-7. Backups: the data is one SQLite file on the sunshine-data Docker volume. Set up a daily backup of that volume and show me how to restore it.
-8. Updates: show me how to update later (git pull, then docker compose up -d --build).
-9. Tell me how to connect the apps: on the sign-in screen choose "Use a different server", enter my PUBLIC_URL, then "New here? Create an account". The first account created is mine.
-
-Known limit to tell me about: on a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files myself (README step 8, MODEL_DIR). Windows includes its models. Ask whether I want to set that up later; don't do it now.</pre></details>
-      </div>
-      <div class="card prompt">
-        <h3>Help me choose</h3>
-        <p>Explains the server and every way to run it, asks about your setup, then starts the right one.</p>
-        <p><button class="btn btn-amber copy" type="button" data-copy="p-choose">Copy prompt</button></p>
-        <details><summary>Show the prompt</summary><pre id="p-choose">Help me decide how to host the Sunshine accountability server, then set up the option I choose.
-
-Source of truth: https://github.com/Grafted-Software/sunshine-server (README.md, .env.example, docker-compose.yml, wrangler.toml). Read them before advising me, and trust them over this summary.
-
-What Sunshine is: a free, open-source accountability app for iPhone, iPad, Mac and Windows. Screens are checked on the device and never uploaded. The server receives label-only alerts (time, kind of content, website or app name), emails the user's accountability partners (invitations, urgent alerts, a daily or weekly summary, a note when monitoring is turned off), and keeps an alert only until the summary that reports it, with report counts for 90 days. It also serves the apps their detection settings and, to iPhone, iPad and Mac, extra detection models.
-
-The ways to run it:
-1. Grafted Software's hosted server (sunshine.graftedsoftware.com): free, nothing to set up, sign in with Apple, Google or email, all detection models kept up to date. This is the default in every app.
-2. Docker on my own hardware (home server, NAS, mini PC or cloud VM): Bun and SQLite in one container, username-and-password sign-in, mail through my own Resend API key or SMTP, HTTPS through Caddy or nginx on my domain (TRUST_PROXY=1).
-3. Docker behind my own Cloudflare account: the same container reached through a named Cloudflare Tunnel, so no ports are opened (TRUST_PROXY=cloudflare). My domain must be on Cloudflare.
-4. Testing only: Docker on a LAN or Tailscale address over plain http (BIND_ADDR). Partners can't open the confirm and stop links in their emails unless PUBLIC_URL is reachable from the internet, so this isn't for real use.
-5. The Cloudflare Workers build (wrangler, D1, R2, Queues) is the one Grafted Software runs. It signs in through WorkOS, and the apps only accept a username-and-password server at any address other than Grafted Software's, so the apps can't use a Worker I deploy myself yet.
-
-Things to weigh with me:
-- On a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files (README step 8, MODEL_DIR), so they catch less. Windows includes its models.
-- An account on Grafted Software's server doesn't move to mine; I'd create a new one and invite my partners again.
-- I'd own uptime, backups of the sunshine-data volume, and updates (git pull, then docker compose up -d --build).
-- Mail needs a Resend send-only key with MAIL_FROM on a verified domain, or an SMTP account.
-
-Ask me a few short questions (what hardware I have, whether I have a domain and whether it's on Cloudflare, how I'll send email, who will use the server), recommend one option with the reason, and once I agree, set it up following the README. Ask before installing software or changing the firewall, never print my API keys or passwords, and finish by checking https://my-domain/v1/info returns "auth":"local" and telling me how to connect the apps (sign-in screen, "Use a different server", enter the address, "New here? Create an account").</pre></details>
       </div>
     </div>
     <p class="fine copy-status" role="status" aria-live="polite"></p>

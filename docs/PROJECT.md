@@ -32,7 +32,7 @@ The Sunshine accountability app (called Soulair from Oct to Nov 16; several iden
 - **Rate limits** (`limiter.ts`): keyed on the client IP from the entry point. `TRUST_PROXY` is `0`, `1` or `cloudflare`.
 
 ## The website (Dec 6)
-The managed Worker also serves Sunshine's website from `site/` (static assets, answered before the Worker runs): the landing page at `/`, `/privacy` (the App Store privacy policy URL) `/support` (the support URL) and `/self-host` (hosting options and copyable agent prompts, which follow README "Self-host with Docker": change them together). `/donate` redirects to `DONATE_URL` and `/download/windows` streams the Windows installer from R2 (`src/site.ts`). The privacy policy lists what the server stores, so a change to what a client sends, or to retention, updates `site/privacy.html` in the same work. Never add a file to `site/` named after an API path.
+The managed Worker also serves Sunshine's website from `site/` (static assets, answered before the Worker runs): the landing page at `/`, `/privacy` (the App Store privacy policy URL) `/support` (the support URL) and `/self-host` (hosting options and a copyable agent prompt, which follows README "Self-host with Docker": change them together). `/donate` redirects to `DONATE_URL` and `/download/windows` streams the Windows installer from R2 (`src/site.ts`). The privacy policy lists what the server stores, so a change to what a client sends, or to retention, updates `site/privacy.html` in the same work. Never add a file to `site/` named after an API path.
 
 ## Models for the app (Oct 23)
 
