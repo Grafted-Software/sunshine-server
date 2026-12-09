@@ -241,3 +241,30 @@ html.sda .home .scene [data-depth="50"] { animation: sink-50 linear both; animat
 /* Script fallback: sections rise in once, by a class */
 html.jsm .reveal { opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 html.jsm .reveal.in { opacity: 1; transform: none; }
+
+/* Self-host page */
+.selfhost .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+.selfhost .note { color: var(--muted); max-width: 760px; margin: 20px 0 0; }
+.selfhost .options .card { display: flex; flex-direction: column; gap: 8px; }
+.selfhost .options .chip { margin-left: 0; align-self: flex-start; }
+.selfhost .options ul { margin: 0; padding-left: 18px; color: var(--muted); flex: 1; }
+.selfhost .options li { margin: 4px 0; }
+.selfhost .options li strong { color: var(--ink); }
+.selfhost .grid .card p.opt-foot { color: var(--ink); font-weight: 600; font-size: 15px; }
+.selfhost .needs { max-width: 760px; padding-left: 20px; }
+.selfhost .needs li { margin: 8px 0; }
+.selfhost .prompts { display: grid; gap: 16px; }
+.selfhost .prompt h3 { margin-bottom: 4px; }
+.selfhost .prompt p { margin: 0 0 12px; color: var(--muted); }
+.selfhost .prompt details { border-bottom: 0; padding: 4px 0 0; }
+.selfhost .prompt summary { color: var(--amber-text); font-size: 15px; }
+.selfhost pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0 0; padding: 16px; max-height: 420px; overflow: auto;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  font: 13.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink);
+}
+.selfhost .copy-status { min-height: 1.5em; }
+.selfhost .steps { margin-bottom: 20px; }
+.offscreen { position: fixed; left: -9999px; top: 0; }
+.home .more { margin: 20px 0 0; font-weight: 600; }
+.selfhost #what .grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
