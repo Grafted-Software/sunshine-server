@@ -18,7 +18,8 @@ const Body = z
 
 // Screen sharing on a phone stops on its own (lock, reboot, iOS ending the broadcast), so it's recorded but never
 // emailed. A computer (Windows, Mac) sends screen off only for something deliberate: Quit, uninstall, or on the Mac the
-// Screen Recording permission taken away. That is emailed (Dec 7) and goes in the digest.
+// Screen Recording permission taken away. That is emailed (Dec 7) and goes in the digest. Android (Dec 9) is the same:
+// its accessibility service stays on, so screen off means the user turned the service off.
 const computerLine = (pc: string) => ({ off: `${pc} monitoring turned off`, on: `${pc} monitoring turned on`, what: `turned off ${pc} monitoring` });
 const LINE = {
   screen: { off: "Screen sharing turned off", on: "Screen sharing turned on", what: "turned off screen sharing" },

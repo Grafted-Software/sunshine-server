@@ -78,7 +78,7 @@ To try the Worker locally against a local D1: `cp .dev.vars.example .dev.vars`,
 
 ## Detection tuning
 
-Each client has its own file, so each is tuned separately: `GET /v1/config?client=ios` serves `config/tuning-ios.json` `?client=windows` serves `config/tuning-windows.json`, and `?client=macos` (the Mac client, Dec 7) serves `config/tuning-macos.json`, which starts as a copy of the iOS file because the Mac runs the iOS detector; a client without its own file, and iOS before 1.6.4 (no `client`), get the shared `config/tuning.json` (today a copy of the iOS file). Managed: R2 `soulair-models/config/…`. Self-hosted: `MODEL_DIR/tuning-<client>.json` and `MODEL_DIR/tuning.json`. Start from `config/tuning-ios.example.json` and `config/tuning-windows.example.json`, which hold each client's built-in defaults.
+Each client has its own file, so each is tuned separately: `GET /v1/config?client=ios` serves `config/tuning-ios.json` `?client=windows` serves `config/tuning-windows.json`, and `?client=macos` (the Mac client, Dec 7) serves `config/tuning-macos.json`, which starts as a copy of the iOS file because the Mac runs the iOS detector, and `?client=android` (the Android client, in development from Dec 9) serves `config/tuning-android.json`, which reads the Windows fields because Android runs the Windows client's Rust core (no `ocr.*` or `windowCheckSeconds`: it reads on-screen text through Android's accessibility service); a client without its own file, and iOS before 1.6.4 (no `client`), get the shared `config/tuning.json` (today a copy of the iOS file). Managed: R2 `soulair-models/config/…`. Self-hosted: `MODEL_DIR/tuning-<client>.json` and `MODEL_DIR/tuning.json`. Start from `config/tuning-ios.example.json`, `config/tuning-windows.example.json` and `config/tuning-android.example.json`, which hold each client's built-in defaults.
 
 The iOS app asks once per launch and right after sign-in (and on **Sync now** in its Developer page); the Windows client on its first sync after a start (on a new install, right after sign-in) and then daily. Each applies the JSON on top of its built-in defaults, so tuning changes without a build. Fields share a name and meaning across clients where they apply: both read `version`, `sampleIntervalSeconds`, `episodeWindowSeconds`, `levels` and `keywords`; the table below is iOS's, and Windows' own fields follow it. Design a new field for every client: see "Client parity" in `CLAUDE.md`.
 
@@ -132,7 +132,7 @@ Every field is optional; a missing, out-of-range or misspelt value keeps the app
 | `models[].classes` | the model's labels onto `neutral`, `low`, `medium`, `high` | How its classes count: low is suggestive (at the suggestive weight), medium plus high explicit |
 | `models[].suggestiveWeight` | 0 to 1 | That model's suggestive weight, unless `stage2.suggestiveWeight` is set on the device in Developer |
 
-**Windows fields** (`tuning-windows.json`; built-in defaults in `config/tuning-windows.example.json`). Settings → Developer on a pre-release build overrides each one on that PC.
+**Windows fields** (`tuning-windows.json`; built-in defaults in `config/tuning-windows.example.json`). Settings → Developer on a pre-release build overrides each one on that PC. The Android client reads the same fields from `tuning-android.json`, except `ocr.*` and `windowCheckSeconds`.
 
 | Field | Values (default) | What it sets |
 |---|---|---|

@@ -46,13 +46,13 @@ test("screen sharing off writes a change line and emails nobody", async () => {
   expect(await (await off(t, tok, "safari")).json()).toEqual({ ok: true, emailed: true });
 });
 
-const computerToken = async (t: T, platform: "windows" | "macos") => {
+const computerToken = async (t: T, platform: "windows" | "macos" | "android") => {
   const r = await t.call("POST", "/v1/auth/login", { username: "alex", password: "correct horse battery", device: { platform, name: "Computer" } });
   return ((await r.json()) as { token: string }).token;
 };
 
 test("a computer's screen off is deliberate: partners are emailed and the digest lists it", async () => {
-  for (const [platform, pc] of [["macos", "Mac"], ["windows", "Windows"]] as const) {
+  for (const [platform, pc] of [["macos", "Mac"], ["windows", "Windows"], ["android", "Android"]] as const) {
     const t = setup();
     const tok = await registered(t);
     await withPartner(t, tok);

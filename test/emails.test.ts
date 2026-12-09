@@ -169,6 +169,14 @@ test("a Mac's alert says Mac, not Screen share", () => {
   expect(digest.html).not.toContain("Screen share");
 });
 
+test("an Android phone's alert says Android, not Screen share", () => {
+  const phone = { ...ev, channel: undefined, platform: "android", source: "Chrome" };
+  expect(urgentEmail({ ...common, ...phone, name: "A" }).text).toContain("Where: Android — Chrome");
+  const digest = digestEmail({ ...common, name: "A", freq: "daily", start: at, end: at, events: [phone], issues: [] });
+  expect(digest.html).toContain("Android ·");
+  expect(digest.html).not.toContain("Screen share");
+});
+
 test("an older app's alert reads as before", () => {
   const { urgent, digest } = all("A");
   expect(urgent.text).toContain("What: sexual content");
