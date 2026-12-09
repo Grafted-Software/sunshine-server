@@ -1,0 +1,48 @@
+import type { Context } from "hono";
+import type { Db } from "./db";
+import type { Mail } from "./mail";
+import type { ModelStore } from "./models";
+
+export type Limiter = { limit(key: string): Promise<boolean> };
+
+export type Deps = {
+  db: Db;
+  mail: Mail;
+  now: () => Date;
+  /** Client address for rate limiting. Each entry point decides which headers to trust. */
+  clientIp: (c: Context) => string;
+  mode: "managed" | "self";
+  /** Public base URL, no trailing slash. Used in partner email links. */
+  publicUrl: string;
+  /**
+   * Other host names this server answers on (an old domain kept for apps that still use it), lowercase, no port. A
+   * WorkOS sign-in started on one is sent to `publicUrl` first, so its cookie is on the host the callback returns to.
+   */
+  publicUrlAliases?: string[];
+  version: string;
+  openSignup: boolean;
+  reportRetentionDays: number;
+  /**
+   * Per scheduler run: most digests sent and urgent emails retried. The Worker keeps these small so one cron
+   * invocation stays under the free plan's 50 D1 queries (a digest is about 6; a retry about 4). The rest wait 15 min.
+   */
+  schedulerBudget?: { digests: number; urgentRetries: number };
+  /**
+   * Managed only, optional: when set, the scheduler queues every due digest (user ids) instead of sending up to
+   * `schedulerBudget.digests` itself, and the queue consumer sends them with `sendQueuedDigest`.
+   */
+  digestQueue?: { send(userIds: string[]): Promise<void> };
+  syncLimiter: Limiter;
+  authLimiter: Limiter;
+  /** Self-hosted only. */
+  password?: { hash(p: string): Promise<string>; verify(p: string, h: string): Promise<boolean> };
+  /** Managed only. */
+  workos?: { clientId: string; apiKey: string; appRedirect: string; fetch: typeof fetch };
+  /** Downloadable models for the app (GET /v1/model). Absent: the app keeps its built-in detection. */
+  models?: ModelStore;
+  /** Where the website's Donate button goes (GET /donate). Absent: /donate says giving opens soon. */
+  donateUrl?: string;
+  /** Lowercased emails of the accounts that see Settings → Developer in the app (`DEVELOPER_EMAILS`, comma-separated). */
+  developerEmails?: string[];
+  log: (line: Record<string, unknown>) => void;
+};

@@ -1,0 +1,7 @@
+Sunshine server
+Copyright 2026 Grafted Software
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+"Sunshine" and the Sunshine icon are trademarks of Grafted Software; see TRADEMARKS.md.
+
+Its dependencies (Hono, Zod, Nodemailer) keep their own licenses; see package.json and bun.lock.

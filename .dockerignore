@@ -1,0 +1,7 @@
+.env
+node_modules
+.git
+.superpowers
+*.db*
+.dev.vars
+.wrangler

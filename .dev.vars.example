@@ -1,0 +1,5 @@
+RESEND_API_KEY=re_test
+WORKOS_CLIENT_ID=client_test
+WORKOS_API_KEY=sk_test
+PUBLIC_URL=http://localhost:8788
+MAIL_FROM=Sunshine Accountability <reports@example.org>

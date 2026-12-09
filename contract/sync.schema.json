@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "heartbeat": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "sharing": {
+          "type": "boolean"
+        },
+        "os": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "app_version": {
+          "type": "string",
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "at",
+        "sharing",
+        "os",
+        "app_version"
+      ],
+      "additionalProperties": false
+    },
+    "safari_seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "events": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "sexual",
+              "test"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "digest",
+              "urgent"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "screen",
+              "safari"
+            ]
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "suggestive",
+              "nudity_check",
+              "keyword",
+              "test"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[a-z0-9 *_-]+$"
+          },
+          "found": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "page_text",
+              "address",
+              "search",
+              "screen",
+              "screen_text",
+              "window_title"
+            ]
+          },
+          "looks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "agreement": {
+            "type": "string",
+            "enum": [
+              "two_models",
+              "one_model"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "source",
+          "category",
+          "score",
+          "tier"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "events"
+  ],
+  "additionalProperties": false
+}

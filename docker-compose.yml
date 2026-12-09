@@ -1,0 +1,17 @@
+services:
+  sunshine:
+    build: .
+    container_name: sunshine-server
+    init: true
+    restart: unless-stopped
+    ports:
+      # Default localhost-only. Set BIND_ADDR to a LAN or Tailscale address to reach it without a proxy.
+      - "${BIND_ADDR:-127.0.0.1}:8092:8080"
+    env_file: .env
+    volumes:
+      - sunshine-data:/data
+      # Optional downloadable models (MODEL_DIR=/data/models in .env): manifest.json plus the bundle it names.
+      # - ./models:/data/models:ro
+
+volumes:
+  sunshine-data:

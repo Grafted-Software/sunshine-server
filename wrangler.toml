@@ -1,0 +1,82 @@
+name = "soulair-server"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+# PUBLIC_URL, MAIL_FROM and the secrets are set in the Cloudflare dashboard; keep them on deploy.
+keep_vars = true
+# Serves the managed API on its custom domain (the graftedsoftware.com zone must be on this Cloudflare account).
+# sunshine.graftedsoftware.com is the address from Nov 16. soulair.graftedsoftware.com stays for good: older apps sync on it,
+# and emails sent before the move carry their stop, confirm and logo links on it.
+routes = [
+  { pattern = "sunshine.graftedsoftware.com", custom_domain = true },
+  { pattern = "soulair.graftedsoftware.com", custom_domain = true },
+]
+
+# The website (site/): the landing page, /privacy and /support. Static files are served before the Worker runs, so
+# only a path that is a file in site/ is answered from there; /v1/*, /p/*, /safari-check, /donate and the rest reach
+# the Worker as before. A file must never be named after an API path.
+[assets]
+directory = "./site"
+
+[observability]
+enabled = true
+
+# Invocation logs record full request URLs, which carry partner tokens and ?code=.
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soulair"
+# Human step: replace with the id printed by `bunx wrangler d1 create sunshine`.
+database_id = "286b7ab9-c622-4c97-999a-6c8e86c1f548"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Due digests go through a queue so one cron run isn't capped at 4. Human step before the first deploy with this:
+# `bunx wrangler queues create soulair-digests`. Serial (max_concurrency = 1) so a user queued twice is sent once.
+[[queues.producers]]
+queue = "soulair-digests"
+binding = "DIGEST_QUEUE"
+
+[[queues.consumers]]
+queue = "soulair-digests"
+max_batch_size = 5
+max_batch_timeout = 5
+max_retries = 3
+max_concurrency = 1
+
+# Downloadable models for the app: models/manifest.json and the bundles it names
+# (built with the app repo's scripts/pack-model.py, uploaded with `wrangler r2 object put`).
+[[r2_buckets]]
+binding = "MODELS"
+bucket_name = "soulair-models"
+
+[[ratelimits]]
+name = "SYNC_LIMIT"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "AUTH_LIMIT"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[vars]
+APP_REDIRECT = "sunshine://auth"
+# Old host names: a WorkOS sign-in started on one is sent to PUBLIC_URL first (src/auth-workos.ts).
+PUBLIC_URL_ALIASES = "soulair.graftedsoftware.com"
+# The website's Donate button (GET /donate redirects here). Empty: /donate says online giving opens soon.
+DONATE_URL = "https://donate.stripe.com/9B67sKfQbf0Od9F4jbao800"
+
+# Workers Builds runs `wrangler preview`, which fails without a `previews` block.
+# Left empty on purpose: Previews get no D1, R2, queue or rate-limit bindings, so a
+# branch Preview can never touch the production database, models bucket or digest queue.
+# Production deploys (`wrangler deploy`) ignore this block.
+[previews]

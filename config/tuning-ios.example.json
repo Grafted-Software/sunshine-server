@@ -1,0 +1,107 @@
+{
+  "version": "2026-12-07.1 ios built-in defaults",
+  "stage2": {
+    "mode": "always",
+    "model": "freepik",
+    "twoCrops": false,
+    "neuralEngineOnly": false,
+    "suggestiveWeight": 0,
+    "neutralOverrules": true,
+    "neutralOverrulesFrom": 0.95,
+    "explicitMarqoFloor": 0.15,
+    "urgentNeedsBoth": true,
+    "lowCounts": false,
+    "skipUnderFloor": true
+  },
+  "stage1": {
+    "crops": "tiles",
+    "fineGrid": false,
+    "soulairVision": true,
+    "nsfwModel": false,
+    "sensitive": true,
+    "explicit": "marqo",
+    "swimsuitLabelSupport": 0.2,
+    "neuralEngineOnly": false
+  },
+  "safari": {
+    "tiles": true,
+    "nsfwModel": false,
+    "sensitive": true,
+    "soulairVision": true,
+    "explicit": "marqo",
+    "closerLook": true,
+    "closerLookGate": 0.15,
+    "closerLookLogUnder": false,
+    "reportedImageDays": 7,
+    "urgentNeedsBoth": true,
+    "closerLookGateWhole": true,
+    "closerLookUnits": "cpu",
+    "closerLookRelease": false,
+    "labelSupportWhole": true,
+    "addOnWhole": true,
+    "neutralOverrules": true,
+    "neutralOverrulesFrom": 0.95
+  },
+  "sampleIntervalSeconds": 5,
+  "stillRecheckSeconds": 10,
+  "urgentNeedsTwoCaptures": true,
+  "reviewNeedsTwoCaptures": true,
+  "nextCaptureConfirms": true,
+  "episodeWindowSeconds": 120,
+  "levels": {
+    "low": {
+      "digest": 0.75,
+      "urgent": 0.95
+    },
+    "medium": {
+      "digest": 0.6,
+      "urgent": 0.9,
+      "suggestiveDigest": 0.2,
+      "suggestiveUrgent": 0.35,
+      "soulairVisionDigest": 0.6,
+      "soulairVisionUrgent": 0.8
+    },
+    "high": {
+      "digest": 0.6,
+      "urgent": 0.8,
+      "suggestiveDigest": 0.1,
+      "suggestiveUrgent": 0.25,
+      "soulairVisionDigest": 0.6,
+      "soulairVisionUrgent": 0.8,
+      "soulairVisionRevealingDigest": 0.75,
+      "soulairVisionRevealingUrgent": 0.9
+    }
+  },
+  "keywords": {
+    "explicit": ["porn*", "nsfw", "hentai", "onlyfans", "camgirl*", "nudes", "xxx video*", "xxx movie*", "xxx pic*", "xxx photo*", "xxx cam*", "xxx tube*", "xxx sex", "free xxx"],
+    "context": ["sex video*", "sex tape*", "sex cam*", "sex chat*", "sex movie*", "sex clip*", "sex pic*", "sex photo*", "sex stor*", "sex dating", "sex doll*", "free sex", "live sex", "hot sex", "amateur sex", "nude photo*", "nude pic*", "nude video*", "nude selfie*", "nude girl*", "nude wom*", "nude model*", "nude beach*", "nude scene*", "naked girl*", "naked wom*", "naked photo*", "naked pic*", "naked video*", "naked selfie*", "naked cam*", "escort service*", "escort agenc*", "escort girl*", "female escort*", "male escort*", "independent escort*", "escorts near", "escort near"],
+    "needSupport": true
+  },
+  "models": [
+    {
+      "id": "freepik",
+      "name": "FreepikNSFW",
+      "slot": "stage2",
+      "title": "Freepik",
+      "classes": {
+        "neutral": "neutral",
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      }
+    },
+    {
+      "id": "mobilenet",
+      "name": "MobileNetNSFW",
+      "slot": "mobilenet",
+      "title": "MobileNet",
+      "classes": {
+        "neutral": "neutral",
+        "drawings": "neutral",
+        "sexy": "low",
+        "porn": "high",
+        "hentai": "high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.env
+*.key
+*.crt
+__pycache__/
+*.pyc
+.superpowers/
+node_modules/
+.dev.vars
+.wrangler/
+*.db
+*.db-*
