@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sunshine: free, private accountability for iPhone, iPad, Mac and Windows</title>
-<meta name="description" content="Sunshine is a free accountability app from a Christian ministry. It checks for sexual content on your own device and emails your accountability partners. Screenshots never leave your phone.">
+<meta name="description" content="Sunshine is a free, open-source accountability app from a Christian ministry, for iPhone, iPad, Mac and Windows. It checks for sexual content on your own device and emails your accountability partners. Screenshots never leave your device.">
 <link rel="canonical" href="https://sunshine.graftedsoftware.com/">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#17152F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sunshine: let the light in">
-<meta property="og:description" content="Free, private accountability for iPhone, iPad, Mac and Windows. Checked on your device, with automatic email notifications to accountability partners.">
+<meta property="og:description" content="Free, open-source accountability for iPhone, iPad, Mac and Windows. Checked on your device, with automatic email notifications to accountability partners.">
 <meta property="og:url" content="https://sunshine.graftedsoftware.com/">
 <meta property="og:image" content="https://sunshine.graftedsoftware.com/icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/styles.css?v=52">
+<link rel="stylesheet" href="/styles.css?v=53">
 <script src="/platform.js"></script>
-<script src="/home.js?v=52"></script>
+<script src="/home.js?v=53"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +28,7 @@
   "image": "https://sunshine.graftedsoftware.com/icon.png",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "iOS 27, iPadOS 27, macOS 15, Windows 10, Windows 11",
-  "description": "A free accountability app from a Christian ministry. It looks for sexual content on the user's own device and emails their accountability partners. Screenshots and page content never leave the device.",
+  "description": "A free, open-source accountability app from a Christian ministry. It looks for sexual content on the user's own device and emails their accountability partners. Screenshots and page content never leave the device.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "publisher": { "@type": "Organization", "name": "Grafted Software", "url": "https://graftedsoftware.com/" }
 }
@@ -48,13 +48,14 @@
       <a class="keep" href="/pricing">Pricing</a>
       <a href="#donate">Donate</a>
       <a class="keep" href="/support">Support</a>
+      <a class="keep gh" href="https://github.com/Grafted-Software/sunshine-app" aria-label="Sunshine on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
     </nav>
   </div>
   <div class="wrap hero-body">
     <img src="/icon.png" alt="Sunshine app icon" width="112" height="112">
     <h1 class="wordmark">sunshine</h1>
     <p class="tagline">let the light in</p>
-    <p class="lede">Free accountability for iPhone, iPad, Mac and Windows. Sunshine checks for explicit content on your device, with automatic email notifications to accountability partners.</p>
+    <p class="lede">Free, open-source accountability for iPhone, iPad, Mac and Windows. Sunshine checks for explicit content on your device, with automatic email notifications to accountability partners.</p>
     <!-- data-for buttons: platform.js marks <html data-platform>, and styles.css shows only that one, with links to
          the others below it. Without a match (Android, Linux, no script) every button shows. -->
     <div class="ctas">
@@ -68,53 +69,86 @@
 </header>
 
 <main id="main">
+  <section id="mission" class="wrap">
+    <div class="panel reveal">
+      <h2>Let the light in</h2>
+      <p class="intro">Sunshine is a free ministry from Grafted Software for Christians who want to leave pornography behind. It brings what happens on your screens into the light, with the people you choose to walk with.</p>
+      <blockquote class="verse">
+        <p>&ldquo;But he that doeth truth cometh to the light, that his deeds may be made manifest, that they are wrought in God.&rdquo;</p>
+        <cite>John 3:21 (KJV)</cite>
+      </blockquote>
+      <div class="grid">
+        <div class="card"><h3>Free for everyone</h3><p>No price should keep anyone from help. No subscription, no fee per device, no ads. Donations pay for the servers and email.</p></div>
+        <div class="card"><h3>People, not a dashboard</h3><p>Sunshine doesn't replace a friend, a pastor or a spouse. It gives them an honest picture so the conversation can happen.</p></div>
+        <div class="card"><h3>Private by design</h3><p>What you see stays on your device. Partners get a short alert, never a picture.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="how" class="wrap">
     <div class="panel reveal">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><span class="dot" aria-hidden="true">1</span><div>
-        <h3>What we check</h3>
-        <p>Web browsing is always monitored by Sunshine <span class="chip chip-always">Always</span></p>
-        <p>Content in other apps is monitored when you start a screen share with Sunshine <span class="chip chip-sharing">Sharing</span></p>
-      </div></li>
-      <li><span class="dot" aria-hidden="true">2</span><div>
-        <h3>Checked on your phone</h3>
-        <p>Everything is processed on your device</p>
-      </div></li>
-      <li><span class="dot" aria-hidden="true">3</span><div>
-        <h3>What gets sent</h3>
-        <p>If something is caught: only the time, the kind of content, and the website or app name (when known) go to our server</p>
-      </div></li>
-      <li><span class="dot" aria-hidden="true">4</span><div>
-        <h3>Your partners hear about it</h3>
-        <p>Your accountability partners are emailed right away for anything serious, and get a regular summary</p>
-      </div></li>
-    </ol>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="dot" aria-hidden="true">1</span><div>
+          <h3>What Sunshine checks</h3>
+          <p>On a Mac or Windows PC: every display, all the time.</p>
+          <p>On iPhone and iPad: Safari is always checked <span class="chip chip-always">Always</span> and other apps while you share your screen with Sunshine <span class="chip chip-sharing">Sharing</span></p>
+        </div></li>
+        <li><span class="dot" aria-hidden="true">2</span><div>
+          <h3>Checked on your device</h3>
+          <p>Screens, pages and pictures are checked on the device itself and never uploaded.</p>
+        </div></li>
+        <li><span class="dot" aria-hidden="true">3</span><div>
+          <h3>Only an alert is sent</h3>
+          <p>The time, the kind of content, and the website or app name when known. Never a picture.</p>
+        </div></li>
+        <li><span class="dot" aria-hidden="true">4</span><div>
+          <h3>Your partners are told</h3>
+          <p>An email right away for anything serious, and a daily or weekly summary.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <div class="panel reveal">
+      <h2>What Sunshine does</h2>
+      <div class="grid">
+        <div class="card"><h3>Every screen you use</h3><p>iPhone, iPad, Mac and Windows on one account, with the same sensitivity levels and the same partners.</p></div>
+        <div class="card"><h3>Safari, always on</h3><p>Pages, pictures and videos are checked as they come on screen, in Private Browsing too. On iPhone, iPad and Mac.</p></div>
+        <div class="card"><h3>A warning in the moment</h3><p>When something serious appears, Sunshine says &ldquo;Get this content off your screen&rdquo; right away.</p></div>
+        <div class="card"><h3>Apps stay locked</h3><p>On iPhone and iPad, the apps you pick stay blocked through Screen Time unless you're sharing your screen with Sunshine.</p></div>
+        <div class="card"><h3>Sensitivity you choose</h3><p>Choose how strict Sunshine is. Mark a mistake as a false alarm, and your partners see that too.</p></div>
+        <div class="card"><h3>Partners know when it's off</h3><p>Turning monitoring off, signing out or removing blocked apps emails your partners right away.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="privacy" class="wrap">
     <div class="panel reveal">
-    <h2>Privacy</h2>
-    <p class="statement">Sunshine sends a short label to the server, never a picture.</p>
-    <div class="grid">
-      <div class="card"><h3>Stays on your device</h3><p>Screenshots, screen images, page text, images and full web addresses are checked on the device and never sent anywhere.</p></div>
-      <div class="card"><h3>What is sent</h3><p>When something is caught, the server gets the time, the kind of content and the website or app name, if known.</p></div>
-      <div class="card"><h3>No ads, no tracking</h3><p>No advertising, no analytics and no selling of data. Delete your account in the app at any time and everything goes with it.</p></div>
-    </div>
-    <p><a href="/privacy">Read the privacy policy</a></p>
+      <h2>Privacy</h2>
+      <p class="statement">Your screen never leaves your device. Your partners get an alert, never a picture.</p>
+      <div class="grid">
+        <div class="card"><h3>Stays on your device</h3><p>Screens, page text, pictures, videos and full web addresses are checked on the device and never sent anywhere.</p></div>
+        <div class="card"><h3>No ads, no tracking</h3><p>No advertising, no analytics and no selling of data.</p></div>
+        <div class="card"><h3>Delete it all</h3><p>Delete your account in the app at any time. Everything on the server goes with it, and your partners are told.</p></div>
+        <div class="card"><h3>Open source</h3><p>Sunshine's code is public, so anyone can check what it does and what it sends.</p></div>
+      </div>
+      <p><a href="/privacy">Read the privacy policy</a></p>
     </div>
   </section>
 
   <section id="partners" class="wrap">
     <div class="panel reveal">
-    <h2>For accountability partners</h2>
-    <div class="grid">
-      <div class="card"><h3>Partners confirm first</h3><p>A partner confirms by email before getting any reports, and every email has a link to stop.</p></div>
-      <div class="card"><h3>Immediate emails</h3><p>Partners are emailed as soon as serious content is caught.</p></div>
-      <div class="card"><h3>Daily or weekly summary</h3><p>A summary of everything caught, including any time monitoring was off.</p></div>
-      <div class="card"><h3>Turning it off</h3><p>Partners are emailed when monitoring is turned off, blocked apps are removed, or the account is deleted.</p></div>
-    </div>
+      <h2>For accountability partners</h2>
+      <p class="statement">Partners don't need the app or an account. Everything comes by email.</p>
+      <div class="grid">
+        <div class="card"><h3>They say yes first</h3><p>A partner confirms by email before any report is sent, and every email has a link to stop.</p></div>
+        <div class="card"><h3>Right away for anything serious</h3><p>An email as soon as serious content is caught, on any of your devices.</p></div>
+        <div class="card"><h3>A daily or weekly summary</h3><p>Everything caught, which devices were checked, and any time monitoring was off.</p></div>
+        <div class="card"><h3>Told when protection stops</h3><p>Monitoring turned off, signing out, blocked apps removed, or the account deleted.</p></div>
+        <div class="card"><h3>False alarms are marked</h3><p>When you mark an alert as a false alarm, your partners can see it was a mistake.</p></div>
+      </div>
     </div>
   </section>
 
@@ -157,7 +191,8 @@
     <details><summary>Does Sunshine see my photos or screenshots?</summary><p>Only your own device does. Screens, pages and images are checked on the device and are never uploaded. Only a label (the time, the kind of content and the website or app name, if known) is sent so your partners can be told.</p></details>
     <details><summary>What do my accountability partners receive?</summary><p>An email right away for anything serious, a daily or weekly summary, and a note when monitoring is turned off. They never see pictures or page content.</p></details>
     <details><summary>How does Sunshine check other apps on iPhone?</summary><p>Safari is always checked through Sunshine's Safari extension. Other apps are checked while you share your screen with Sunshine, and the apps you choose stay blocked through Screen Time whenever you aren't sharing.</p></details>
-    <details><summary>Which devices does it work on?</summary><p>iPhone and iPad with iOS or iPadOS 27, Macs with macOS 15 or later (beta), and Windows 10 and 11 (beta).</p></details>
+    <details><summary>Is Sunshine open source?</summary><p>Yes. The <a href="https://github.com/Grafted-Software/sunshine-app">app</a> and the <a href="https://github.com/Grafted-Software/sunshine-server">server</a> are on GitHub under the Apache 2.0 license.</p></details>
+      <details><summary>Which devices does it work on?</summary><p>iPhone and iPad with iOS or iPadOS 27, Macs with macOS 15 or later (beta), and Windows 10 and 11 (beta).</p></details>
     <details><summary>Can a partner stop getting emails?</summary><p>Yes. Every email has a link to stop receiving them.</p></details>
     <details><summary>How do I delete my account?</summary><p>In the app, go to Settings and choose Delete account. Your account and everything stored with it is erased, and your partners are told the account was deleted.</p></details>
     <p>More help is on the <a href="/support">support page</a>.</p>

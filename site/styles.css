@@ -31,6 +31,8 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .top nav { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
 .top nav a { color: inherit; text-decoration: none; }
 .top nav a:hover { color: var(--amber-text); }
+.top nav a.gh { display: inline-flex; align-items: center; gap: 6px; }
+.top nav a.gh svg { flex: none; }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
 .hero .top, .hero .top a { color: #fff; }
@@ -110,6 +112,7 @@ details p { margin: 10px 0 0; color: var(--muted); }
 @media (max-width: 640px) {
   .top nav { gap: 14px; font-size: 14px; }
   .top nav a:not(.keep) { display: none; }
+  .top nav a.gh span { display: none; }
   .brand span { display: none; }
   .doc h1 { font-size: 30px; }
   .doc table, .doc tbody, .doc tr, .doc td, .doc th { display: block; }
@@ -202,6 +205,10 @@ html.motion .home .hero-body { will-change: transform, opacity; }
 }
 .home .panel h2 { font-size: clamp(30px, 4.4vw, 44px); letter-spacing: -0.02em; }
 .home .panel .card { box-shadow: none; }
+.home .intro { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; margin: 0 0 24px; max-width: 760px; }
+.home .verse { margin: 0 0 28px; padding: 0 0 0 18px; border-left: 3px solid var(--amber); max-width: 720px; }
+.home .verse p { margin: 0 0 6px; font-family: ui-serif, Georgia, serif; font-style: italic; font-size: 19px; }
+.home .verse cite { font-style: normal; font-size: 14px; color: var(--muted); }
 .home .statement { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 760px; }
 .home .donate .card { max-width: none; }
 
