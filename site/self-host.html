@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Self-host · Run your own Sunshine server</title>
+<meta name="description" content="Sunshine's server is open source. Use the free server Grafted Software runs, or run your own with Docker on your own hardware or behind your own Cloudflare account. Copy a ready-made prompt for your AI agent to set it up.">
+<link rel="canonical" href="https://sunshine.graftedsoftware.com/self-host">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=54">
+<script src="/self-host.js" defer></script>
+</head>
+<body>
+<div class="wrap top">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="36" height="36">Sunshine</a>
+  <nav aria-label="Main"><a href="/">Home</a><a class="keep" href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a class="keep" href="/support">Support</a><a href="/donate">Donate</a><a class="keep gh" href="https://github.com/Grafted-Software/sunshine-server" aria-label="Sunshine server on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></nav>
+</div>
+
+<main class="selfhost">
+  <div class="wrap price-hero">
+    <h1>Host Sunshine yourself</h1>
+    <p>Sunshine's server is open source. Use the free server Grafted Software runs, or run your own with Docker on hardware you control.</p>
+    <p class="hero-btns"><a class="btn btn-amber" href="https://github.com/Grafted-Software/sunshine-server">Sunshine server on GitHub</a> <a class="btn btn-outline" href="#agent">Set it up with an AI agent</a></p>
+  </div>
+
+  <section id="what" class="wrap">
+    <h2>What the server does</h2>
+    <p class="intro">The apps check your screen on your own device. The server is what connects them to your accountability partners.</p>
+    <div class="grid">
+      <div class="card"><h3>Receives alerts</h3><p>The time, the kind of content and the website or app name. Never a picture, page text or full web address.</p></div>
+      <div class="card"><h3>Emails your partners</h3><p>Invitations, an email right away for anything serious, a daily or weekly summary, and a note when monitoring is turned off.</p></div>
+      <div class="card"><h3>Keeps very little</h3><p>An alert is kept only until the summary that reports it is sent. Report counts are kept for 90 days.</p></div>
+      <div class="card"><h3>Accounts and devices</h3><p>Sign-in, your devices, your settings and partners, and deleting your account with everything in it.</p></div>
+      <div class="card"><h3>Detection updates</h3><p>Serves the apps their detection settings, and on iPhone, iPad and Mac the extra detection models they download.</p></div>
+    </div>
+  </section>
+
+  <section id="why" class="wrap">
+    <h2>Why host it yourself</h2>
+    <div class="grid">
+      <div class="card"><h3>Your data, your machine</h3><p>Your account, alerts and partner list live in one SQLite file on a computer you control.</p></div>
+      <div class="card"><h3>Your own email address</h3><p>Partner emails come from your domain, sent through your own Resend account or mail server.</p></div>
+      <div class="card"><h3>One server for your group</h3><p>A church, a men's group or a family can run one server for its people.</p></div>
+      <div class="card"><h3>Run the code you read</h3><p>The server is Apache 2.0. What runs on your machine is the code on GitHub.</p></div>
+    </div>
+    <p class="note">Most people don't need to. Grafted Software's server is free, needs no setup, and gets new detection models as they ship. When you host it, uptime, backups and updates are yours.</p>
+  </section>
+
+  <section id="compare" class="wrap">
+    <h2>Your options</h2>
+    <div class="grid options">
+      <div class="card">
+        <span class="chip chip-always">Default</span>
+        <h3>Hosted by Grafted Software</h3>
+        <ul>
+          <li><strong>Cost:</strong> free</li>
+          <li><strong>Runs on:</strong> Cloudflare Workers and D1</li>
+          <li><strong>Sign-in:</strong> Apple, Google or an email address</li>
+          <li><strong>Email:</strong> sent for you</li>
+          <li><strong>Detection models:</strong> all of them, kept up to date</li>
+          <li><strong>Updates and backups:</strong> handled for you</li>
+        </ul>
+        <p class="opt-foot">Nothing to set up. Download the app and sign in.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-sharing">Docker</span>
+        <h3>Your own hardware</h3>
+        <ul>
+          <li><strong>Cost:</strong> your machine, a domain and a mail service</li>
+          <li><strong>Runs on:</strong> Docker (Bun and SQLite) on a home server, NAS, mini PC or cloud VM</li>
+          <li><strong>Sign-in:</strong> username and password</li>
+          <li><strong>Email:</strong> your Resend API key or your SMTP server</li>
+          <li><strong>Reached at:</strong> your domain over HTTPS, through Caddy or nginx</li>
+          <li><strong>Updates and backups:</strong> yours</li>
+        </ul>
+        <p class="opt-foot">Full control, and you open one HTTPS port.</p>
+      </div>
+      <div class="card">
+        <span class="chip chip-sharing">Docker</span>
+        <h3>Your hardware, behind your Cloudflare</h3>
+        <ul>
+          <li><strong>Cost:</strong> as on the left, with Cloudflare's free plan</li>
+          <li><strong>Runs on:</strong> the same Docker server</li>
+          <li><strong>Sign-in:</strong> username and password</li>
+          <li><strong>Email:</strong> your Resend API key or your SMTP server</li>
+          <li><strong>Reached at:</strong> your domain through a Cloudflare Tunnel, with no open ports</li>
+          <li><strong>Updates and backups:</strong> yours</li>
+        </ul>
+        <p class="opt-foot">Good for a home connection. Your domain has to be on Cloudflare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="builds" class="wrap">
+    <h2>Docker or Cloudflare Workers?</h2>
+    <p class="intro">One codebase builds two servers. They store the same things and send the same emails.</p>
+    <div class="grid">
+      <div class="card"><h3>Docker</h3><p>The self-hosted build. Bun and SQLite in one container, with a username and password sign-in, mail through Resend or SMTP, and data on a Docker volume. Use this one to host Sunshine yourself.</p></div>
+      <div class="card"><h3>Cloudflare Workers (wrangler)</h3><p>The build Grafted Software runs, on Workers, D1, R2 and Queues. It signs in through WorkOS, which the apps use only with Grafted Software's server; at any other address they sign in with a username and password. So for now the apps can't connect to a Worker you deploy yourself. To use your own Cloudflare account, run the Docker server and put a Cloudflare Tunnel in front of it.</p></div>
+    </div>
+  </section>
+
+  <section id="models" class="wrap">
+    <h2>Detection on your own server</h2>
+    <div class="grid">
+      <div class="card"><h3>iPhone, iPad and Mac</h3><p>These apps download extra detection models from the server they sign in to. A self-hosted server doesn't have them unless you build and host the model files yourself. Without them, the apps use their built-in model and Apple's checks, which catch less.</p></div>
+      <div class="card"><h3>Windows</h3><p>The installer includes its models, so Windows detects the same on any server.</p></div>
+      <div class="card"><h3>Settings</h3><p>Without tuning files on your server, every app uses its built-in detection settings. You can add your own.</p></div>
+    </div>
+  </section>
+
+  <section id="need" class="wrap">
+    <h2>What you need</h2>
+    <ul class="needs">
+      <li><strong>A computer that stays on</strong> with Docker: a Linux box, NAS, mini PC or cloud VM. Partner emails go out from it every 15 minutes.</li>
+      <li><strong>A domain name</strong> for an HTTPS address. Partners open confirm and stop links from their email, so it has to be reachable from the internet.</li>
+      <li><strong>A way to send email:</strong> a send-only API key from <a href="https://resend.com">Resend</a> with a domain you verified there, or an SMTP account.</li>
+      <li><strong>A Cloudflare account</strong> with your domain on it, only for the tunnel option.</li>
+    </ul>
+  </section>
+
+  <section id="agent" class="wrap">
+    <h2>Set it up with your AI agent</h2>
+    <p class="intro">Copy a prompt and paste it into an AI coding agent that can run commands on your server. It reads the setup guide in the repository, asks you for your domain and email details, and walks through each step with you.</p>
+    <div class="prompts">
+      <div class="card prompt">
+        <h3>Docker on your own server</h3>
+        <p>Sets up the Docker server with HTTPS through Caddy, email, backups and a first check.</p>
+        <p><button class="btn btn-amber copy" type="button" data-copy="p-docker">Copy prompt</button></p>
+        <details><summary>Show the prompt</summary><pre id="p-docker">I want to self-host the Sunshine accountability server with Docker on this machine. Please set it up with me step by step.
+
+Source of truth: https://github.com/Grafted-Software/sunshine-server. Clone it and read README.md ("Self-host with Docker"), .env.example and docker-compose.yml before doing anything, and follow them where they differ from this prompt.
+
+What Sunshine server is: it receives label-only alerts from the Sunshine apps (iPhone, iPad, Mac, Windows) and emails the user's accountability partners. The Docker build runs Bun and SQLite in one container, signs users in with a username and password, sends mail through Resend or SMTP, and listens on 127.0.0.1:8092 by default.
+
+Steps:
+1. Check that Docker and Docker Compose are installed, and that this machine stays on. If Docker is missing, tell me how you'd install it and ask before you do.
+2. Clone the repository and copy .env.example to .env.
+3. Ask me for:
+   - my domain for the server (for example sunshine.example.org). PUBLIC_URL must be public HTTPS, because partners open confirm and stop links from their email.
+   - MAIL_FROM, such as "Sunshine Accountability &lt;reports@example.org&gt;".
+   - how to send mail: a Resend send-only API key (MAIL_FROM must be on a domain verified in Resend), or an SMTP_URL (percent-encode special characters in the user and password).
+   - whether other people should be able to create accounts (OPEN_SIGNUP=1) or only me.
+   Write these into .env. Never print my API key or password back to me or into logs.
+4. Put HTTPS in front with Caddy: a site block for my domain with reverse_proxy 127.0.0.1:8092. Set TRUST_PROXY=1 and keep BIND_ADDR=127.0.0.1. Check that my domain's DNS points at this machine and that ports 80 and 443 reach it, and ask me before changing the firewall or router.
+5. Run docker compose up -d --build.
+6. Verify: curl -s http://127.0.0.1:8092/v1/info should return JSON with "mode":"self" and "auth":"local", then the same through https://my-domain/v1/info. Read docker compose logs if either fails.
+7. Backups: the data is one SQLite file on the sunshine-data Docker volume. Set up a daily backup of that volume and show me how to restore it.
+8. Updates: show me how to update later (git pull, then docker compose up -d --build).
+9. Tell me how to connect the apps: on the sign-in screen choose "Use a different server", enter my PUBLIC_URL, then "New here? Create an account". The first account created is mine.
+
+Known limit to tell me about: on a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files myself (README step 8, MODEL_DIR). Windows includes its models. Ask whether I want to set that up later; don't do it now.</pre></details>
+      </div>
+      <div class="card prompt">
+        <h3>Docker behind your own Cloudflare</h3>
+        <p>The same server, reached through a Cloudflare Tunnel, so you open no ports at home.</p>
+        <p><button class="btn btn-amber copy" type="button" data-copy="p-tunnel">Copy prompt</button></p>
+        <details><summary>Show the prompt</summary><pre id="p-tunnel">I want to self-host the Sunshine accountability server with Docker on this machine and reach it through a Cloudflare Tunnel on my own Cloudflare account. Please set it up with me step by step.
+
+Source of truth: https://github.com/Grafted-Software/sunshine-server. Clone it and read README.md ("Self-host with Docker"), .env.example and docker-compose.yml before doing anything, and follow them where they differ from this prompt.
+
+What Sunshine server is: it receives label-only alerts from the Sunshine apps (iPhone, iPad, Mac, Windows) and emails the user's accountability partners. The Docker build runs Bun and SQLite in one container, signs users in with a username and password, sends mail through Resend or SMTP, and listens on 127.0.0.1:8092 by default.
+
+Note: the repository also has a Cloudflare Workers build (wrangler.toml), but that's the one Grafted Software runs. It signs in through WorkOS, and the apps only accept a username-and-password server at any address other than Grafted Software's. Don't deploy the Worker; use the Docker server with a tunnel.
+
+Steps:
+1. Check that Docker and Docker Compose are installed, and that this machine stays on. If Docker is missing, tell me how you'd install it and ask before you do.
+2. Clone the repository and copy .env.example to .env.
+3. Ask me for:
+   - the hostname to use on a domain that's on my Cloudflare account (for example sunshine.example.org). PUBLIC_URL is https:// plus that hostname, with no trailing slash.
+   - MAIL_FROM, such as "Sunshine Accountability &lt;reports@example.org&gt;".
+   - how to send mail: a Resend send-only API key (MAIL_FROM must be on a domain verified in Resend), or an SMTP_URL (percent-encode special characters in the user and password).
+   - whether other people should be able to create accounts (OPEN_SIGNUP=1) or only me.
+   Write these into .env with TRUST_PROXY=cloudflare and BIND_ADDR=127.0.0.1. Never print my API key or password back to me or into logs.
+4. Run docker compose up -d --build, and check curl -s http://127.0.0.1:8092/v1/info returns JSON with "mode":"self" and "auth":"local".
+5. Install cloudflared and create a named tunnel (not a quick tunnel): cloudflared tunnel login, cloudflared tunnel create sunshine, cloudflared tunnel route dns sunshine &lt;my hostname&gt;, and a config whose ingress sends that hostname to http://127.0.0.1:8092 with a final http_status:404 rule. Install it as a system service so it starts on boot. A token-based tunnel made in the Cloudflare dashboard (Zero Trust, Networks, Tunnels) is fine too if I prefer.
+6. Verify https://my-hostname/v1/info from outside this machine. Read docker compose logs and the cloudflared logs if it fails.
+7. Backups: the data is one SQLite file on the sunshine-data Docker volume. Set up a daily backup of that volume and show me how to restore it.
+8. Updates: show me how to update later (git pull, then docker compose up -d --build).
+9. Tell me how to connect the apps: on the sign-in screen choose "Use a different server", enter my PUBLIC_URL, then "New here? Create an account". The first account created is mine.
+
+Known limit to tell me about: on a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files myself (README step 8, MODEL_DIR). Windows includes its models. Ask whether I want to set that up later; don't do it now.</pre></details>
+      </div>
+      <div class="card prompt">
+        <h3>Help me choose</h3>
+        <p>Explains the server and every way to run it, asks about your setup, then starts the right one.</p>
+        <p><button class="btn btn-amber copy" type="button" data-copy="p-choose">Copy prompt</button></p>
+        <details><summary>Show the prompt</summary><pre id="p-choose">Help me decide how to host the Sunshine accountability server, then set up the option I choose.
+
+Source of truth: https://github.com/Grafted-Software/sunshine-server (README.md, .env.example, docker-compose.yml, wrangler.toml). Read them before advising me, and trust them over this summary.
+
+What Sunshine is: a free, open-source accountability app for iPhone, iPad, Mac and Windows. Screens are checked on the device and never uploaded. The server receives label-only alerts (time, kind of content, website or app name), emails the user's accountability partners (invitations, urgent alerts, a daily or weekly summary, a note when monitoring is turned off), and keeps an alert only until the summary that reports it, with report counts for 90 days. It also serves the apps their detection settings and, to iPhone, iPad and Mac, extra detection models.
+
+The ways to run it:
+1. Grafted Software's hosted server (sunshine.graftedsoftware.com): free, nothing to set up, sign in with Apple, Google or email, all detection models kept up to date. This is the default in every app.
+2. Docker on my own hardware (home server, NAS, mini PC or cloud VM): Bun and SQLite in one container, username-and-password sign-in, mail through my own Resend API key or SMTP, HTTPS through Caddy or nginx on my domain (TRUST_PROXY=1).
+3. Docker behind my own Cloudflare account: the same container reached through a named Cloudflare Tunnel, so no ports are opened (TRUST_PROXY=cloudflare). My domain must be on Cloudflare.
+4. Testing only: Docker on a LAN or Tailscale address over plain http (BIND_ADDR). Partners can't open the confirm and stop links in their emails unless PUBLIC_URL is reachable from the internet, so this isn't for real use.
+5. The Cloudflare Workers build (wrangler, D1, R2, Queues) is the one Grafted Software runs. It signs in through WorkOS, and the apps only accept a username-and-password server at any address other than Grafted Software's, so the apps can't use a Worker I deploy myself yet.
+
+Things to weigh with me:
+- On a self-hosted server, iPhone, iPad and Mac use only their built-in detection model unless I build and host the model files (README step 8, MODEL_DIR), so they catch less. Windows includes its models.
+- An account on Grafted Software's server doesn't move to mine; I'd create a new one and invite my partners again.
+- I'd own uptime, backups of the sunshine-data volume, and updates (git pull, then docker compose up -d --build).
+- Mail needs a Resend send-only key with MAIL_FROM on a verified domain, or an SMTP account.
+
+Ask me a few short questions (what hardware I have, whether I have a domain and whether it's on Cloudflare, how I'll send email, who will use the server), recommend one option with the reason, and once I agree, set it up following the README. Ask before installing software or changing the firewall, never print my API keys or passwords, and finish by checking https://my-domain/v1/info returns "auth":"local" and telling me how to connect the apps (sign-in screen, "Use a different server", enter the address, "New here? Create an account").</pre></details>
+      </div>
+    </div>
+    <p class="fine copy-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="connect" class="wrap">
+    <h2>Connect the apps</h2>
+    <ol class="steps">
+      <li><span class="dot" aria-hidden="true">1</span><div><h3>Use a different server</h3><p>On the sign-in screen in the app, choose Use a different server and enter your server's address.</p></div></li>
+      <li><span class="dot" aria-hidden="true">2</span><div><h3>Create your account</h3><p>Choose New here? Create an account. The first account on a server is yours; others can join only if you turn sign-up on.</p></div></li>
+      <li><span class="dot" aria-hidden="true">3</span><div><h3>Invite your partners</h3><p>Partners are invited the same way. An account on Grafted Software's server doesn't move to yours, so start fresh.</p></div></li>
+    </ol>
+    <p><a class="btn btn-outline" href="https://github.com/Grafted-Software/sunshine-server#self-host-with-docker">Read the full setup guide</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sunshine Accountability, from <a href="https://graftedsoftware.com/">Grafted Software</a></span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/support">Support</a><a href="/donate">Donate</a><a href="https://github.com/Grafted-Software/sunshine-server">Server on GitHub</a></nav>
+  </div>
+</footer>
+</body>
+</html>
