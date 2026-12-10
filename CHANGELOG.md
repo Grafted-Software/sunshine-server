@@ -2,6 +2,17 @@
 
 All dates are 2026. New entries go at the top.
 
+## Landing page redesign (Dec 10)
+The home page is flat and matte: no glow, blur or shadow, 1px warm lines, light only. Other pages are unchanged.
+- A floating pill nav (How it works, Privacy, Pricing, Self-host, Support, GitHub, Get Sunshine).
+- The hero is a night sky with crisp stars (`site/stars.svg`) over most of the first screen, the sunrise coming in near
+  the bottom. The amber button is the visitor's platform download (Mac when unknown); the other two sit in pills below.
+- "How Sunshine Works" is a cream panel that always peeks above the fold, with four steps on an amber rail. The hero's
+  contents scale with the window's height so the peek holds on short windows.
+- The footer is a flat sunrise of rolling hills in five layers (`site/footer/*.svg`), each at its own scroll depth.
+  `scripts/home-art.py` draws the stars and the footer layers.
+- `node scripts/serve-site.mjs` serves `site/` locally the way Cloudflare does (clean URLs, the `_headers` CSP).
+
 ## Android client prep (Dec 9)
 - An Android device's screen off emails partners and goes in the digest, as on Windows and Mac: the Android client
   monitors through an accessibility service that stays on, so turning it off is deliberate. Its alerts and change lines

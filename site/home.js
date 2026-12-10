@@ -36,7 +36,7 @@
     function frame() {
       queued = false;
       var y = window.scrollY, p = clamp(y / max), h = clamp(y / (vh * 0.8));
-      if (stars) stars.style.opacity = (0.75 * (1 - span(p, 0, 0.3))).toFixed(3);
+      if (stars) stars.style.opacity = (0.9 * (1 - clamp(y / (vh * 0.6)))).toFixed(3);
       if (hero) { hero.style.opacity = (1 - h).toFixed(3); hero.style.transform = "translate3d(0," + (h * 18).toFixed(2) + "vh,0)"; }
       if (scene) {
         var r = scene.getBoundingClientRect();
