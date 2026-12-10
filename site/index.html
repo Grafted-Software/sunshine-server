@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://sunshine.graftedsoftware.com/">
 <meta property="og:image" content="https://sunshine.graftedsoftware.com/icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/styles.css?v=54">
+<link rel="stylesheet" href="/styles.css?v=64">
 <script src="/platform.js"></script>
-<script src="/home.js?v=53"></script>
+<script src="/home.js?v=61"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,41 +35,106 @@
 </script>
 </head>
 <body class="home">
-<div class="sky" aria-hidden="true"><div class="stars"></div></div>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.21 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M0 3.45 9.75 2.1v9.45H0zm10.95-1.5L24 0v11.4H10.95zM0 12.6h9.75v9.45L0 20.7zm10.95 0H24V24l-13.05-1.8z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap top">
-    <a class="brand" href="/"><img src="/icon.png" alt="" width="36" height="36">Sunshine</a>
-    <nav aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#get">Get Sunshine</a>
-      <a class="keep" href="/pricing">Pricing</a>
-      <a href="#donate">Donate</a>
-      <a class="keep" href="/support">Support</a>
-      <a href="/self-host">Self-host</a>
-      <a class="keep gh" href="https://github.com/Grafted-Software/sunshine-app" aria-label="Sunshine on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-    </nav>
-  </div>
-  <div class="wrap hero-body">
-    <img src="/icon.png" alt="Sunshine app icon" width="112" height="112">
-    <h1 class="wordmark">sunshine</h1>
-    <p class="tagline">let the light in</p>
-    <p class="lede">Free, open-source accountability for iPhone, iPad, Mac and Windows. Sunshine checks for explicit content on your device, with automatic email notifications to accountability partners.</p>
-    <!-- data-for buttons: platform.js marks <html data-platform>, and styles.css shows only that one, with links to
-         the others below it. Without a match (Android, Linux, no script) every button shows. -->
-    <div class="ctas">
-      <!-- When the app is live, make this a link to https://apps.apple.com/app/id6799829642 -->
-      <span class="btn btn-light" data-for="ios" aria-disabled="true">Coming soon to the App Store</span>
-      <a class="btn btn-ghost" data-for="mac" href="/download/mac">Download for Mac <small>beta</small></a>
-      <a class="btn btn-ghost" data-for="windows" href="/download/windows">Download for Windows <small>beta</small></a>
-    </div>
-    <p class="also">Also for <a data-for="ios" href="#iphone">iPhone and iPad</a><a data-for="mac" href="/download/mac">Mac</a><a data-for="windows" href="/download/windows">Windows</a></p>
+<header class="nav-pill">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="28" height="28"><span>Sunshine</span></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/self-host">Self-host</a>
+    <a href="/support">Support</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="pill-outline" href="https://github.com/Grafted-Software/sunshine-app" aria-label="Sunshine on GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+    <a class="pill-cream" href="#get">Get Sunshine</a>
   </div>
 </header>
 
+<section class="hero" aria-label="Sunshine">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero-body">
+    <img class="hero-icon" src="/icon.png" alt="Sunshine app icon" width="112" height="112">
+    <h1 class="wordmark">sunshine</h1>
+    <p class="tagline">let the light in</p>
+    <p class="lede">Free, open-source accountability for iPhone, iPad, Mac and Windows. Sunshine checks for explicit content locally on your device, sending automatic email notifications to accountability partners.</p>
+    <!-- data-for: platform.js marks <html data-platform>. The amber button is that platform's download and the pills
+         below are the other two. With no match (Android, Linux, no script) the Mac download leads. -->
+    <div class="cta-main">
+      <a class="btn-amber-pill" data-for="mac" href="/download/mac"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Download for Mac <span class="beta">beta</span></a>
+      <a class="btn-amber-pill" data-for="windows" href="/download/windows"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg>Download for Windows <span class="beta">beta</span></a>
+      <!-- When the app is live, make this a link to https://apps.apple.com/app/id6799829642 -->
+      <span class="btn-amber-pill" data-for="ios" aria-disabled="true"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Coming soon to the App Store</span>
+    </div>
+    <div class="cta-alt">
+      <a class="btn-glass" data-for="ios" href="#iphone"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>iPhone &amp; iPad</a>
+      <a class="btn-glass" data-for="mac" href="/download/mac"><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Mac</a>
+      <a class="btn-glass" data-for="windows" href="/download/windows"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg>Windows</a>
+    </div>
+    <p class="assure">&check; 100% on-device ML &middot; Fully private &amp; open source &middot; No ads, no tracking</p>
+  </div>
+</section>
+
 <main id="main">
+  <section id="how" class="how">
+    <div class="wrap">
+      <div class="how-panel">
+        <div class="sec-head">
+          <span class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>How Sunshine Works</span>
+          <h2>Let the light in&mdash;completely privately</h2>
+          <p>Sunshine checks for explicit content on your own device, keeping you accountable with zero cloud tracking.</p>
+        </div>
+        <div class="bento">
+          <ol class="rail">
+            <li class="step">
+              <div class="gutter" aria-hidden="true"><span class="num">01</span><span class="node"></span></div>
+              <div class="step-card">
+                <h3>Install Sunshine</h3>
+                <p>Download for Mac, iPhone, iPad, or Windows.</p>
+                <div class="row">
+                  <svg class="i os" aria-label="Apple"><use href="#i-apple"/></svg>
+                  <svg class="i os" aria-label="Windows"><use href="#i-windows"/></svg>
+                  <span class="tag tag-chip">Free &amp; Open Source</span>
+                </div>
+              </div>
+            </li>
+            <li class="step active">
+              <div class="gutter" aria-hidden="true"><span class="num">02</span><span class="node"></span></div>
+              <div class="step-card">
+                <h3>On-Device Screening</h3>
+                <p>Sunshine locally checks your screen and activity for explicit content using local machine learning.</p>
+                <div class="row"><span class="tag tag-sage">Always Private</span><span class="tag tag-amber">100% On-Device</span></div>
+              </div>
+            </li>
+            <li class="step">
+              <div class="gutter" aria-hidden="true"><span class="num">03</span><span class="node"></span></div>
+              <div class="step-card">
+                <h3>Connect an Accountability Partner</h3>
+                <p>Add a trusted friend, spouse, or mentor to receive automatic updates.</p>
+                <div class="row"><span class="tag tag-outline">Add Partner Email</span></div>
+              </div>
+            </li>
+            <li class="step">
+              <div class="gutter" aria-hidden="true"><span class="num">04</span><span class="node"></span></div>
+              <div class="step-card">
+                <h3>Automatic Notifications</h3>
+                <p>If explicit content is detected, Sunshine sends an automated notification to your partner.</p>
+                <div class="row"><span class="tag tag-outline">Auto-Reporting</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="mission" class="wrap">
     <div class="panel reveal">
       <h2>Let the light in</h2>
@@ -83,31 +148,6 @@
         <div class="card"><h3>People, not a dashboard</h3><p>Sunshine doesn't replace a friend, a pastor or a spouse. It gives them an honest picture so the conversation can happen.</p></div>
         <div class="card"><h3>Private by design</h3><p>What you see stays on your device. Partners get a short alert, never a picture.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="how" class="wrap">
-    <div class="panel reveal">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><span class="dot" aria-hidden="true">1</span><div>
-          <h3>What Sunshine checks</h3>
-          <p>On a Mac or Windows PC: every display, all the time.</p>
-          <p>On iPhone and iPad: Safari is always checked <span class="chip chip-always">Always</span> and other apps while you share your screen with Sunshine <span class="chip chip-sharing">Sharing</span></p>
-        </div></li>
-        <li><span class="dot" aria-hidden="true">2</span><div>
-          <h3>Checked on your device</h3>
-          <p>Screens, pages and pictures are checked on the device itself and never uploaded.</p>
-        </div></li>
-        <li><span class="dot" aria-hidden="true">3</span><div>
-          <h3>Only an alert is sent</h3>
-          <p>The time, the kind of content, and the website or app name when known. Never a picture.</p>
-        </div></li>
-        <li><span class="dot" aria-hidden="true">4</span><div>
-          <h3>Your partners are told</h3>
-          <p>An email right away for anything serious, and a daily or weekly summary.</p>
-        </div></li>
-      </ol>
     </div>
   </section>
 
@@ -214,21 +254,24 @@
 
 <footer class="scene-footer">
   <div class="scene" aria-hidden="true">
-    <svg class="layer" data-depth="200" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="glow"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".35" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFC768" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="200" r="200" fill="url(#glow)"/><circle cx="720" cy="200" r="70" fill="#FFF1C9"/></svg>
-    <svg class="layer" data-depth="100" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><path class="far" d="M0 420 L0 187 L160 168 L320 237 L480 215 L640 160 L800 205 L960 239 L1120 175 L1280 187 L1440 232 L1440 420 Z"/></svg>
-    <svg class="layer" data-depth="50" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><path class="mid" d="M0 420 L0 287 L120 283 L240 234 L360 259 L480 294 L600 264 L720 209 L840 260 L960 290 L1080 254 L1200 230 L1320 284 L1440 285 L1440 420 Z"/></svg>
-    <svg class="layer" data-depth="0" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><path class="near" d="M0 420 L0 335 L40 337 L80 338 L120 338 L160 337 L200 336 L240 333 L280 330 L320 327 L360 324 L400 320 L440 316 L480 313 L520 310 L560 308 L600 307 L640 306 L680 306 L720 307 L760 309 L800 311 L840 314 L880 317 L920 321 L960 325 L1000 328 L1040 331 L1080 334 L1120 336 L1160 337 L1200 338 L1240 338 L1280 337 L1320 335 L1360 332 L1400 329 L1440 326 L1440 420 Z"/><path class="trees" d="M-10 287 L-1 315 L-4 315 L3 339 L-23 339 L-16 315 L-19 315 Z M-11.5 339 h3 v6 h-3 Z M112 288 L121 316 L118 316 L125 342 L99 342 L106 316 L102 316 Z M110.4 342 h3 v7 h-3 Z M135 282 L146 314 L142 314 L150 343 L120 343 L129 314 L125 314 Z M133.7 342 h3 v7 h-3 Z M154 311 L160 328 L157 328 L162 344 L146 344 L150 328 L148 328 Z M152.3 344 h3 v5 h-3 Z M167 264 L181 305 L175 305 L186 342 L148 342 L158 305 L153 305 Z M165.3 342 h3 v9 h-3 Z M192 300 L199 320 L196 320 L201 337 L183 337 L188 320 L186 320 Z M190.8 337 h3 v5 h-3 Z M206 300 L212 320 L210 320 L215 338 L196 338 L202 320 L199 320 Z M204.1 338 h3 v5 h-3 Z M228 289 L237 316 L233 316 L240 340 L215 340 L222 316 L219 316 Z M226.3 340 h3 v6 h-3 Z M254 283 L263 311 L260 311 L267 337 L241 337 L248 311 L244 311 Z M252.4 337 h3 v7 h-3 Z M272 257 L286 299 L281 299 L291 337 L253 337 L264 299 L258 299 Z M270.5 336 h3 v9 h-3 Z M416 276 L424 300 L420 300 L427 321 L405 321 L411 300 L408 300 Z M414.2 320 h3 v6 h-3 Z M429 252 L441 287 L437 287 L446 320 L413 320 L422 287 L417 287 Z M427.8 319 h3 v8 h-3 Z M544 236 L558 277 L552 277 L563 314 L525 314 L536 277 L531 277 Z M542.6 313 h3 v9 h-3 Z M561 235 L574 275 L569 275 L579 311 L542 311 L553 275 L548 275 Z M559.2 310 h3 v8 h-3 Z M676 280 L682 297 L680 297 L684 312 L669 312 L673 297 L671 297 Z M674.9 311 h3 v5 h-3 Z M781 281 L786 298 L784 298 L789 314 L773 314 L777 298 L775 298 Z M779.2 313 h3 v5 h-3 Z M929 290 L935 308 L933 308 L937 325 L921 325 L925 308 L923 308 Z M927.5 324 h3 v5 h-3 Z M942 254 L954 291 L950 291 L959 324 L925 324 L935 291 L930 291 Z M940.8 323 h3 v8 h-3 Z M964 293 L971 313 L968 313 L973 331 L955 331 L960 313 L957 313 Z M962.6 331 h3 v5 h-3 Z M990 297 L996 315 L994 315 L999 331 L982 331 L987 315 L984 315 Z M988.8 331 h3 v5 h-3 Z M1008 255 L1022 296 L1017 296 L1027 333 L989 333 L1000 296 L995 296 Z M1006.7 332 h3 v9 h-3 Z M1040 296 L1047 316 L1044 316 L1049 335 L1030 335 L1035 316 L1033 316 Z M1038.2 334 h3 v5 h-3 Z M1177 312 L1183 330 L1181 330 L1186 346 L1169 346 L1174 330 L1172 330 Z M1175.9 346 h3 v5 h-3 Z M1195 272 L1207 307 L1202 307 L1212 340 L1179 340 L1188 307 L1183 307 Z M1193.6 339 h3 v8 h-3 Z M1209 310 L1215 328 L1212 328 L1217 343 L1201 343 L1205 328 L1203 328 Z M1207.2 343 h3 v5 h-3 Z M1234 294 L1242 319 L1239 319 L1245 341 L1222 341 L1229 319 L1226 319 Z M1232.5 341 h3 v6 h-3 Z M1358 281 L1368 311 L1364 311 L1372 339 L1343 339 L1351 311 L1347 311 Z M1356.0 338 h3 v7 h-3 Z M1373 261 L1386 301 L1381 301 L1391 336 L1355 336 L1365 301 L1360 301 Z M1371.4 336 h3 v8 h-3 Z M1389 270 L1401 305 L1396 305 L1405 336 L1373 336 L1382 305 L1377 305 Z M1387.6 336 h3 v8 h-3 Z M1422 257 L1435 296 L1430 296 L1440 331 L1404 331 L1414 296 L1409 296 Z M1420.5 330 h3 v8 h-3 Z M1436 304 L1442 320 L1440 320 L1444 335 L1429 335 L1433 320 L1431 320 Z M1434.8 334 h3 v5 h-3 Z"/></svg>
+    <img class="layer" data-depth="160" src="/footer/sun.svg" alt="">
+    <img class="layer" data-depth="110" src="/footer/far.svg" alt="">
+    <img class="layer" data-depth="60" src="/footer/mid.svg" alt="">
+    <img class="layer" data-depth="25" src="/footer/hills.svg" alt="">
+    <img class="layer" data-depth="0" src="/footer/near.svg" alt="">
   </div>
-  <div class="wrap foot-links">
-    <span>Sunshine Accountability, from <a href="https://graftedsoftware.com/">Grafted Software</a></span>
-    <nav aria-label="Footer">
-      <a href="/pricing">Pricing</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/support">Support</a>
-      <a href="/self-host">Self-host</a>
-      <a href="/donate">Donate</a>
-      <a href="mailto:sunshine@graftedsoftware.com">sunshine@graftedsoftware.com</a>
-    </nav>
+  <div class="foot-band">
+    <div class="wrap foot-links">
+      <span>Sunshine Accountability, from <a href="https://graftedsoftware.com/">Grafted Software</a></span>
+      <nav aria-label="Footer">
+        <a href="/pricing">Pricing</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/support">Support</a>
+        <a href="/self-host">Self-host</a>
+        <a href="/donate">Donate</a>
+        <a href="mailto:sunshine@graftedsoftware.com">sunshine@graftedsoftware.com</a>
+      </nav>
+    </div>
   </div>
 </footer>
 </body>

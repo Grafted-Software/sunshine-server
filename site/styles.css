@@ -14,7 +14,7 @@
 html { background: var(--bg); scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--ink); background: var(--bg);
-  font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", sans-serif;
+  font: 17px/1.6 ui-rounded, "SF Pro Rounded", Nunito, -apple-system, system-ui, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--amber-text); text-underline-offset: 3px; }
@@ -22,6 +22,8 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
 h2 { font-size: 30px; margin: 0 0 16px; }
 h3 { font-size: 19px; margin: 0 0 6px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+/* A .wrap section inside another .wrap (pricing.html), so the content isn't inset twice. */
+.wrap.flush { padding-left: 0; padding-right: 0; }
 .narrow { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; border-radius: 10px; z-index: 10; }
@@ -144,99 +146,216 @@ html[data-platform="ios"] .also [data-for="ios"],
 html[data-platform="mac"] .also [data-for="mac"],
 html[data-platform="windows"] .also [data-for="windows"] { display: none; }
 
-/* ---------- Landing page (body.home): a sky that turns from night to sunset to day, panels, a sunrise footer ----------
-   The sky is the page's own background: one gradient the height of the whole document, so it scrolls with the page
-   and the part you see runs from night at the top to day at the footer. Safari 26 draws the page under its status
-   bar and toolbar, but clips fixed elements to the space between them, so a fixed sky left solid bars there; a
-   document background fills them with the sky's colour at that spot, with no script. Motion runs on the compositor:
-   opacity and transform only. Where the browser has scroll-driven animations (Safari 26+, Chrome 115+) CSS drives it
-   off the main thread (html.sda); elsewhere home.js sets the same two properties per frame (html.jsm).
-   prefers-reduced-motion: nothing moves. */
+/* ---------- Landing page (body.home): flat and matte. No glow, blur or shadow; 1px warm lines. ----------
+   A night-to-day sky behind the hero only, then cream. The floating pill nav sits over everything. The footer is a
+   flat vector sunrise in five layers (site/footer/*.svg, drawn by scripts/home-art.py), each at its own depth.
+   Motion runs on the compositor: opacity and transform only. Where the browser has scroll-driven animations (Safari
+   26+, Chrome 115+) CSS drives it (html.sda); elsewhere home.js sets the same properties per frame (html.jsm).
+   prefers-reduced-motion: nothing moves. The landing page is light only: the sky and the sunrise are the brand. */
 .home {
-  --glass: rgba(255, 252, 246, 0.9); --glass-line: rgba(255, 255, 255, 0.6);
-  --far: #F0A97E; --mid: #D2735E; --near: #5A3D57; --tree: #34253A; --glow-sky: #F9C77A;
+  --bg: #FBF7F0; --card: #FFFFFF; --ink: #1C1A17; --muted: #6E655A; --line: #E9E0D2;
+  --amber: #E8A33D; --amber-dark: #9A6312; --amber-text: #9A6312; --amber-tint: #FDF6EC;
+  --sage: #5E8A6C; --sage-tint: #E8F2EC; --chip: #F4ECDD;
+  --sky-0: #17152F; --sky-12: #2E2A58; --sky-22: #6B3F78; --sky-32: #C2506A; --sky-40: #E8674A;
+  --sky-46: #EA6440; --sky-55: #F48A35; --sky-64: #F8B544; --sky-74: #F9D58A; --sky-100: #FBF5EA;
+  --footer-trees: #34253A;
+  --r-pill: 9999px; --r-lg: 24px; --r-md: 16px; --r-sm: 12px;
+  /* How much of the How Sunshine Works panel shows above the fold. The hero's contents scale with the window's
+     height so they always fit above it. */
+  --peek: clamp(110px, 17vh, 190px);
+  --flat: 1px solid var(--line);
+  color-scheme: light;
+  font-family: ui-rounded, "SF Pro Rounded", Nunito, -apple-system, system-ui, "Segoe UI", sans-serif;
+  color: var(--ink);
 }
 html:has(body.home) {
-  /* The colour past either end of the page, which Safari shows under its status bar at the top and its toolbar at the
-     bottom: the night sky's, and home.js switches it to the footer band's (--sky-end) in the lower half of the page. */
-  --sky-end: #5A3D57;
-  background: #17152F linear-gradient(180deg, #17152F 0%, #221F45 7%, #2E2A58 12%, #6B3F78 22%, #C2506A 32%,
-    #E8674A 40%, #EA6440 46%, #F48A35 55%, #F8B544 64%, #F9D58A 74%, #FBEBCB 84%, #FBF5EA 100%) no-repeat;
-  background-size: 100% 100%;
+  /* The colour past either end of the page (Safari shows it under its status bar and toolbar): the night sky's at the
+     top; home.js switches to --sky-end, the footer band's, in the lower half of the page. */
+  --sky-end: #34253A;
+  background: #17152F; color-scheme: light;
 }
-body.home { background: transparent; }
-@media (prefers-color-scheme: dark) {
-  .home {
-    --glass: rgba(30, 30, 32, 0.97); --glass-line: rgba(255, 255, 255, 0.08);
-    --far: #B8684E; --mid: #8A4A45; --near: #2A2029; --tree: #1A141B; --glow-sky: #D9733A;
-  }
-  /* Dark mode ends on the sunset's glow, not daylight. */
-  html:has(body.home) {
-    --sky-end: #2A2029;
-    background-image: linear-gradient(180deg, #17152F 0%, #221F45 7%, #2E2A58 12%, #6B3F78 22%, #C2506A 32%,
-      #E8674A 40%, #EA6440 46%, #F48A35 55%, #E0703A 66%, #C85A34 76%, #8E3F33 88%, #4A2A2A 100%);
-  }
+body.home { background: var(--bg); }
+.home .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.home .i { width: 16px; height: 16px; flex: none; }
+
+/* Floating pill nav */
+.home .nav-pill {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  width: calc(100% - 32px); max-width: 1120px; height: 56px; padding: 0 10px 0 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(23, 21, 47, .85); border: 1px solid rgba(233, 224, 210, .15); border-radius: var(--r-pill);
+  color: #fff;
 }
-/* Stars over the first screen, fading out as you scroll. */
-.home .sky { position: absolute; top: 0; left: 0; right: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
-.home .sky .stars { position: absolute; inset: 0; }
+.home .nav-pill .brand { font-size: 18px; gap: 10px; letter-spacing: 0; }
+.home .nav-pill .brand img { width: 28px; height: 28px; border-radius: 7px; }
+.home .nav-pill .brand span { display: inline; }
+.home .nav-pill nav { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
+.home .nav-pill nav a { color: rgba(255, 255, 255, .88); text-decoration: none; }
+.home .nav-pill nav a:hover { color: #fff; }
+.home .nav-actions { display: flex; align-items: center; gap: 8px; }
+.home .pill-outline, .home .pill-cream {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: var(--r-pill);
+  font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, border-color .15s ease;
+}
+.home .pill-outline { color: #fff; border: 1px solid rgba(233, 224, 210, .25); }
+.home .pill-outline:hover { background: rgba(255, 255, 255, .08); border-color: rgba(233, 224, 210, .45); }
+.home .pill-cream { background: var(--bg); color: var(--ink); }
+.home .pill-cream:hover { background: #fff; }
+
+/* Hero: one flat vertical gradient, crisp stars (site/stars.svg) over its night half */
+.home .hero {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 80px 20px calc(var(--peek) + 16px);
+  /* Night fills most of the first screen; the sunrise comes on just above the panel's top edge (100% - --peek). */
+  background: linear-gradient(180deg, var(--sky-0) 0%, var(--sky-0) 36%, var(--sky-12) 52%, var(--sky-22) 61%,
+    var(--sky-32) 68%, var(--sky-40) 73%, var(--sky-46) 77%, var(--sky-55) 81%, var(--sky-64) 86%, var(--sky-74) 92%,
+    var(--sky-100) 100%);
+}
 .home .stars {
-  opacity: .75;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 8%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 41% 26%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 73% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 86% 9%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 93% 31%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 36%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 35% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 66% 38%, #fff 50%, transparent 51%);
+  position: absolute; top: 0; left: 0; right: 0; height: 72%; pointer-events: none; opacity: .9;
+  background: url(/stars.svg) center top / cover no-repeat;
 }
-html:not(.motion) .home .stars { display: none; }
-
-.home .hero .top, .home .hero-body { width: 100%; }
-.home .hero { background: none; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 0; }
-.home .hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: 24px; padding-bottom: 12vh; }
+.home .hero-body { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 760px; }
 html.motion .home .hero-body { will-change: transform, opacity; }
-.home .hero-body img { box-shadow: 0 16px 50px rgba(255, 190, 90, .3); }
+.home .hero-icon { width: clamp(64px, 10vh, 112px); height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: none; }
+.home .wordmark { font-size: min(clamp(3.25rem, 9vw, 4.5rem), max(3rem, 8.5vh)); font-weight: 700; letter-spacing: -0.01em; line-height: 1; margin: clamp(10px, 2vh, 22px) 0 0; text-transform: lowercase; }
+.home .tagline { font-size: 1.5rem; font-style: italic; font-weight: 400; letter-spacing: .02em; margin: 8px 0 clamp(12px, 2.4vh, 22px); }
+.home .lede { max-width: 680px; margin: 0 auto clamp(16px, 3vh, 30px); font-size: 18px; line-height: 1.55; color: #fff; }
 
-.home main { position: relative; }
-.home section.wrap { padding-top: 40px; padding-bottom: 0; }
-.home .panel {
-  background: var(--glass); border: 1px solid var(--glass-line); border-radius: 32px; padding: clamp(24px, 4vw, 48px);
-  box-shadow: 0 18px 40px rgba(20, 14, 40, .14);
+.home .cta-main, .home .cta-alt { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.home .cta-alt { margin-top: 10px; }
+.home .btn-amber-pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: var(--r-pill);
+  background: var(--amber); color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none;
+  transition: background-color .15s ease;
 }
-.home .panel h2 { font-size: clamp(30px, 4.4vw, 44px); letter-spacing: -0.02em; }
-.home .panel .card { box-shadow: none; }
+.home .btn-amber-pill .i { width: 20px; height: 20px; }
+.home a.btn-amber-pill:hover { background: #D6912E; }
+.home .btn-amber-pill[aria-disabled="true"] { cursor: default; }
+.home .beta { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .35); }
+.home .btn-glass {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); color: #fff;
+  font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .15s ease, border-color .15s ease;
+}
+.home .btn-glass:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .4); }
+.home .assure { margin: clamp(12px, 2.2vh, 22px) 0 0; font-size: 13px; color: rgba(255, 255, 255, .9); }
+
+/* Which download leads: the visitor's platform (platform.js), else Mac. The other two sit in the pills below. */
+.home .cta-main [data-for] { display: none; }
+html:not([data-platform]) .home .cta-main [data-for="mac"],
+html[data-platform="mac"] .home .cta-main [data-for="mac"],
+html[data-platform="windows"] .home .cta-main [data-for="windows"],
+html[data-platform="ios"] .home .cta-main [data-for="ios"] { display: inline-flex; }
+html:not([data-platform]) .home .cta-alt [data-for="mac"],
+html[data-platform="mac"] .home .cta-alt [data-for="mac"],
+html[data-platform="windows"] .home .cta-alt [data-for="windows"],
+html[data-platform="ios"] .home .cta-alt [data-for="ios"] { display: none; }
+
+/* How Sunshine Works: a cream panel whose top peeks into the hero */
+.home .how { position: relative; z-index: 1; margin-top: calc(-1 * var(--peek)); }
+.home .how > .wrap { max-width: 1240px; }
+.home main section { scroll-margin-top: 88px; }
+.home .how-panel { background: var(--bg); border: var(--flat); border-radius: 32px; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); }
+.home .sec-head { text-align: center; max-width: 900px; margin: 0 auto 44px; }
+.home .sec-head p { max-width: 720px; margin-left: auto; margin-right: auto; }
+.home .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: var(--flat); border-radius: var(--r-pill);
+  background: var(--card); font-size: 15px; font-weight: 500;
+}
+.home .eyebrow .i { width: 18px; height: 18px; color: var(--amber-dark); }
+.home .sec-head h2 { font-size: clamp(30px, 5vw, 48px); font-weight: 700; letter-spacing: -0.02em; margin: 22px 0 14px; }
+.home .sec-head p { color: var(--muted); font-size: 19px; margin: 0; }
+
+.home .bento { max-width: 720px; margin: 0 auto; }
+
+/* Step rail: a thin amber line through solid nodes */
+.home .rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.home .step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+.home .step:not(:last-child)::after {
+  content: ""; position: absolute; left: 19px; top: 74px; bottom: -14px; width: 2px;
+  background: var(--amber); opacity: .35;
+}
+.home .gutter { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 22px; }
+.home .num { font-size: 17px; font-weight: 600; color: var(--muted); line-height: 1; }
+.home .node { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); }
+.home .step.active .node { width: 36px; height: 36px; margin-top: -7px; background: var(--amber); border: 3px solid var(--card); outline: 2px solid var(--amber); }
+.home .step-card { background: var(--card); border: var(--flat); border-radius: var(--r-md); padding: 20px 22px; }
+.home .step.active .step-card { border: 2px solid var(--amber); padding: 19px 21px; }
+.home .step-card h3 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+.home .step-card p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.55; }
+.home .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.home .os { width: 20px; height: 20px; color: var(--ink); opacity: .7; }
+.home .tag { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; line-height: 1.4; }
+.home .tag-chip { background: var(--chip); color: var(--amber-dark); }
+.home .tag-sage { background: var(--sage-tint); color: var(--sage); }
+.home .tag-amber { background: var(--amber-tint); color: var(--amber); }
+.home .tag-outline { border: var(--flat); color: var(--ink); background: var(--card); border-radius: 8px; }
+
+.home a:focus-visible { outline: 2px solid var(--amber-dark); outline-offset: 2px; }
+
+/* The other sections: flat white cards on cream */
+.home main { position: relative; }
+.home section.wrap { padding-top: 88px; padding-bottom: 0; }
+.home .panel h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.02em; }
+.home .card { background: var(--card); border: var(--flat); border-radius: var(--r-lg); box-shadow: none; }
+.home .grid .card p { color: var(--muted); }
 .home .intro { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; margin: 0 0 24px; max-width: 760px; }
-.home .verse { margin: 0 0 28px; padding: 0 0 0 18px; border-left: 3px solid var(--amber); max-width: 720px; }
+.home .verse { margin: 0 0 28px; padding: 0 0 0 18px; border-left: 2px solid var(--amber); max-width: 720px; }
 .home .verse p { margin: 0 0 6px; font-family: ui-serif, Georgia, serif; font-style: italic; font-size: 19px; }
 .home .verse cite { font-style: normal; font-size: 14px; color: var(--muted); }
 .home .statement { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 760px; }
-.home .donate .card { max-width: none; }
+.home .btn-amber { background: var(--amber); color: var(--ink); font-weight: 600; }
+.home .btn-amber:hover { background: #D6912E; }
+.home .btn-outline { box-shadow: none; border: 1px solid var(--amber); }
+.home .donate .card { max-width: 640px; }
+.home details { border-bottom: var(--flat); }
 
-/* Sunrise footer: the sun, mountains and trees behind the links, each layer at its own depth */
-.home footer.scene-footer { position: relative; border-top: 0; margin-top: 72px; padding: 0; color: rgba(255, 255, 255, .85); view-timeline: --foot block; }
-.home .scene { position: relative; height: clamp(300px, 40vw, 560px); overflow: hidden; background: linear-gradient(180deg, transparent 0%, var(--glow-sky) 80%); }
-.home .scene .layer { position: absolute; left: 0; bottom: -1px; width: 100%; height: 100%; overflow: visible; }
-html.motion .home .scene .layer { will-change: transform; }
-.home .scene .far { fill: var(--far); }
-.home .scene .mid { fill: var(--mid); }
-.home .scene .near { fill: var(--near); }
-.home .scene .trees { fill: var(--tree); }
-.home footer.scene-footer .foot-links { background: var(--near); box-shadow: 0 0 0 100vmax var(--near); clip-path: inset(0 -100vmax); padding-top: 8px; padding-bottom: max(30px, env(safe-area-inset-bottom, 0px)); }
+/* Sunrise footer: flat layers, each at its own depth */
+.home footer.scene-footer { position: relative; border-top: 0; margin-top: 96px; padding: 0; color: rgba(255, 255, 255, .85); view-timeline: --foot block; }
+.home .scene { position: relative; height: clamp(320px, 42vw, 600px); overflow: hidden; background: linear-gradient(180deg, var(--bg) 0%, var(--sky-100) 30%, var(--sky-74) 100%); }
+.home .scene .layer { position: absolute; left: 0; bottom: -1px; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.home .scene [data-depth="160"] { --d: 160px; }
+.home .scene [data-depth="110"] { --d: 110px; }
+.home .scene [data-depth="60"] { --d: 60px; }
+.home .scene [data-depth="25"] { --d: 25px; }
+html.motion .home .scene .layer:not([data-depth="0"]) { will-change: transform; }
+.home .foot-band { background: var(--footer-trees); }
+.home .foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 12px; padding-bottom: max(32px, env(safe-area-inset-bottom, 0px)); font-size: 15px; }
+.home .foot-links nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .home footer.scene-footer a { color: #fff; }
 
+/* Small screens */
+@media (max-width: 900px) {
+  .home .nav-pill nav { display: none; }
+}
+@media (max-height: 740px) {
+  .home .tagline { font-size: 1.25rem; }
+  .home .lede { font-size: 16px; }
+  .home .btn-amber-pill { padding: 11px 22px; font-size: 16px; }
+}
+@media (max-width: 560px) {
+  .home .nav-pill { padding: 0 8px 0 12px; }
+  .home .pill-outline { padding: 0 11px; }
+  .home .pill-outline span { display: none; }
+  .home .pill-cream { padding: 0 14px; }
+  .home .step { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+  .home .step:not(:last-child)::after { left: 14px; }
+  .home .num { font-size: 14px; }
+  .home .step.active .node { width: 28px; height: 28px; margin-top: -3px; }
+  .home .node { width: 18px; height: 18px; }
+}
+
 /* Scroll-driven (compositor) */
-@keyframes stars-out { from { opacity: .75; } to { opacity: 0; } }
-@keyframes hero-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 18vh, 0); } }
-@keyframes rise { from { opacity: 0; transform: translate3d(0, 56px, 0); } to { opacity: 1; transform: none; } }
-@keyframes sink-200 { from { transform: translate3d(0, 200px, 0); } to { transform: none; } }
-@keyframes sink-100 { from { transform: translate3d(0, 100px, 0); } to { transform: none; } }
-@keyframes sink-50 { from { transform: translate3d(0, 50px, 0); } to { transform: none; } }
-html.sda .home .stars { animation: stars-out linear both; animation-timeline: scroll(root); animation-range: 0% 30%; }
+@keyframes stars-out { from { opacity: .9; } to { opacity: 0; } }
+@keyframes hero-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 14vh, 0); } }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
+@keyframes sink { from { transform: translate3d(0, var(--d, 0px), 0); } to { transform: none; } }
+html.sda .home .stars { animation: stars-out linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
 html.sda .home .hero-body { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
 html.sda .home .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-html.sda .home .scene [data-depth="200"] { animation: sink-200 linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
-html.sda .home .scene [data-depth="100"] { animation: sink-100 linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
-html.sda .home .scene [data-depth="50"] { animation: sink-50 linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
+html.sda .home .scene .layer { animation: sink linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
 
 /* Script fallback: sections rise in once, by a class */
 html.jsm .reveal { opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
