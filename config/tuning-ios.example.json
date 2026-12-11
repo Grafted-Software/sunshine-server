@@ -103,5 +103,9 @@
         "hentai": "high"
       }
     }
-  ]
+  ],
+  "lockGrace": {
+    "mode": "all",
+    "backstopSeconds": 60
+  }
 }

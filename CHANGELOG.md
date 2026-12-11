@@ -2,6 +2,12 @@
 
 All dates are 2026. New entries go at the top.
 
+## iOS lock grace in the tuning (Dec 11)
+- `lockGrace.mode` and `lockGrace.backstopSeconds` in `tuning-ios.json` (README "Detection tuning"): the iOS build of
+  Dec 11 leaves the monitored apps open through a lock (All open) by default so a video's audio keeps playing, and
+  reads these to change that without a build. Live R2 `config/tuning-ios.json` is `2026-12-11.1` with `all` and 60 s.
+  No code change: `GET /v1/config` serves the file as is. iOS only.
+
 ## Landing page redesign (Dec 10)
 The home page is flat and matte: no glow, blur or shadow, 1px warm lines, light only. Other pages are unchanged.
 - A floating pill nav (How it works, Privacy, Pricing, Self-host, Support, GitHub, Get Sunshine).
