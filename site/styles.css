@@ -174,7 +174,9 @@ html:has(body.home) {
   --sky-end: #34253A;
   background: #17152F; color-scheme: light;
 }
-body.home { background: var(--bg); }
+/* Cream below the first screen only. A solid body colour is what Safari 26 tints its status bar with, which put a cream
+   band over the night sky at the top; with no body colour it shows the html colour (the night sky's) instead. */
+body.home { background: linear-gradient(var(--bg), var(--bg)) 0 100lvh / 100% 100% no-repeat; }
 .home .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .home .i { width: 16px; height: 16px; flex: none; }
 
@@ -204,7 +206,9 @@ body.home { background: var(--bg); }
 
 /* Hero: one flat vertical gradient, crisp stars (site/stars.svg) over its night half */
 .home .hero {
-  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; color: #fff;
+  /* lvh, the whole screen: on iPhone, Safari 26 draws the page under its floating toolbar, so 100svh left the panel
+     well above the bottom of the first screen. */
+  position: relative; min-height: 100vh; min-height: 100lvh; overflow: hidden; color: #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 80px 20px calc(var(--peek) + 16px);
   /* Night fills most of the first screen; the sunrise comes on just above the panel's top edge (100% - --peek). */
