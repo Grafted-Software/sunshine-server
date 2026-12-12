@@ -423,3 +423,8 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 @media (max-width: 480px) {
   .home .sees-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Opened from the app (in-app.js): no giving, pricing, self-host or home links, and the brand isn't a link. */
+html.in-app a[href="/donate"], html.in-app a[href="/pricing"], html.in-app a[href="/self-host"],
+html.in-app nav a[href="/"], html.in-app a.gh, html.in-app .not-in-app { display: none !important; }
+html.in-app a.brand { pointer-events: none; }

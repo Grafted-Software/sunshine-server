@@ -2,6 +2,12 @@
 
 All dates are 2026. New entries go at the top.
 
+## Website: the app's view of Privacy and Support (Dec 12)
+- An App Store audit found the app's Privacy and Support links reached Donate and Pricing, which Apple can read as a
+  way around In-App Purchase (3.1.1). Opened with `?from=app` (iOS 1.7.14 and Mac send it), `site/in-app.js` marks
+  the page before it paints, and `styles.css` hides the Donate, Pricing, Self-host, Home and GitHub links and the
+  support page's "Supporting Sunshine" section. Links between the two pages keep the flag. Plain visits are unchanged.
+
 ## iOS lock grace in the tuning (Dec 11)
 - `lockGrace.mode` and `lockGrace.backstopSeconds` in `tuning-ios.json` (README "Detection tuning"): the iOS build of
   Dec 11 leaves the monitored apps open through a lock (All open) by default so a video's audio keeps playing, and
