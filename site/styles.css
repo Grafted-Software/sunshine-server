@@ -231,12 +231,26 @@ html.motion .home .hero-body { will-change: transform, opacity; }
 
 .home .cta-main, .home .cta-alt { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .home .cta-alt { margin-top: 10px; }
+.home .cta-box { display: grid; width: max-content; max-width: 100%; }
+/* Platform icons are centred on the label's capital letters. text-box trims the label to its cap height and baseline
+   (Safari 18.2+, Chrome 133+), so flex centring lines the two up in any font; elsewhere the label's line box is
+   centred, within a pixel. Viewboxes are cropped to each glyph: the Windows mark is cap-height square, the apple a
+   little taller for its leaf, the Android head wide and short. */
+.home .lbl { display: block; }
+@supports (text-box: trim-both cap alphabetic) {
+  /* Trimmed to its capitals, the label gets the line's leading back as padding, so the buttons keep their height. */
+  .home .lbl { text-box: trim-both cap alphabetic; padding-block: calc((1lh - 1cap) / 2); }
+}
+.home :is(.btn-amber-pill, .btn-glass, .btn-step) .i { width: .72em; height: .72em; }
+.home :is(.btn-amber-pill, .btn-glass, .btn-step) .i:has(use[href="#i-apple"]) { width: .74em; height: .9em; position: relative; top: -.06em; }
+.home :is(.btn-amber-pill, .btn-glass, .btn-step) .i:has(use[href="#i-android"]) { width: 1.1em; height: .63em; }
+.home .cta-main .btn-amber-pill { flex: 1; justify-content: center; }
+.home .cta-alt .btn-glass { flex: 1 1 auto; justify-content: center; }
 .home .btn-amber-pill {
   display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: var(--r-pill);
   background: var(--amber); color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none;
   transition: background-color .15s ease;
 }
-.home .btn-amber-pill .i { width: 20px; height: 20px; }
 .home a.btn-amber-pill:hover { background: #D6912E; }
 .home .btn-amber-pill[aria-disabled="true"] { cursor: default; }
 .home .beta { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .35); }
