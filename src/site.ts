@@ -8,10 +8,13 @@ import type { Env } from "./http";
  * GET /donate: to the payment provider's page, so the provider can change without touching the site.
  * GET /download/windows: the Windows installer from R2 (`downloads/SunshineSetup.exe`); without one, the support page.
  * GET /download/mac (Dec 7): the notarized Mac disk image from R2 (`downloads/Sunshine.dmg`, made by Codemagic's
- * `mac-release`); without one, the support page. Not linked from the pages yet.
+ * `mac-release`); without one, the support page.
+ * GET /download/android (Dec 13): the beta APK from R2 (`downloads/Sunshine.apk`, signed with the beta key); without
+ * one, the support page's Android section.
  */
 export const WINDOWS_INSTALLER = "SunshineSetup.exe";
 export const MAC_DMG = "Sunshine.dmg";
+export const ANDROID_APK = "Sunshine.apk";
 
 const SOON =
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
@@ -39,4 +42,5 @@ export function siteRoutes(app: Hono<Env>, deps: Deps) {
     });
   download("/download/windows", WINDOWS_INSTALLER, "application/vnd.microsoft.portable-executable", "/support#windows");
   download("/download/mac", MAC_DMG, "application/x-apple-diskimage", "/support");
+  download("/download/android", ANDROID_APK, "application/vnd.android.package-archive", "/support#android");
 }

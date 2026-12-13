@@ -52,3 +52,15 @@ test("GET /download/mac streams the disk image, or goes to the support page with
   expect(none.status).toBe(302);
   expect(none.headers.get("location")).toBe("/support");
 });
+
+test("GET /download/android streams the APK, or goes to the support page's Android section without one", async () => {
+  const apk: ModelStore = { manifests: async () => ({}), open: async () => null, download: async (f) => (f === "Sunshine.apk" ? { body: new Response("apk").body!, size: 3 } : null) };
+  const r = await setup({ models: apk }).app.request("/download/android");
+  expect(r.status).toBe(200);
+  expect(r.headers.get("content-type")).toBe("application/vnd.android.package-archive");
+  expect(r.headers.get("content-disposition")).toBe('attachment; filename="Sunshine.apk"');
+  expect(await r.text()).toBe("apk");
+  const none = await setup({ models: store("MZ") }).app.request("/download/android");
+  expect(none.status).toBe(302);
+  expect(none.headers.get("location")).toBe("/support#android");
+});
