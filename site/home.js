@@ -15,6 +15,30 @@
   }
   addEventListener("scroll", ends, { passive: true });
   addEventListener("load", ends);
+
+  // How Sunshine works: the step whose top has passed the middle of the screen (the lowest such) is .active and the
+  // ones above it .done, so the highlight walks down the list as you scroll. Class changes only, at most once a frame.
+  document.addEventListener("DOMContentLoaded", function () {
+    var steps = document.querySelectorAll(".home .rail .step");
+    if (!steps.length) return;
+    root.classList.add("steps-on");
+    var current = -1, pending = false;
+    function mark() {
+      pending = false;
+      var line = window.innerHeight * 0.55, n = 0;
+      for (var i = 1; i < steps.length; i++) if (steps[i].getBoundingClientRect().top < line) n = i;
+      if (n === current) return;
+      current = n;
+      for (var j = 0; j < steps.length; j++) {
+        steps[j].classList.toggle("active", j === n);
+        steps[j].classList.toggle("done", j < n);
+      }
+    }
+    function queue() { if (!pending) { pending = true; requestAnimationFrame(mark); } }
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    mark();
+  });
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.classList.add("motion");
   if (window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()")) {
