@@ -20,7 +20,7 @@ const SOON =
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
   `<title>Donate · Sunshine</title><link rel="stylesheet" href="/styles.css"><body class="plain"><main class="narrow">` +
   `<p><a class="wordmark-link" href="/">sunshine</a></p><h1>Online giving opens soon</h1>` +
-  `<p>To support Sunshine before then, email <a href="mailto:sunshine@freesunshine.app">sunshine@freesunshine.app</a>.</p>` +
+  `<p>To support Sunshine before then, email <a href="mailto:team@freesunshine.app">team@freesunshine.app</a>.</p>` +
   `</main>`;
 
 export function siteRoutes(app: Hono<Env>, deps: Deps) {

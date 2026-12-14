@@ -22,7 +22,7 @@ test("GET /donate without a URL says giving opens soon, with the contact address
   expect(r.status).toBe(200);
   const h = await r.text();
   expect(h).toContain("Online giving opens soon");
-  expect(h).toContain("sunshine@freesunshine.app");
+  expect(h).toContain("team@freesunshine.app");
 });
 
 test("GET /download/windows streams the installer as an attachment", async () => {

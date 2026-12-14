@@ -2,6 +2,9 @@
 
 All dates are 2026. New entries go at the top.
 
+## Contact address team@freesunshine.app (Dec 14)
+- The site and docs give `team@freesunshine.app` (was `sunshine@freesunshine.app` for an hour; both forward).
+
 ## Website on freesunshine.app (Dec 14)
 - The website moved to `https://freesunshine.app` (custom domains `freesunshine.app` and `www.freesunshine.app` on the
   Worker). Cloudflare Redirect Rules send `www` and the old hosts' website paths there with a 301, path and query kept;
