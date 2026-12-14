@@ -222,7 +222,7 @@ body.home { background: linear-gradient(var(--bg), var(--bg)) 0 100lvh / 100% 10
   background: url(/stars.svg) center top / cover no-repeat;
 }
 .home .hero-body { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 760px; }
-html.motion .home .hero-body { will-change: opacity; }
+html.motion .home .hero-body { will-change: transform, opacity; }
 .home .hero-icon { width: clamp(64px, 10vh, 112px); height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: none; }
 .home .wordmark { font-size: min(clamp(3.25rem, 9vw, 4.5rem), max(3rem, 8.5vh)); font-weight: 700; letter-spacing: -0.01em; line-height: 1; margin: clamp(10px, 2vh, 22px) 0 0; }
 .home .tagline { font-size: 1.5rem; font-style: italic; font-weight: 400; letter-spacing: .02em; margin: 8px 0 clamp(12px, 2.4vh, 22px); }
@@ -389,12 +389,11 @@ html.motion .home .scene .layer:not([data-depth="0"]) { will-change: transform; 
 
 /* Scroll-driven (compositor) */
 @keyframes stars-out { from { opacity: .9; } to { opacity: 0; } }
-/* Fade only: sliding down, the hero would run into the Be free from sin title below it. */
-@keyframes hero-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hero-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 14vh, 0); } }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
 @keyframes sink { from { transform: translate3d(0, var(--d, 0px), 0); } to { transform: none; } }
 html.sda .home .stars { animation: stars-out linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-html.sda .home .hero-body { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 50vh; }
+html.sda .home .hero-body { animation: hero-out linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
 html.sda .home .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
 html.sda .home .scene .layer { animation: sink linear both; animation-timeline: --foot; animation-range: entry 0% entry 100%; }
 
