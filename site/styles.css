@@ -556,6 +556,9 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
     --sky-64: #9A7E70; --sky-74: #5A4C4E; --sky-100: #1F1F23;
     color-scheme: dark;
   }
+  /* The sunrise eases into the grey page: a smoothstep from its glow (76%) to the page colour, flat at the end, so no
+     edge shows where the gradient meets the page. */
+  .home .hero { background: linear-gradient(180deg, var(--sky-0) 0%, var(--sky-0) 30%, var(--sky-12) 44%, var(--sky-22) 55%, var(--sky-32) 64%, var(--sky-40) 71%, #8C6E6C 76%, #876B69 79%, #7B6261 82%, #6A5555 85%, #564648 88%, #41383A 91%, #302B2E 94%, #242226 97%, #1F1F23 100%); }
   .home :is(.btn-amber-pill, .btn-step, .btn-amber) { color: #1C1A17; }
   .home .pill-cream { background: var(--ink); color: #1C1A17; }
   .home .pill-cream:hover { background: #fff; }
