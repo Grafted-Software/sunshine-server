@@ -518,7 +518,7 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 /* The letter is the panel that peeks into the bottom of the first screen (as .how did before). */
 .home #free{position:relative;z-index:2;margin-top:calc(-1 * var(--peek));padding-top:0;margin-bottom:64px}
 .home #free + .how{margin-top:0}
-.home #free > .panel{background:var(--bg);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+.home #free > .panel{background:var(--card);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
 .home .how > .wrap{max-width:1040px}
 .home .how-panel{border-radius:var(--r-lg)}
 .home .step-card{border-radius:var(--r-lg)}
