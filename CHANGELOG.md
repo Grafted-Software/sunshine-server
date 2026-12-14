@@ -11,9 +11,10 @@ All dates are 2026. New entries go at the top.
   `/v1/*`, `/p/*`, `/email/*` and `/safari-check` still answer on `sunshine.graftedsoftware.com` and
   `soulair.graftedsoftware.com`, so no app or old email link breaks (docs/PROJECT.md "The website").
 - Canonical links, sitemap and robots point at freesunshine.app; the contact address is `sunshine@freesunshine.app`.
-- Partner emails come from `Sunshine Accountability <reports@freesunshine.app>` through Brevo (`brevoMail` in
-  `src/mail.ts`, used when the `BREVO_API_KEY` secret is set; Resend stays for Docker and as the fallback). Brevo has no
-  idempotency key, so a digest retried after a timed-out send can arrive twice.
+- `brevoMail` in `src/mail.ts` sends through Brevo when the `BREVO_API_KEY` secret is set. It ran for one evening and
+  was turned off: Brevo's free plan adds an open-tracking image and routes every link, the stop link included, through
+  its tracking domain, which Sunshine doesn't allow. The managed service is back on Resend from
+  `Sunshine Accountability <sunshine@graftedsoftware.com>` (Resend's plan has no room for another domain).
 
 ## Partner emails from sunshine@ (Dec 14)
 - Partner emails (reports, alerts, invites) now come from `Sunshine Accountability <sunshine@graftedsoftware.com>`
