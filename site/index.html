@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sunshine: free, private accountability for iPhone, iPad, Mac and Windows</title>
-<meta name="description" content="Sunshine is a free, open-source accountability app from a Christian ministry, for iPhone, iPad, Mac and Windows. It checks for sexual content on your own device and emails your accountability partners. Screenshots stay on your device.">
+<title>Sunshine: free accountability app for iPhone, iPad, Mac, Windows and Android</title>
+<meta name="description" content="Sunshine is a free, open-source accountability app from a Christian ministry, for iPhone, iPad, Mac, Windows and Android. It checks for sexual content on your own device and emails your accountability partners. Screenshots stay on your device.">
 <link rel="canonical" href="https://freesunshine.app/">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#17152F">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunshine">
 <meta property="og:title" content="Sunshine: let the light in">
-<meta property="og:description" content="Free, open-source accountability for iPhone, iPad, Mac and Windows. Checked on your device, with automatic email notifications to accountability partners.">
+<meta property="og:description" content="Free, open-source accountability for iPhone, iPad, Mac, Windows and Android. Checked on your device, with automatic email notifications to accountability partners.">
 <meta property="og:url" content="https://freesunshine.app/">
-<meta property="og:image" content="https://freesunshine.app/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://freesunshine.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunshine: free, open-source accountability for everyone and every device">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/styles.css?v=80">
 <script src="/platform.js?v=2"></script>
 <script src="/home.js?v=65"></script>
@@ -25,12 +29,76 @@
   "name": "Sunshine Accountability",
   "alternateName": "Sunshine",
   "url": "https://freesunshine.app/",
-  "image": "https://freesunshine.app/icon.png",
+  "image": "https://freesunshine.app/og.png",
   "applicationCategory": "LifestyleApplication",
-  "operatingSystem": "iOS 27, iPadOS 27, macOS 15, Windows 10, Windows 11",
+  "operatingSystem": "iOS 27, iPadOS 27, macOS 15, Windows 10, Windows 11, Android 11",
   "description": "A free, open-source accountability app from a Christian ministry. It looks for sexual content on the user's own device and emails their accountability partners. Screenshots and page content stay on the device.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "publisher": { "@type": "Organization", "name": "Grafted Software", "url": "https://graftedsoftware.com/" }
+  "isAccessibleForFree": true,
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": [
+    "https://testflight.apple.com/join/keEZctfy",
+    "https://freesunshine.app/download/mac",
+    "https://freesunshine.app/download/windows",
+    "https://freesunshine.app/download/android"
+  ],
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://freesunshine.app/support"
+  },
+  "sameAs": [
+    "https://github.com/Grafted-Software/sunshine-app",
+    "https://github.com/Grafted-Software/sunshine-server"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Grafted Software",
+    "url": "https://graftedsoftware.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do my accountability partners receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An email right away for anything serious, a daily or weekly summary, and a note when monitoring is turned off. They don't see pictures or page content."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Sunshine check other apps on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Safari is always checked through Sunshine's Safari extension. Other apps are checked while you share your screen with Sunshine, and the apps you choose stay blocked through Screen Time whenever you aren't sharing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices does it work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPhone and iPad with iOS or iPadOS 27, Macs with macOS 15 or later (beta), Windows 10 and 11 (beta), and Android 11 or later (beta)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I delete my account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the app, go to Settings and choose Delete account. Your account and everything stored with it is erased, and your partners are told the account was deleted."
+      }
+    }
+  ]
 }
 </script>
 </head>

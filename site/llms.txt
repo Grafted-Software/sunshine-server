@@ -1,0 +1,30 @@
+# Sunshine
+
+> Sunshine (App Store name "Sunshine Accountability") is a free, open-source accountability app for iPhone, iPad, Mac, Windows and Android, made by Grafted Software as a Christian ministry. It checks the screen for sexual content on the user's own device and emails the accountability partners the user chooses. Pictures and page content stay on the device. There are no ads, no analytics, no subscription and no paid tier.
+
+Key facts:
+
+- Price: $0. No subscription, trial, in-app purchase or credit card. Up to 5 accountability partners per account. Donations pay for the servers and email.
+- Platforms: iPhone and iPad (iOS and iPadOS 27, public beta on TestFlight), Mac (macOS 15 or later, beta), Windows 10 and 11 64-bit (beta), Android 11 or later (beta).
+- Detection: runs on the device with open-source models (Marqo and Freepik) plus Sunshine's own post-trained model, SunshineVision. It covers milder suggestive content as well as explicit content.
+- iPhone: Safari is checked through Sunshine's Safari extension. Other apps are checked while the user shares their screen with Sunshine, and chosen apps stay blocked through Screen Time when sharing is off. No VPN is used.
+- Mac, Windows and Android: an always-on screen monitor checks every display.
+- Partners: get an invitation they confirm first, an urgent email for explicit content, notices for milder content, a daily or weekly summary, and a note when protection is turned off. They need only an email address. They never see screenshots.
+- What the server receives: the time, the kind of content, how sure the match was, and the website or app name. No pictures, page text or full web addresses.
+- Open source: Apache 2.0. Apps: https://github.com/Grafted-Software/sunshine-app. Server: https://github.com/Grafted-Software/sunshine-server. The server can be self-hosted with Docker.
+- Contact: team@freesunshine.app
+
+## Pages
+
+- [Home](https://freesunshine.app/): what Sunshine is, how it works, what partners see, downloads for each device
+- [Pricing](https://freesunshine.app/pricing): every cost is $0, with questions about cost
+- [Privacy policy](https://freesunshine.app/privacy): what stays on the device, what is sent, who processes it, how long it is kept
+- [Support](https://freesunshine.app/support): setup on iPhone, iPad, Mac, Windows and Android, partners, deleting an account
+- [Self-host](https://freesunshine.app/self-host): run your own Sunshine server with Docker
+
+## Downloads
+
+- [iPhone and iPad beta (TestFlight)](https://testflight.apple.com/join/keEZctfy)
+- [Mac beta](https://freesunshine.app/download/mac)
+- [Windows beta](https://freesunshine.app/download/windows)
+- [Android beta](https://freesunshine.app/download/android)
