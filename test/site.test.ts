@@ -64,3 +64,36 @@ test("GET /download/android streams the APK, or goes to the support page's Andro
   expect(none.status).toBe(302);
   expect(none.headers.get("location")).toBe("/support#android");
 });
+
+test("GET /updates/<file> serves the update feeds and versioned installers from downloads/updates/", async () => {
+  const asked: string[] = [];
+  const files: ModelStore = {
+    manifests: async () => ({}),
+    open: async () => null,
+    download: async (f) => {
+      asked.push(f);
+      return f.startsWith("updates/") ? { body: new Response("x").body!, size: 1 } : null;
+    },
+  };
+  const app = setup({ models: files }).app;
+  for (const [path, type] of [
+    ["/updates/appcast.xml", "application/xml; charset=utf-8"],
+    ["/updates/windows.json", "application/json; charset=utf-8"],
+    ["/updates/Sunshine-0.2.0.dmg", "application/x-apple-diskimage"],
+    ["/updates/SunshineSetup-0.1.0-beta.17.exe", "application/vnd.microsoft.portable-executable"],
+  ]) {
+    const r = await app.request(path);
+    expect(r.status).toBe(200);
+    expect(r.headers.get("content-type")).toBe(type);
+  }
+  expect(asked).toEqual(["updates/appcast.xml", "updates/windows.json", "updates/Sunshine-0.2.0.dmg", "updates/SunshineSetup-0.1.0-beta.17.exe"]);
+  expect((await app.request("/updates/SunshineSetup-1.exe")).headers.get("cache-control")).toContain("immutable");
+});
+
+test("GET /updates/ refuses any other name, and 404s a missing file", async () => {
+  const none: ModelStore = { manifests: async () => ({}), open: async () => null, download: async () => null };
+  const app = setup({ models: none }).app;
+  for (const path of ["/updates/tuning.json", "/updates/..%2Fdownloads%2FSunshine.dmg", "/updates/Sunshine.apk", "/updates/appcast.xml"]) {
+    expect((await app.request(path)).status).toBe(404);
+  }
+});

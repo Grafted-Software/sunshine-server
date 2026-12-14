@@ -2,6 +2,13 @@
 
 All dates are 2026. New entries go at the top.
 
+## App updates from /updates/ (Dec 14)
+- `GET /updates/<file>` serves the Mac app's Sparkle appcast (`appcast.xml`), the Windows agent's manifest
+  (`windows.json`) and the versioned `Sunshine-<version>.dmg` / `SunshineSetup-<version>.exe` they name, from R2
+  `downloads/updates/`. Only those names; plain public GETs with no token or identifier. The feeds are signed with the
+  update key and the apps check them.
+- The privacy page says the Mac and Windows apps check freesunshine.app for updates without any identifier.
+
 ## Partner emails through Cloudflare, from reports@freesunshine.app (Dec 14)
 - The managed Worker sends through Cloudflare Email Sending (`send_email` binding `EMAIL`, Workers Paid) from
   `Sunshine Accountability <reports@freesunshine.app>`. `MAIL_FROM` moved from a dashboard var into `wrangler.toml`,
