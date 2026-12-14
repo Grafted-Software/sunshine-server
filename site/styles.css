@@ -277,7 +277,7 @@ html[data-platform="android"] .home .cta-alt [data-for="android"],
 html[data-platform="ios"] .home .cta-alt [data-for="ios"] { display: none; }
 
 /* How Sunshine Works: a cream panel whose top peeks into the hero */
-.home .how { position: relative; z-index: 1; margin-top: calc(-1 * var(--peek)); }
+.home .how { position: relative; z-index: 1; padding-top: 88px; }
 .home .how > .wrap { max-width: 1240px; }
 .home main section { scroll-margin-top: 88px; }
 .home .how-panel { background: var(--bg); border: var(--flat); border-radius: 32px; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); }
@@ -343,6 +343,9 @@ html.steps-on .home .step:not(.active) .step-card { opacity: .7; }
 .home .verse { margin: 0 0 28px; padding: 0 0 0 18px; border-left: 2px solid var(--amber); max-width: 720px; }
 .home .verse p { margin: 0 0 6px; font-family: ui-serif, Georgia, serif; font-style: italic; font-size: 19px; }
 .home .verse cite { font-style: normal; font-size: 14px; color: var(--muted); }
+/* Quote sits in the bento, indented by the step gutter so its edge lines up with the step cards. */
+.home .bento > .verse.verse-center { margin: 0 0 clamp(28px, 5vw, 64px) 54px; padding: 0 18px 0 16px; max-width: none; text-align: left; }
+@media (max-width: 560px) { .home .bento > .verse.verse-center { margin-left: 40px; } }
 .home .statement { font-size: clamp(24px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 760px; }
 .home .btn-amber { background: var(--amber); color: var(--ink); font-weight: 600; }
 .home .btn-amber:hover { background: #D6912E; }
@@ -513,11 +516,15 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 .home #privacy .chips{justify-content:center;text-align:center}
 .home #privacy > .panel > h2{text-align:center}
 .home #privacy .pp-link{margin:12px 0 0;text-align:center}
-.home .sec-rule{border:0;border-top:var(--flat);margin:clamp(24px,4vw,48px) 0 0;height:0}
-.home #get{margin-top:0;padding-top:clamp(24px,4vw,48px)}
-/* The letter is the panel that peeks into the bottom of the first screen (as .how did before). */
-.home #free{position:relative;z-index:2;margin-top:calc(-1 * var(--peek));padding-top:0;margin-bottom:64px}
-.home #free + .how{margin-top:0}
+/* One rhythm for every home section: card, --sec-gap, rule, --sec-gap, next title, --title-gap, next card. */
+.home{--sec-gap:clamp(32px,5vw,56px);--title-gap:24px}
+.home .panel > h2{margin:0 0 var(--title-gap)}
+.home .sec-rule{border:0;border-top:var(--flat);margin:var(--sec-gap) 0 0;height:0}
+.home main section.wrap{margin-top:0;padding-top:var(--sec-gap)}
+.home .platforms .strip{margin-top:0}
+.home .faq{margin-top:var(--sec-gap)}
+/* Whichever section comes first peeks into the bottom of the first screen. */
+.home #main > section:first-child{position:relative;z-index:2;margin-top:calc(-1 * var(--peek));padding-top:0}
 .home #free .letter{background:var(--card);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
 .home .how > .wrap{max-width:1040px}
 .home .how-panel{border-radius:var(--r-lg)}
@@ -532,8 +539,8 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 /* Every home section: its title (and lede) centred above its card, outside the rounded corners. */
 .home .panel > h2{text-align:center}
 /* The first title sits on the sunrise, so it is white in both modes. */
-.home #free > .panel > h2{color:#fff;text-shadow:0 1px 14px rgba(23,21,47,.35)}
-.home .sec-lede{max-width:720px;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:19px}
+.home #main > section:first-child .panel > h2{color:#fff;text-shadow:0 1px 14px rgba(23,21,47,.35)}
+.home .sec-lede{max-width:720px;margin:0 auto clamp(28px, 5vw, 64px);text-align:center;color:#fff;font-size:19px}
 /* The nav pill takes on the colour behind it: a light frosted glass over the night sky and the dark page. Over the
    cream page (light mode, below the hero) home.js adds html.nav-light and the pill turns light with dark text. */
 @media (prefers-color-scheme: light) {

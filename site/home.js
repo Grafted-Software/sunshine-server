@@ -25,8 +25,10 @@
   addEventListener("scroll", ends, { passive: true });
   addEventListener("load", ends);
 
-  // How Sunshine works: the step whose top has passed the middle of the screen (the lowest such) is .active and the
-  // ones above it .done, so the highlight walks down the list as you scroll. Class changes only, at most once a frame.
+  // How Sunshine works: as you scroll, the highlight walks down the list. One step is .active and the ones above it
+  // are .done. The walk runs from the first step's top reaching three quarters of the way down the screen to the
+  // last step's bottom reaching a quarter of the way down, and that scroll is cut into equal slices, so every step
+  // stays lit for the same scroll distance whatever its card's height. Class changes only, at most once a frame.
   document.addEventListener("DOMContentLoaded", function () {
     var steps = document.querySelectorAll(".home .rail .step");
     if (!steps.length) return;
@@ -34,8 +36,10 @@
     var current = -1, pending = false;
     function mark() {
       pending = false;
-      var line = window.innerHeight * 0.55, n = 0;
-      for (var i = 1; i < steps.length; i++) if (steps[i].getBoundingClientRect().top < line) n = i;
+      var h = window.innerHeight, start = h * 0.75, end = h * 0.25, last = steps.length - 1;
+      var top = steps[0].getBoundingClientRect().top, bottom = steps[last].getBoundingClientRect().bottom;
+      var n = Math.floor((start - top) / (start - end + bottom - top) * steps.length);
+      n = Math.max(0, Math.min(last, n));
       if (n === current) return;
       current = n;
       for (var j = 0; j < steps.length; j++) {
