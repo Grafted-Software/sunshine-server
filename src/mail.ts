@@ -36,37 +36,34 @@ export function parseFrom(from: string): { name?: string; email: string } {
   return m ? { ...(m[1] ? { name: m[1].replace(/^"|"$/g, "") } : {}), email: m[2].trim() } : { email: from.trim() };
 }
 
+/** The Workers `send_email` binding (Cloudflare Email Sending). */
+export type SendEmailBinding = {
+  send(m: {
+    from: string | { email: string; name: string };
+    to: string;
+    subject: string;
+    text: string;
+    html?: string;
+    replyTo?: string;
+  }): Promise<{ messageId: string }>;
+};
+
 /**
- * Brevo's transactional API, used when BREVO_API_KEY is set. Off on the managed service: Brevo's free plan tracks opens and rewrites links. Brevo has
- * no idempotency key, so a queue retry after a send that timed out can deliver twice; the key is ignored here.
+ * Cloudflare Email Sending, the managed service's mail since Dec 14: no open pixel, no link rewriting. It has no idempotency
+ * key, so a queue retry after a send that threw can deliver twice; the key is ignored here. Message previews are off on the
+ * sending domain (they would keep report text in the dashboard).
  */
-export function brevoMail(
-  apiKey: string,
-  from: string,
-  fetchFn: typeof fetch = ((i, init) => fetch(i, init)) as typeof fetch,
-  log: (line: Record<string, unknown>) => void = () => {},
-): Mail {
-  const sender = parseFrom(from);
+export function cloudflareMail(binding: SendEmailBinding, from: string, log: (line: Record<string, unknown>) => void = () => {}): Mail {
+  const f = parseFrom(from);
+  const sender = f.name ? { email: f.email, name: f.name } : f.email;
   return {
     async send(m) {
       try {
-        const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
-          method: "POST",
-          headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            sender,
-            to: [{ email: m.to }],
-            subject: m.subject,
-            textContent: m.text,
-            ...(m.html ? { htmlContent: m.html } : {}),
-            ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}),
-          }),
-          signal: AbortSignal.timeout(15_000),
-        });
-        if (!r.ok) log({ mail: "brevo", status: r.status });
-        return r.ok;
+        await binding.send({ from: sender, to: m.to, subject: m.subject, text: m.text, ...(m.html ? { html: m.html } : {}), ...(m.replyTo ? { replyTo: m.replyTo } : {}) });
+        return true;
       } catch (err) {
-        log({ mail: "brevo", error: err instanceof Error ? err.name : "unknown" });
+        const code = err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : err instanceof Error ? err.name : "unknown";
+        log({ mail: "cloudflare", error: code });
         return false;
       }
     },

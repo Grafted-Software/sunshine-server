@@ -1,7 +1,7 @@
 name = "soulair-server"
 main = "src/worker.ts"
 compatibility_date = "2026-10-01"
-# PUBLIC_URL, MAIL_FROM and the secrets are set in the Cloudflare dashboard; keep them on deploy.
+# PUBLIC_URL and the secrets are set in the Cloudflare dashboard; keep them on deploy.
 keep_vars = true
 # Serves the managed API on its custom domain (the graftedsoftware.com zone must be on this Cloudflare account).
 # sunshine.graftedsoftware.com is the address from Nov 16. soulair.graftedsoftware.com stays for good: older apps sync on it,
@@ -72,7 +72,14 @@ namespace_id = "1002"
   limit = 10
   period = 60
 
+# Partner and confirmation emails go through Cloudflare Email Sending (Dec 14): freesunshine.app is onboarded in the
+# dashboard (Email Service > Email Sending) with message previews off. Only MAIL_FROM's address may send.
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["reports@freesunshine.app"]
+
 [vars]
+MAIL_FROM = "Sunshine Accountability <reports@freesunshine.app>"
 APP_REDIRECT = "sunshine://auth"
 # Old host names: a WorkOS sign-in started on one is sent to PUBLIC_URL first (src/auth-workos.ts).
 PUBLIC_URL_ALIASES = "soulair.graftedsoftware.com"
