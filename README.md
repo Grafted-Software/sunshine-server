@@ -62,7 +62,7 @@ Runs on the Workers **free** plan at pilot scale. Each request makes 5 to 11 D1 
    - Build command: leave empty
    - Deploy command: `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`. The migrations run on every deploy and are no-ops when nothing is new.
 3. Worker → Settings → Variables and secrets:
-   - Text: `PUBLIC_URL` = `https://sunshine.graftedsoftware.com` (the first custom domain in `wrangler.toml`; no trailing slash; `soulair.graftedsoftware.com` until Nov 16, now listed in `PUBLIC_URL_ALIASES`), and `MAIL_FROM` = `Sunshine Accountability <reports@graftedsoftware.com>`
+   - Text: `PUBLIC_URL` = `https://sunshine.graftedsoftware.com` (the first custom domain in `wrangler.toml`; no trailing slash; `soulair.graftedsoftware.com` until Nov 16, now listed in `PUBLIC_URL_ALIASES`), and `MAIL_FROM` = `Sunshine Accountability <sunshine@graftedsoftware.com>` (`reports@` until Dec 14, 2026)
    - Secrets: `RESEND_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_API_KEY`
    - Optional secret: `DEVELOPER_EMAILS`, comma-separated. Only these accounts get `developer: true` in `GET /v1/settings`, and the iOS app (1.7.13 on) shows Settings → Developer only to them, or in a debug build. The Docker server reads the same variable.
 

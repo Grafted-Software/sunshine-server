@@ -2,6 +2,11 @@
 
 All dates are 2026. New entries go at the top.
 
+## Partner emails from sunshine@ (Dec 14)
+- Partner emails (reports, alerts, invites) now come from `Sunshine Accountability <sunshine@graftedsoftware.com>`
+  instead of `reports@`. `MAIL_FROM` is a dashboard var (`keep_vars`), so the change is live without a deploy; the
+  README's setup line says so. graftedsoftware.com is verified in Resend.
+
 ## Website: the app's view of Privacy and Support (Dec 12)
 - An App Store audit found the app's Privacy and Support links reached Donate and Pricing, which Apple can read as a
   way around In-App Purchase (3.1.1). Opened with `?from=app` (iOS 1.7.14 and Mac send it), `site/in-app.js` marks
