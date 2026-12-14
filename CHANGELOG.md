@@ -2,6 +2,17 @@
 
 All dates are 2026. New entries go at the top.
 
+## Partner emails through Cloudflare, from reports@freesunshine.app (Dec 14)
+- The managed Worker sends through Cloudflare Email Sending (`send_email` binding `EMAIL`, Workers Paid) from
+  `Sunshine Accountability <reports@freesunshine.app>`. `MAIL_FROM` moved from a dashboard var into `wrangler.toml`,
+  and the binding only lets that address send. No open pixel and no link rewriting; message previews are off on the
+  sending domain so report text isn't kept in the dashboard.
+- freesunshine.app DNS: Cloudflare added `cf-bounce` MX/SPF/DKIM; the Brevo DKIM, verification and SPF entries are gone,
+  and DMARC is `p=none` without Brevo's report address. Aligned through DKIM `d=freesunshine.app`.
+- `brevoMail` is removed. Docker keeps Resend or SMTP; the Worker falls back to Resend only if the binding is missing.
+- Cloudflare has no idempotency key, so an urgent-email retry after a send that threw can arrive twice.
+- The privacy page lists Cloudflare, not Resend, as the email processor.
+
 ## Contact address team@freesunshine.app (Dec 14)
 - The site and docs give `team@freesunshine.app` (was `sunshine@freesunshine.app` for an hour; both forward).
 

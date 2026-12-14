@@ -8,7 +8,7 @@ The Sunshine accountability app (called Soulair from Oct to Nov 16; several iden
 |---|---|---|
 | Runtime | Cloudflare Workers + D1 (`src/worker.ts`, `wrangler.toml`) | Docker: Bun + SQLite (`src/server.ts`, `Dockerfile`, `docker-compose.yml`) |
 | Sign-in | WorkOS AuthKit with PKCE and a cookie nonce (`auth-workos.ts`) | Username and password (`auth-local.ts`) |
-| Mail | Resend | Resend or SMTP (`mail.ts`, `mail-smtp.ts`) |
+| Mail | Cloudflare Email Sending (`send_email` binding) | Resend or SMTP (`mail.ts`, `mail-smtp.ts`) |
 
 ## What it does
 - **Accounts:** auth, bearer tokens, devices, and account deletion (`users.ts`, `account.ts`).
@@ -20,7 +20,7 @@ The Sunshine accountability app (called Soulair from Oct to Nov 16; several iden
 - **Reports list** (`alerts.ts`): `GET /v1/reports` gives the user their own alerts of the last 30 days (pending and reported, from `pending_events` and `alerts`), worded by `emails.ts`'s `where`/`what`/`evidence`/`confidence`, with `status` emailed|next_report|reported. The digest copies reported events into `alerts`; the scheduler prunes them after `ALERT_RETENTION_DAYS`. Each item says `false_alarm` and `false_alarm_locked`. **False alarms** (Nov 5, migration `0009_false_alarm.sql`): `POST /v1/reports/:id/false-alarm {false_alarm: bool}` marks or unmarks one (not test events) only before its report goes out (409 after); the report shows the mark to the partners.
 - **Sync** (`sync.ts`, `contract.ts`): `POST /v1/sync` takes events `{id, at, source, category, tier, channel: screen|safari}` plus what decided each one (Nov 3, all optional, labels only: `trigger` explicit|suggestive|nudity_check|keyword|test, stored as `cause`; `detail` the kind of suggestive content or the listed word; `found` image|video|page_text|address|screen|screen_text|window_title; `looks` 1|2; `agreement` two_models|one_model; a malformed value is dropped, not the event), an optional heartbeat, and an optional `safari_seen_at`. `contract/sync.schema.json` is generated with `bun run contract`.
 - **Emails** (`emails.ts`, `email-layout.ts`): every email is multipart/alternative, plain text plus branded HTML from one shared layout. The HTML loads the logo from the public `GET /email/logo.png` (`PUBLIC_URL` + `/email/logo.png`, base64 in the generated `src/email-logo.ts`; `bun run email-logo` regenerates it from `assets/email-logo.png`). Confidence is shown as a percentage.
-- **Urgent emails** (`urgent.ts`): sent right away for urgent-tier events, with retries and Resend idempotency keys.
+- **Urgent emails** (`urgent.ts`): sent right away for urgent-tier events, with retries (Resend idempotency keys on Docker; Cloudflare Email Sending has none, so a retry after a send that threw can deliver twice).
 - **Monitoring changes** (`monitoring.ts`): `POST /v1/monitoring` with `{source: screen|safari|account|apps, state: on|off, count?, previous?}`.
   - Every call records a change line for the digest.
   - `off` for safari, account or apps (and an apps removal) emails all partners, at most once every 30 minutes per user, with a per-partner idempotency key. Screen sharing off from a phone is recorded only, never emailed; screen off from a computer (Windows, Mac) is deliberate, so it's emailed like Safari's (Dec 7).
