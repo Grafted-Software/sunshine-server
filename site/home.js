@@ -13,6 +13,15 @@
     var l = window.scrollY > (root.scrollHeight - window.innerHeight) / 2;
     if (l !== lower) { lower = l; root.style.backgroundColor = l ? "var(--sky-end)" : ""; }
   }
+  // The nav pill turns light over the cream page (styles.css, light mode only): one class, set once the pill is over the light end of the sky.
+  var navLight = false;
+  function nav() {
+    var hero = document.querySelector(".home .hero");
+    var l = !!hero && window.scrollY + 44 > hero.offsetHeight * 0.78;
+    if (l !== navLight) { navLight = l; root.classList.toggle("nav-light", l); }
+  }
+  addEventListener("scroll", nav, { passive: true });
+  addEventListener("load", nav);
   addEventListener("scroll", ends, { passive: true });
   addEventListener("load", ends);
 

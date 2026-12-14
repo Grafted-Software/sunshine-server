@@ -462,6 +462,83 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
   .home .sees-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Home redesign (Dec 14, from the design canvas): "Be free from sin" letter, feature-list steps, a sample alert email
+   beside the kinds of email, one platform card with feature columns, and a self-host strip. */
+.home .sec-head p{margin:0 auto}
+@media (min-width:900px){.home .nav-pill{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}.home .nav-pill .brand{justify-self:start}.home .nav-pill nav{justify-self:center;margin:0}.home .nav-pill .nav-actions{justify-self:end;margin:0}}
+.home .nav-pill{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(48px) saturate(1.6) brightness(1.15);backdrop-filter:blur(48px) saturate(1.6) brightness(1.15);border-radius:20px}
+@media (min-width:761px){.home .sees{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}}
+.home .email{margin:0;padding:20px;display:flex;flex-direction:column;gap:16px}
+.home .em-shot{border:var(--flat);border-radius:var(--r-sm);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.home .em-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:var(--flat);font-size:13px;color:var(--muted)}
+.home .em-dots{display:flex;gap:6px}
+.home .em-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.home .em-head{padding:20px 24px 16px;border-bottom:var(--flat)}
+.home .em-subj{margin:0 0 14px;font-size:20px;font-weight:700;line-height:1.3}
+.home .em-from{display:flex;align-items:center;gap:12px}
+.home .em-from img{width:36px;height:36px;border-radius:9px}
+.home .em-from strong{display:block;font-size:15px;line-height:1.3}
+.home .em-from span{font-size:13px;color:var(--muted)}
+.home .em-body{flex:1;padding:20px 24px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:15px;line-height:1.55}
+.home .em-body p{margin:0}
+.home .em-body dl{align-self:stretch;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;padding:14px 16px;background:var(--bg);border-radius:var(--r-sm)}
+.home .em-body dt{color:var(--muted)}
+.home .em-body dd{margin:0;font-weight:600}
+.home .em-foot{align-self:stretch;border-top:var(--flat);padding-top:14px;font-size:13px;color:var(--muted)}
+.home .events{padding:24px}
+.home .events h3{font-size:22px;margin:0 0 4px}
+.home .ev-list{list-style:none;margin:0;padding:0}
+.home .ev-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:var(--flat);align-items:start}
+.home .ev-list li:last-child{border-bottom:0;padding-bottom:0}
+.home .ev-tag{justify-self:start;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.5}
+.home .ev-urgent{background:#F7DDD3;color:#B5492C}
+.home .ev-notice{background:var(--amber-tint);color:var(--amber-text)}
+.home .ev-summary{background:var(--sage-tint);color:var(--sage)}
+.home .ev-status{background:var(--chip);color:var(--ink)}
+.home .ev-invite{border:var(--flat);color:var(--ink)}
+.home .ev-list strong{display:block;font-size:16px;line-height:1.4}
+.home .ev-list p{margin:2px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+.home .card.plat-card{padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.home .plat{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;padding:28px 24px;min-width:0}
+.home .plat + .plat{border-left:1px solid var(--line)}
+.home .plat-name{display:flex;align-items:center;gap:10px;margin:0}
+.home .plat-name svg{width:24px;height:24px;flex:none}
+.home .plat-req{margin:0;font-size:14px;opacity:.75}
+.home .plat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.home .plat li{display:flex;align-items:flex-start;gap:10px;line-height:1.4}
+.home .plat li svg{width:18px;height:18px;flex:none;margin-top:2px;opacity:.85}
+.home .plat .btn{margin-top:4px;align-self:stretch;justify-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+@media (max-width:1000px){.home .card.plat-card{grid-template-columns:repeat(2,minmax(0,1fr))}.home .plat:nth-child(odd){border-left:0}.home .plat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:600px){.home .card.plat-card{grid-template-columns:1fr}.home .plat + .plat{border-left:0;border-top:1px solid var(--line)}}
+.home #privacy .chips{justify-content:center;text-align:center}
+.home #privacy > .panel > h2{text-align:center}
+.home #privacy .pp-link{margin:12px 0 0;text-align:center}
+.home .sec-rule{border:0;border-top:var(--flat);margin:clamp(24px,4vw,48px) 0 0;height:0}
+.home #get{margin-top:0;padding-top:clamp(24px,4vw,48px)}
+.home #free{position:relative;z-index:2;margin-bottom:64px}
+.home #free + .how{margin-top:0}
+.home #free > .panel{background:var(--bg);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+.home .how > .wrap{max-width:1040px}
+.home .how-panel{border-radius:var(--r-lg)}
+.home .step-card{border-radius:var(--r-lg)}
+.home .step-feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.home .step-feats li{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.home .step-feats svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--sage)}
+.home .letter{text-align:left}
+.home .letter > h2{text-align:center}
+.home .letter > p{max-width:42rem;margin:0 auto 1.1em;line-height:1.75}
+.home .letter > .verse{max-width:42rem;margin:1.5em auto 2em}
+.home .letter u{text-underline-offset:0.18em}
+/* The nav pill takes on the colour behind it: a light frosted glass over the night sky and the dark page. Over the
+   cream page (light mode, below the hero) home.js adds html.nav-light and the pill turns light with dark text. */
+@media (prefers-color-scheme: light) {
+  html.nav-light .home .nav-pill { background: rgba(251, 247, 240, .72); border-color: var(--line); color: var(--ink); }
+  html.nav-light .home .nav-pill nav a { color: var(--ink); }
+  html.nav-light .home .nav-pill nav a:hover { color: var(--amber-text); }
+  html.nav-light .home .pill-outline { color: var(--ink); border-color: var(--line); }
+  html.nav-light .home .pill-cream { background: var(--amber); }
+}
+
 /* Dark: the same sky and sunrise, with the cream below it swapped for a modern grey, grey-white text and lighter grey
    cards. Follows the system setting. */
 @media (prefers-color-scheme: dark) {
@@ -477,6 +554,7 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
   .home .pill-cream { background: var(--ink); color: #1C1A17; }
   .home .pill-cream:hover { background: #fff; }
   .home .mail-dot { background: rgba(232, 120, 90, .2); color: #F29C80; }
+  .home .ev-urgent { background: rgba(232, 120, 90, .2); color: #F29C80; }
 }
 
 /* Opened from the app (in-app.js): no giving, pricing, self-host or home links, and the brand isn't a link. */

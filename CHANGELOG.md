@@ -2,6 +2,16 @@
 
 All dates are 2026. New entries go at the top.
 
+## Home page redesign and dark mode (Dec 14)
+- The home page follows the system's dark mode: the same night sky and sunrise, with a modern grey page, lighter grey
+  cards and grey-white text below it.
+- New "Be free from sin" letter above How Sunshine works; the "Let the light in" mission section is gone. Steps 2 to 4
+  are now Start monitoring (a feature list naming the detection models), Add a partner and Be free.
+- What your partner sees: a sample alert email beside the kinds of email a partner can get.
+- Get Sunshine: one card with a column per platform and its detection features, then a self-host strip. The donate card
+  is gone from the home page (Donate stays in the footer).
+- The nav pill is frosted glass that takes on the colour behind it; in light mode it turns light over the cream page.
+
 ## App updates from /updates/ (Dec 14)
 - `GET /updates/<file>` serves the Mac app's Sparkle appcast (`appcast.xml`), the Windows agent's manifest
   (`windows.json`) and the versioned `Sunshine-<version>.dmg` / `SunshineSetup-<version>.exe` they name, from R2
