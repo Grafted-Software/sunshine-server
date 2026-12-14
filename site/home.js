@@ -63,14 +63,14 @@
     var q = function (s) { return document.querySelector(s); };
     var stars = q(".stars"), hero = q(".home .hero-body");
     var scene = q(".scene"), layers = scene ? scene.querySelectorAll("[data-depth]") : [];
-    var queued = false, max = 1, vh = 1;
+    var queued = false, vh = 1;
 
-    function measure() { vh = window.innerHeight; max = Math.max(1, root.scrollHeight - vh); }
+    function measure() { vh = window.innerHeight; }
     function frame() {
       queued = false;
-      var y = window.scrollY, p = clamp(y / max), h = clamp(y / (vh * 0.8));
+      var y = window.scrollY;
       if (stars) stars.style.opacity = (0.9 * (1 - clamp(y / (vh * 0.6)))).toFixed(3);
-      if (hero) { hero.style.opacity = (1 - h).toFixed(3); hero.style.transform = "translate3d(0," + (h * 18).toFixed(2) + "vh,0)"; }
+      if (hero) hero.style.opacity = (1 - clamp(y / (vh * 0.5))).toFixed(3);
       if (scene) {
         var r = scene.getBoundingClientRect();
         if (r.top < vh) {
