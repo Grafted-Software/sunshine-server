@@ -518,7 +518,7 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 /* The letter is the panel that peeks into the bottom of the first screen (as .how did before). */
 .home #free{position:relative;z-index:2;margin-top:calc(-1 * var(--peek));padding-top:0;margin-bottom:64px}
 .home #free + .how{margin-top:0}
-.home #free > .panel{background:var(--card);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+.home #free .letter{background:var(--card);border:var(--flat);border-radius:var(--r-lg);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
 .home .how > .wrap{max-width:1040px}
 .home .how-panel{border-radius:var(--r-lg)}
 .home .step-card{border-radius:var(--r-lg)}
@@ -526,10 +526,12 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
 .home .step-feats li{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
 .home .step-feats svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--sage)}
 .home .letter{text-align:left}
-.home .letter > h2{text-align:center}
 .home .letter > p{max-width:42rem;margin:0 auto 1.1em;line-height:1.75}
 .home .letter > .verse{max-width:42rem;margin:1.5em auto 2em}
 .home .letter u{text-underline-offset:0.18em}
+/* Every home section: its title (and lede) centred above its card, outside the rounded corners. */
+.home .panel > h2{text-align:center}
+.home .sec-lede{max-width:720px;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:19px}
 /* The nav pill takes on the colour behind it: a light frosted glass over the night sky and the dark page. Over the
    cream page (light mode, below the hero) home.js adds html.nav-light and the pill turns light with dark text. */
 @media (prefers-color-scheme: light) {
