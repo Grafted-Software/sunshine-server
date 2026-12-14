@@ -462,6 +462,23 @@ html.jsm .reveal.in { opacity: 1; transform: none; }
   .home .sees-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Dark: the same sky and sunrise, with the cream below it swapped for a modern grey, grey-white text and lighter grey
+   cards. Follows the system setting. */
+@media (prefers-color-scheme: dark) {
+  .home {
+    --bg: #1F1F23; --card: #2C2C31; --ink: #ECE8E2; --muted: #A9A49E; --line: #3B3B41;
+    --amber-dark: #F0B457; --amber-text: #F0B457; --amber-tint: rgba(232, 163, 61, .16);
+    --sage: #8DB89A; --sage-tint: rgba(127, 165, 139, .18); --chip: #38383E;
+    /* The sunrise's last stops fade into the grey instead of cream. */
+    --sky-64: #9A7E70; --sky-74: #5A4C4E; --sky-100: #1F1F23;
+    color-scheme: dark;
+  }
+  .home :is(.btn-amber-pill, .btn-step, .btn-amber) { color: #1C1A17; }
+  .home .pill-cream { background: var(--ink); color: #1C1A17; }
+  .home .pill-cream:hover { background: #fff; }
+  .home .mail-dot { background: rgba(232, 120, 90, .2); color: #F29C80; }
+}
+
 /* Opened from the app (in-app.js): no giving, pricing, self-host or home links, and the brand isn't a link. */
 html.in-app a[href="/donate"], html.in-app a[href="/pricing"], html.in-app a[href="/self-host"],
 html.in-app nav a[href="/"], html.in-app a.gh, html.in-app .not-in-app { display: none !important; }
