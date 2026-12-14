@@ -12,6 +12,8 @@ All dates are 2026. New entries go at the top.
 - `brevoMail` is removed. Docker keeps Resend or SMTP; the Worker falls back to Resend only if the binding is missing.
 - Cloudflare has no idempotency key, so an urgent-email retry after a send that threw can arrive twice.
 - The privacy page lists Cloudflare, not Resend, as the email processor.
+- WorkOS (Production) sends sign-in emails (verification, codes, password reset) through its Cloudflare custom email
+  provider from `noreply@freesunshine.app`, instead of WorkOS's own workos-mail.com. Dashboard setting, no code.
 
 ## Contact address team@freesunshine.app (Dec 14)
 - The site and docs give `team@freesunshine.app` (was `sunshine@freesunshine.app` for an hour; both forward).
