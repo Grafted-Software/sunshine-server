@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import nodemailer from "nodemailer";
 import { cfLimiter, memoryLimiter } from "../src/limiter";
-import { resendMail } from "../src/mail";
+import { brevoMail, parseFrom, resendMail } from "../src/mail";
 import { smtpMail } from "../src/mail-smtp";
 
 test("resendMail posts the Resend payload with idempotency key and reply_to", async () => {
@@ -21,6 +21,38 @@ test("resendMail posts the Resend payload with idempotency key and reply_to", as
 test("resendMail returns false on HTTP error or network failure", async () => {
   expect(await resendMail("k", "f", (async () => new Response("", { status: 500 })) as unknown as typeof fetch).send({ to: "a", subject: "s", text: "t" })).toBe(false);
   expect(await resendMail("k", "f", (async () => { throw new Error("down"); }) as unknown as typeof fetch).send({ to: "a", subject: "s", text: "t" })).toBe(false);
+});
+
+test("brevoMail posts the Brevo payload with the sender split and replyTo", async () => {
+  let seen: { url: string; init: RequestInit } | null = null;
+  const mail = brevoMail("xkeysib", "Sunshine Accountability <reports@sun.test>", (async (url: string, init: RequestInit) => {
+    seen = { url, init };
+    return Response.json({ messageId: "1" }, { status: 201 });
+  }) as unknown as typeof fetch);
+  expect(await mail.send({ to: "p@example.com", subject: "s", text: "t", html: "<p>t</p>", replyTo: "a@example.com", idempotencyKey: "k1" })).toBe(true);
+  expect(seen!.url).toBe("https://api.brevo.com/v3/smtp/email");
+  expect((seen!.init.headers as Record<string, string>)["api-key"]).toBe("xkeysib");
+  expect(JSON.parse(String(seen!.init.body))).toEqual({
+    sender: { name: "Sunshine Accountability", email: "reports@sun.test" },
+    to: [{ email: "p@example.com" }],
+    subject: "s",
+    textContent: "t",
+    htmlContent: "<p>t</p>",
+    replyTo: { email: "a@example.com" },
+  });
+});
+
+test("brevoMail returns false and logs only the status on failure", async () => {
+  const lines: Record<string, unknown>[] = [];
+  const mail = brevoMail("k", "f@x.test", (async () => new Response("", { status: 400 })) as unknown as typeof fetch, (l) => lines.push(l));
+  expect(await mail.send({ to: "secret@example.com", subject: "private", text: "body" })).toBe(false);
+  expect(lines).toEqual([{ mail: "brevo", status: 400 }]);
+  expect(await brevoMail("k", "f", (async () => { throw new Error("down"); }) as unknown as typeof fetch).send({ to: "a", subject: "s", text: "t" })).toBe(false);
+});
+
+test("parseFrom splits a display name from the address", () => {
+  expect(parseFrom("Sunshine <r@x.test>")).toEqual({ name: "Sunshine", email: "r@x.test" });
+  expect(parseFrom("r@x.test")).toEqual({ email: "r@x.test" });
 });
 
 test("memoryLimiter allows N per window per key", async () => {
