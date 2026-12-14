@@ -2,6 +2,14 @@
 
 All dates are 2026. New entries go at the top.
 
+## Search and AI discoverability (Dec 14)
+- Every page has Open Graph and large Twitter card tags with a new 1200x630 share image (`site/og.png`, the hero).
+- Home and Pricing carry FAQPage structured data built from their visible questions; the app's SoftwareApplication data
+  adds Android, the download links, the Apache 2.0 licence and the GitHub repos.
+- An IndexNow key file lets us ping Bing and other IndexNow engines when pages change.
+- New `site/llms.txt`: a plain summary of Sunshine and its pages for chatbots and agents. The sitemap has lastmod dates.
+- The home title and description name Android, and Pricing counts Android among the free devices.
+
 ## Home page redesign and dark mode (Dec 14)
 - The home page follows the system's dark mode: the same night sky and sunrise, with a modern grey page, lighter grey
   cards and grey-white text below it.
