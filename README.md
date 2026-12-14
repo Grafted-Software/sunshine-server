@@ -62,8 +62,8 @@ Runs on the Workers **free** plan at pilot scale. Each request makes 5 to 11 D1 
    - Build command: leave empty
    - Deploy command: `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`. The migrations run on every deploy and are no-ops when nothing is new.
 3. Worker → Settings → Variables and secrets:
-   - Text: `PUBLIC_URL` = `https://sunshine.graftedsoftware.com` (the first custom domain in `wrangler.toml`; no trailing slash; `soulair.graftedsoftware.com` until Nov 16, now listed in `PUBLIC_URL_ALIASES`), and `MAIL_FROM` = `Sunshine Accountability <reports@freesunshine.app>` (Dec 14, 2026; freesunshine.app is authenticated in Brevo)
-   - Secrets: `BREVO_API_KEY` (mail goes through Brevo when it is set; without it, `RESEND_API_KEY` and Resend), `WORKOS_CLIENT_ID`, `WORKOS_API_KEY`
+   - Text: `PUBLIC_URL` = `https://sunshine.graftedsoftware.com` (the first custom domain in `wrangler.toml`; no trailing slash; `soulair.graftedsoftware.com` until Nov 16, now listed in `PUBLIC_URL_ALIASES`), and `MAIL_FROM` = `Sunshine Accountability <sunshine@graftedsoftware.com>` (sent through Resend; see the Dec 14 CHANGELOG entry for why not Brevo)
+   - Secrets: `RESEND_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_API_KEY`. Optional `BREVO_API_KEY` switches mail to Brevo; leave it unset on the managed service (Brevo tracks opens and rewrites links).
    - Optional secret: `DEVELOPER_EMAILS`, comma-separated. Only these accounts get `developer: true` in `GET /v1/settings`, and the iOS app (1.7.13 on) shows Settings → Developer only to them, or in a debug build. The Docker server reads the same variable.
 
    `keep_vars = true` in `wrangler.toml` keeps these across deploys.

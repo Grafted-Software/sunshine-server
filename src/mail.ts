@@ -37,7 +37,7 @@ export function parseFrom(from: string): { name?: string; email: string } {
 }
 
 /**
- * Brevo's transactional API (Dec 14: the managed service sends through it, from reports@freesunshine.app). Brevo has
+ * Brevo's transactional API, used when BREVO_API_KEY is set. Off on the managed service: Brevo's free plan tracks opens and rewrites links. Brevo has
  * no idempotency key, so a queue retry after a send that timed out can deliver twice; the key is ignored here.
  */
 export function brevoMail(
