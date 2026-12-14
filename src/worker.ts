@@ -3,7 +3,7 @@ import { createApp } from "./app";
 import { type D1Database, d1Db } from "./db-d1";
 import type { Deps } from "./deps";
 import { cfLimiter, type RateLimitBinding } from "./limiter";
-import { resendMail } from "./mail";
+import { brevoMail, resendMail } from "./mail";
 import { type R2BucketLike, r2Models } from "./models";
 import { runScheduler, sendQueuedDigest } from "./scheduler";
 
@@ -11,7 +11,9 @@ type Env = {
   DB: D1Database;
   SYNC_LIMIT: RateLimitBinding;
   AUTH_LIMIT: RateLimitBinding;
-  RESEND_API_KEY: string;
+  /** Secret. Set: mail goes through Brevo (Dec 14). Unset: through Resend. */
+  BREVO_API_KEY?: string;
+  RESEND_API_KEY?: string;
   MAIL_FROM: string;
   PUBLIC_URL: string;
   /** Comma-separated old host names (wrangler.toml `[vars]`): `soulair.graftedsoftware.com` since the Nov 16 move. */
@@ -47,7 +49,9 @@ const hostList = (s: string | undefined) => (s ?? "").split(",").map((h) => h.tr
 
 const deps = (env: Env): Deps => ({
   db: d1Db(env.DB),
-  mail: resendMail(env.RESEND_API_KEY, env.MAIL_FROM, undefined, log),
+  mail: env.BREVO_API_KEY
+    ? brevoMail(env.BREVO_API_KEY, env.MAIL_FROM, undefined, log)
+    : resendMail(env.RESEND_API_KEY ?? "", env.MAIL_FROM, undefined, log),
   now: () => new Date(),
   mode: "managed",
   publicUrl: env.PUBLIC_URL.replace(/\/$/, ""),

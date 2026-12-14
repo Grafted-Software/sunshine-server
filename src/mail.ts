@@ -29,3 +29,46 @@ export function resendMail(
     },
   };
 }
+
+/** `Name <address>` or a bare address, as MAIL_FROM is written. */
+export function parseFrom(from: string): { name?: string; email: string } {
+  const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from);
+  return m ? { ...(m[1] ? { name: m[1].replace(/^"|"$/g, "") } : {}), email: m[2].trim() } : { email: from.trim() };
+}
+
+/**
+ * Brevo's transactional API (Dec 14: the managed service sends through it, from reports@freesunshine.app). Brevo has
+ * no idempotency key, so a queue retry after a send that timed out can deliver twice; the key is ignored here.
+ */
+export function brevoMail(
+  apiKey: string,
+  from: string,
+  fetchFn: typeof fetch = ((i, init) => fetch(i, init)) as typeof fetch,
+  log: (line: Record<string, unknown>) => void = () => {},
+): Mail {
+  const sender = parseFrom(from);
+  return {
+    async send(m) {
+      try {
+        const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            sender,
+            to: [{ email: m.to }],
+            subject: m.subject,
+            textContent: m.text,
+            ...(m.html ? { htmlContent: m.html } : {}),
+            ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}),
+          }),
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (!r.ok) log({ mail: "brevo", status: r.status });
+        return r.ok;
+      } catch (err) {
+        log({ mail: "brevo", error: err instanceof Error ? err.name : "unknown" });
+        return false;
+      }
+    },
+  };
+}

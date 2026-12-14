@@ -2,6 +2,16 @@
 
 All dates are 2026. New entries go at the top.
 
+## Website on freesunshine.app (Dec 14)
+- The website moved to `https://freesunshine.app` (custom domains `freesunshine.app` and `www.freesunshine.app` on the
+  Worker). Cloudflare Redirect Rules send `www` and the old hosts' website paths there with a 301, path and query kept;
+  `/v1/*`, `/p/*`, `/email/*` and `/safari-check` still answer on `sunshine.graftedsoftware.com` and
+  `soulair.graftedsoftware.com`, so no app or old email link breaks (docs/PROJECT.md "The website").
+- Canonical links, sitemap and robots point at freesunshine.app; the contact address is `sunshine@freesunshine.app`.
+- Partner emails come from `Sunshine Accountability <reports@freesunshine.app>` through Brevo (`brevoMail` in
+  `src/mail.ts`, used when the `BREVO_API_KEY` secret is set; Resend stays for Docker and as the fallback). Brevo has no
+  idempotency key, so a digest retried after a timed-out send can arrive twice.
+
 ## Partner emails from sunshine@ (Dec 14)
 - Partner emails (reports, alerts, invites) now come from `Sunshine Accountability <sunshine@graftedsoftware.com>`
   instead of `reports@`. `MAIL_FROM` is a dashboard var (`keep_vars`), so the change is live without a deploy; the

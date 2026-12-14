@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /v1/
 Disallow: /p/
-Sitemap: https://sunshine.graftedsoftware.com/sitemap.xml
+Sitemap: https://freesunshine.app/sitemap.xml

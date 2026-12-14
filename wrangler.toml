@@ -6,8 +6,12 @@ keep_vars = true
 # Serves the managed API on its custom domain (the graftedsoftware.com zone must be on this Cloudflare account).
 # sunshine.graftedsoftware.com is the address from Nov 16. soulair.graftedsoftware.com stays for good: older apps sync on it,
 # and emails sent before the move carry their stop, confirm and logo links on it.
+# freesunshine.app (Dec 14) serves the website; www and the website paths of the two old hosts 301 to it through Cloudflare
+# Redirect Rules (docs/PROJECT.md "The website"), so the old hosts still answer /v1/*, /p/*, /email/* and /safari-check.
 routes = [
   { pattern = "sunshine.graftedsoftware.com", custom_domain = true },
+  { pattern = "freesunshine.app", custom_domain = true },
+  { pattern = "www.freesunshine.app", custom_domain = true },
   { pattern = "soulair.graftedsoftware.com", custom_domain = true },
 ]
 
