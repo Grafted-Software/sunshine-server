@@ -1,6 +1,6 @@
 import type { Deps } from "./deps";
 import { urgentEmail } from "./emails";
-import { activePartners, stopUrl } from "./partners";
+import { activePartners, emailBase, stopUrl } from "./partners";
 import { iso } from "./util";
 
 export type EventRow = {
@@ -29,7 +29,7 @@ export async function sendUrgent(deps: Deps, eventId: string) {
   if (!e || e.emailed_at || e.email_attempts >= MAX_EMAIL_ATTEMPTS) return;
   let ok = true;
   for (const p of await activePartners(deps, e.user_id)) {
-    const m = urgentEmail({ ...e, stopUrl: stopUrl(deps, p.token), replyName: e.user_email ? e.name : null, base: deps.publicUrl });
+    const m = urgentEmail({ ...e, stopUrl: stopUrl(deps, p.token), replyName: e.user_email ? e.name : null, base: emailBase(deps) });
     const sent = await deps.mail.send({
       ...m, to: p.email, replyTo: e.user_email ?? undefined, idempotencyKey: `urgent:${e.id}:${p.id}`,
     });

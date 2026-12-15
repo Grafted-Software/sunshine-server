@@ -2,6 +2,12 @@
 
 All dates are 2026. New entries go at the top.
 
+## Email links on freesunshine.app (Dec 15)
+- The stop and confirm links and the logo in every partner email now use the website's host, `https://freesunshine.app`
+  (new `EMAIL_URL` var in `wrangler.toml`; without it, `PUBLIC_URL` as before). The API stays on
+  `sunshine.graftedsoftware.com`, and `/p/*` keeps answering there and on `soulair.graftedsoftware.com`, so links in
+  emails already sent still work.
+
 ## Search and AI discoverability (Dec 14)
 - Every page has Open Graph and large Twitter card tags with a new 1200x630 share image (`site/og.png`, the hero).
 - Home and Pricing carry FAQPage structured data built from their visible questions; the app's SoftwareApplication data

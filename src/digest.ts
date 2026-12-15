@@ -1,6 +1,6 @@
 import type { Deps } from "./deps";
 import { digestEmail, issueLine, type Issue } from "./emails";
-import { activePartners, stopUrl } from "./partners";
+import { activePartners, emailBase, stopUrl } from "./partners";
 import type { EventRow } from "./urgent";
 import type { Hono } from "hono";
 import type { Env } from "./http";
@@ -81,7 +81,7 @@ export async function sendDigest(deps: Deps, u: UserRow, periodStart: string) {
   for (const p of partners) {
     const m = digestEmail({
       name: u.name, tz: u.tz, freq: u.digest_freq, start: periodStart, end, events, issues,
-      stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: deps.publicUrl,
+      stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: emailBase(deps),
     });
     if (await deps.mail.send({ ...m, to: p.email, replyTo: u.email ?? undefined, idempotencyKey: `digest:${u.id}:${periodStart}:${content}:${p.id}` }))
       delivered++;
