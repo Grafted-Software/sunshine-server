@@ -83,6 +83,9 @@ MAIL_FROM = "Sunshine Accountability <reports@freesunshine.app>"
 APP_REDIRECT = "sunshine://auth"
 # Old host names: a WorkOS sign-in started on one is sent to PUBLIC_URL first (src/auth-workos.ts).
 PUBLIC_URL_ALIASES = "soulair.graftedsoftware.com"
+# Links and the logo in emails (stop, confirm) use the website's host (Dec 15). The /p/* and /email/* paths answer on
+# every host, so links in emails sent before keep working on sunshine./soulair.graftedsoftware.com.
+EMAIL_URL = "https://freesunshine.app"
 # The website's Donate button (GET /donate redirects here). Empty: /donate says online giving opens soon.
 DONATE_URL = "https://donate.stripe.com/9B67sKfQbf0Od9F4jbao800"
 

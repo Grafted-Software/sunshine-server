@@ -16,7 +16,9 @@ export type Partner = { id: string; email: string; token: string };
 export const activePartners = (deps: Deps, userId: string) =>
   deps.db.all<Partner>("SELECT id, email, token FROM partners WHERE user_id = ? AND status = 'active'", [userId]);
 
-export const stopUrl = (deps: Deps, token: string) => `${deps.publicUrl}/p/stop/${token}`;
+/** Base of every link in an email: `emailUrl`, else `publicUrl`. */
+export const emailBase = (deps: Deps) => deps.emailUrl ?? deps.publicUrl;
+export const stopUrl = (deps: Deps, token: string) => `${emailBase(deps)}/p/stop/${token}`;
 
 export function partnerRoutes(app: Hono<Env>, deps: Deps) {
   app.get("/v1/partners", async (c) => {
@@ -47,7 +49,7 @@ export function partnerRoutes(app: Hono<Env>, deps: Deps) {
     if (existing) await deps.db.run("UPDATE partners SET status = 'pending', token = ?, invited_at = ? WHERE id = ?", [token, at, id]);
     else await deps.db.run("INSERT INTO partners (id, user_id, email, token, invited_at) VALUES (?, ?, ?, ?, ?)", [id, userId, email, token, at]);
     const user = await getUser(deps, userId);
-    const ok = await deps.mail.send({ to: email, ...confirmEmail(user.name, `${deps.publicUrl}/p/confirm/${token}`, deps.publicUrl) });
+    const ok = await deps.mail.send({ to: email, ...confirmEmail(user.name, `${emailBase(deps)}/p/confirm/${token}`, emailBase(deps)) });
     if (!ok) {
       // The invite never reached them, so don't start the 24h throttle. Put back the previous invited_at (NULL for a new row).
       await deps.db.run("UPDATE partners SET invited_at = ? WHERE id = ?", [existing?.invited_at ?? null, id]);
@@ -63,7 +65,7 @@ export function partnerRoutes(app: Hono<Env>, deps: Deps) {
     if (!p) return c.json({ error: "not_found" }, 404);
     if (p.status === "active") {
       const user = await getUser(deps, userId);
-      const ok = await deps.mail.send({ to: p.email, ...removedEmail(user.name, deps.publicUrl) });
+      const ok = await deps.mail.send({ to: p.email, ...removedEmail(user.name, emailBase(deps)) });
       if (!ok) return c.json({ error: "email_failed" }, 502);
     }
     await deps.db.run("DELETE FROM partners WHERE id = ?", [p.id]);

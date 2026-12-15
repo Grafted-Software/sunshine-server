@@ -4,7 +4,7 @@ import { gapMinutes } from "./digest";
 import { deletedEmail, hm } from "./emails";
 import type { Deps } from "./deps";
 import type { Env } from "./http";
-import { activePartners } from "./partners";
+import { activePartners, emailBase } from "./partners";
 import { changeStmt, getUser } from "./users";
 import { iso, newId, randomToken, sha256hex } from "./util";
 
@@ -77,7 +77,7 @@ export function accountRoutes(app: Hono<Env>, deps: Deps) {
     // Partners must not be able to block deletion (App Store rule), so a failed email is counted, not fatal.
     let partner_failed = 0;
     for (const p of await activePartners(deps, userId))
-      if (!(await deps.mail.send({ to: p.email, ...deletedEmail(user.name, deps.publicUrl) }).catch(() => false))) partner_failed++;
+      if (!(await deps.mail.send({ to: p.email, ...deletedEmail(user.name, emailBase(deps)) }).catch(() => false))) partner_failed++;
     if (partner_failed) deps.log({ route: "/v1/account", partner_failed });
     // The WorkOS user goes too, and with it any Sign in with Apple or Google link it holds (App Store 5.1.1(v)).
     // A failure is logged, not fatal: the account's data is erased below either way.

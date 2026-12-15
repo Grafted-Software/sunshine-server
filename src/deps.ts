@@ -19,6 +19,11 @@ export type Deps = {
    * WorkOS sign-in started on one is sent to `publicUrl` first, so its cookie is on the host the callback returns to.
    */
   publicUrlAliases?: string[];
+  /**
+   * Base URL for links and the logo in emails, no trailing slash: the website's host (`https://freesunshine.app` on the
+   * managed server since Dec 15). Absent: `publicUrl`. Every host serves the same `/p/*` and `/email/*` paths.
+   */
+  emailUrl?: string;
   version: string;
   openSignup: boolean;
   reportRetentionDays: number;

@@ -63,6 +63,22 @@ test("urgent event emails each active partner once, even on retry", async () => 
   expect(t.sent[0]!.idempotencyKey).toBe(`urgent:${e.id}:${(await t.deps.db.first<{ id: string }>("SELECT id FROM partners WHERE email = ?", [t.sent[0]!.to]))!.id}`);
 });
 
+test("email links and the logo use emailUrl when it is set, and the stop link answers on every host", async () => {
+  const t = setup();
+  t.deps.emailUrl = "https://site.test";
+  const tok = await registered(t);
+  await t.call("POST", "/v1/partners", { email: "a@example.com" }, tok);
+  const confirm = t.sent.at(-1)!.text.match(/https:\/\/site\.test\/p\/confirm\/([\w-]+)/)![1]!;
+  await t.app.request(`/p/confirm/${confirm}`, { method: "POST" });
+  await sync(t, tok, [ev()]);
+  const m = t.sent.at(-1)!;
+  const link = m.text.match(/https:\/\/site\.test\/p\/stop\/\S+/)![0];
+  expect(m.html).toContain('src="https://site.test/email/logo.png"');
+  expect(m.text).not.toContain("https://sun.test/");
+  // The Worker answers /p/* the same on the website host and the old API hosts, so old emails keep working.
+  expect((await t.app.request(link.replace("https://site.test", "https://sun.test"))).status).toBe(200);
+});
+
 test("failed urgent email leaves emailed_at null for retry", async () => {
   const t = setup();
   const tok = await registered(t);

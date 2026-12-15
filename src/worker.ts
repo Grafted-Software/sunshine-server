@@ -18,6 +18,8 @@ type Env = {
   PUBLIC_URL: string;
   /** Comma-separated old host names (wrangler.toml `[vars]`): `soulair.graftedsoftware.com` since the Nov 16 move. */
   PUBLIC_URL_ALIASES?: string;
+  /** Base URL for email links and the logo (wrangler.toml `[vars]`, `https://freesunshine.app`). Absent: PUBLIC_URL. */
+  EMAIL_URL?: string;
   WORKOS_CLIENT_ID: string;
   WORKOS_API_KEY: string;
   APP_REDIRECT: string;
@@ -56,6 +58,7 @@ const deps = (env: Env): Deps => ({
   mode: "managed",
   publicUrl: env.PUBLIC_URL.replace(/\/$/, ""),
   publicUrlAliases: hostList(env.PUBLIC_URL_ALIASES),
+  emailUrl: env.EMAIL_URL?.replace(/\/$/, "") || undefined,
   version: pkg.version,
   openSignup: false,
   reportRetentionDays: 90,

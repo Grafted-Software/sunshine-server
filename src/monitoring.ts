@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Deps } from "./deps";
 import { APPS_OFF, appsRemovedLine, computer, nApps, offEmail } from "./emails";
 import { body, type Env } from "./http";
-import { activePartners, stopUrl } from "./partners";
+import { activePartners, emailBase, stopUrl } from "./partners";
 import { changeStmt, getUser, type UserRow } from "./users";
 import { addMinutes, iso } from "./util";
 
@@ -65,7 +65,7 @@ export function monitoringRoutes(app: Hono<Env>, deps: Deps) {
     if ((apps?.email ?? (b.state === "off" && (b.source !== "screen" || pc !== null))) && (!u.monitoring_off_emailed_at || u.monitoring_off_emailed_at <= iso(addMinutes(now, -OFF_EMAIL_GAP_MINUTES)))) {
       // No retry here: while emailed_at stays null, the next off tries again. The change line is written either way.
       for (const p of await activePartners(deps, id)) {
-        const m = offEmail({ name: u.name, subject: line.subject, tz: u.tz, at: nowIso, what: line.what, stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: deps.publicUrl });
+        const m = offEmail({ name: u.name, subject: line.subject, tz: u.tz, at: nowIso, what: line.what, stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: emailBase(deps) });
         const ok = await deps.mail.send({ ...m, to: p.email, replyTo: u.email ?? undefined, idempotencyKey: `off:${b.source}:${id}:${nowIso.slice(0, 16)}:${p.id}` });
         emailed = ok || emailed;
       }
