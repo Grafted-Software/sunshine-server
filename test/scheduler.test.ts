@@ -382,7 +382,7 @@ test("many stale devices open their gaps in one query, with unique UUID ids", as
   expect(gaps.every((g) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(g.id))).toBe(true);
   expect(new Set(gaps.map((g) => g.id)).size).toBe(5);
   expect(gaps.every((g) => g.started_at === "2026-10-20T12:00:00.000Z")).toBe(true);
-  expect(q.n).toBeLessThan(8); // stale gaps, retries, users, two cleanups; not one per device
+  expect(q.n).toBeLessThan(9); // stale gaps, retries, off checks, users, two cleanups; not one per device
   await runScheduler(t.deps);
   expect(await count(t, "gaps")).toBe(5); // already open, not opened twice
 });

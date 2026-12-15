@@ -2,6 +2,17 @@
 
 All dates are 2026. New entries go at the top.
 
+## Device list in reports; short offs aren't emailed (Dec 15)
+- Every report ends with a Devices list: each device by kind (iPhone, iPad, Mac, Windows PC, Android; never its own
+  name) with its status (Monitoring, Not monitoring, Signed out since, or a phone's last check-in).
+- A sign-out on any device, or monitoring turned off on a computer or Android, is now a device off (`offs.ts`, migration
+  `0010_device_offs.sql`). Partners get the "turned off" email only if it's still off 2 minutes later, so signing out
+  and straight back in no longer emails them. Every off is still an issue in the report, with how long it lasted
+  ("Mac: signed out of Sunshine for 40 s") or that it hasn't ended.
+- "No signed-in devices" no longer counts a device that signed out.
+- Server only: every client (iOS, Mac, Windows, Android) already sends the sign-out, the screen off and on, and its
+  sharing heartbeat.
+
 ## Email links on freesunshine.app (Dec 15)
 - The stop and confirm links and the logo in every partner email now use the website's host, `https://freesunshine.app`
   (new `EMAIL_URL` var in `wrangler.toml`; without it, `PUBLIC_URL` as before). The API stays on

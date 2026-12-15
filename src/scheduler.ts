@@ -1,6 +1,7 @@
 import { ALERT_RETENTION_DAYS } from "./alerts";
 import type { Deps } from "./deps";
 import { isDue, sendDigest } from "./digest";
+import { checkOff, dueOffChecks } from "./offs";
 import { MAX_EMAIL_ATTEMPTS, sendUrgent } from "./urgent";
 import type { UserRow } from "./users";
 import { addMinutes, iso } from "./util";
@@ -38,6 +39,12 @@ export async function runScheduler(deps: Deps) {
     [MAX_EMAIL_ATTEMPTS, deps.schedulerBudget?.urgentRetries ?? 100]);
   for (const e of retry)
     try { await sendUrgent(deps, e.id); } catch (err) { fail("urgent_retry", err); }
+
+  // Backstop for the grace check (offs.ts): a queue message that never arrived, or a Docker restart.
+  try {
+    for (const o of await dueOffChecks(deps, deps.schedulerBudget?.urgentRetries ?? 100))
+      try { await checkOff(deps, o.id); } catch (err) { fail("off_check", err); }
+  } catch (err) { fail("off_check", err); }
 
   // ponytail: scans every user each run; fine into the thousands, add a due-at index past that.
   const users = await deps.db.all<DigestUser>(WITH_PARTNER);

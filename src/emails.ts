@@ -217,6 +217,8 @@ export const interpret = (name: string) => ({
 export const digestEmail = (x: {
   name: string; tz: string; freq: string; start: string; end: string;
   events: DigestEvent[]; issues: Issue[]; stopUrl: string; replyName: string | null; base: string;
+  /** Every device by kind with its monitoring status (offs.ts `deviceStatus`). Shown in every report, all clear too. */
+  devices?: { label: string; status: string }[];
 }) => {
   const real = x.events.filter((e) => e.category !== "test");
   const tests = x.events.filter((e) => e.category === "test");
@@ -249,6 +251,7 @@ export const digestEmail = (x: {
     if (tests.length) out.push("", `Test mode events: ${tests.length}`, ...list(tests, line));
     if (x.issues.length) out.push("", "Issues:", ...list(x.issues, (i) => `  ${issue(i)}`));
   }
+  if (x.devices?.length) out.push("", "Devices:", ...x.devices.map((d) => `  ${d.label}: ${d.status}`));
   out.push("", footer(x.stopUrl, x.replyName));
 
   // HTML mirrors the text: a status halo and title, count tiles, then one row per alert or issue with its badge.
@@ -288,6 +291,8 @@ export const digestEmail = (x: {
         stackRow({ badges: [badge("Issue", "amber")], title: esc(i.text), lines: i.at ? [esc(fmt(i.at, x.tz))] : [], lead: false })).join("") +
         moreRow(x.issues.length));
   }
+  if (x.devices?.length)
+    body += label("Devices") + rows(x.devices.map((d) => stackRow({ badges: [], title: esc(d.label), lines: [esc(d.status)], lead: false })).join(""));
   return {
     subject, text: out.join("\n"),
     html: layout({

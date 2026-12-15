@@ -37,6 +37,11 @@ export type Deps = {
    * `schedulerBudget.digests` itself, and the queue consumer sends them with `sendQueuedDigest`.
    */
   digestQueue?: { send(userIds: string[]): Promise<void> };
+  /**
+   * Runs `checkOff(offId)` after `delaySeconds` (offs.ts): a delayed queue message on the Worker, a timer on Docker.
+   * Absent (tests): the scheduler's backstop runs due checks every 15 minutes.
+   */
+  offCheck?: (offId: string, delaySeconds: number) => Promise<void>;
   syncLimiter: Limiter;
   authLimiter: Limiter;
   /** Self-hosted only. */

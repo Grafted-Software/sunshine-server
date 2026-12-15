@@ -4,6 +4,7 @@ import type { Deps } from "./deps";
 import { body, type Env } from "./http";
 import { sendUrgent } from "./urgent";
 import { getUser, toSettings } from "./users";
+import { endOff } from "./offs";
 import { iso, newId } from "./util";
 import type { Stmt } from "./db";
 
@@ -24,6 +25,8 @@ export async function recordHeartbeat(deps: Deps, deviceId: string, sharing: boo
   ];
   if (!open && !sharing) stmts.push({ sql: "INSERT INTO gaps (id, device_id, started_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING", params: [newId(), deviceId, at] });
   if (open && sharing) stmts.push({ sql: "UPDATE gaps SET ended_at = ? WHERE id = ?", params: [iso(deps.now()), open.id] });
+  // Sharing again is monitoring back on: it ends a quit (a sign-out waits for the sign-in).
+  if (sharing) stmts.push(endOff(deps, deviceId, ["screen"]));
   await deps.db.batch(stmts);
 }
 

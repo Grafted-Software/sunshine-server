@@ -5,6 +5,7 @@ import type { Deps } from "./deps";
 import { cfLimiter, type RateLimitBinding } from "./limiter";
 import { cloudflareMail, resendMail, type SendEmailBinding } from "./mail";
 import { type R2BucketLike, r2Models } from "./models";
+import { checkOff } from "./offs";
 import { runScheduler, sendQueuedDigest } from "./scheduler";
 
 type Env = {
@@ -33,8 +34,9 @@ type Env = {
   DONATE_URL?: string;
 };
 
-type DigestJob = { userId: string };
-type QueueBinding = { sendBatch(messages: { body: DigestJob }[]): Promise<unknown> };
+/** A due digest, or (Dec 15) a device off's grace check, sent with a delay. */
+type DigestJob = { userId: string } | { offId: string };
+type QueueBinding = { sendBatch(messages: { body: DigestJob; delaySeconds?: number }[]): Promise<unknown> };
 type QueueBatch = { messages: { body: DigestJob; ack(): void; retry(): void }[] };
 
 /** sendBatch takes at most 100 messages per call. */
@@ -64,6 +66,7 @@ const deps = (env: Env): Deps => ({
   reportRetentionDays: 90,
   schedulerBudget: { digests: 4, urgentRetries: 4 },
   digestQueue: env.DIGEST_QUEUE ? cfQueue(env.DIGEST_QUEUE) : undefined,
+  offCheck: env.DIGEST_QUEUE ? async (offId, delaySeconds) => { await env.DIGEST_QUEUE!.sendBatch([{ body: { offId }, delaySeconds }]); } : undefined,
   syncLimiter: cfLimiter(env.SYNC_LIMIT),
   authLimiter: cfLimiter(env.AUTH_LIMIT),
   workos: { clientId: env.WORKOS_CLIENT_ID, apiKey: env.WORKOS_API_KEY, appRedirect: env.APP_REDIRECT, fetch: ((i, init) => fetch(i, init)) as typeof fetch },
@@ -83,7 +86,8 @@ export default {
     const d = deps(env);
     for (const m of batch.messages) {
       try {
-        await sendQueuedDigest(d, m.body.userId);
+        if ("offId" in m.body) await checkOff(d, m.body.offId);
+        else await sendQueuedDigest(d, m.body.userId);
         m.ack();
       } catch (err) {
         log({ queue: "digest", error: err instanceof Error ? err.name : "unknown" });
