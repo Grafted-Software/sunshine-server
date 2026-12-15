@@ -7,6 +7,7 @@ import { memoryLimiter } from "./limiter";
 import { resendMail } from "./mail";
 import { smtpMail } from "./mail-smtp";
 import { type ModelStore, parseManifests, tuningFile } from "./models";
+import { checkOff } from "./offs";
 import { runScheduler } from "./scheduler";
 
 const env = process.env;
@@ -61,6 +62,10 @@ const deps: Deps = {
       : env.TRUST_PROXY === "1"
         ? (c.req.header("x-forwarded-for")?.split(",").pop()?.trim() || "unknown")
         : (getConnInfo(c).remote.address ?? "unknown"),
+  // Lost on a restart; the scheduler's backstop sends it within 15 minutes then.
+  offCheck: async (offId, delaySeconds) => {
+    setTimeout(() => checkOff(deps, offId).catch((e) => log({ off_check: "error", error: e instanceof Error ? e.name : "unknown" })), delaySeconds * 1000);
+  },
   developerEmails: (env.DEVELOPER_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean),
   log,
 };

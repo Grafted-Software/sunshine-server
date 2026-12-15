@@ -4,6 +4,7 @@ import { activePartners, emailBase, stopUrl } from "./partners";
 import type { EventRow } from "./urgent";
 import type { Hono } from "hono";
 import type { Env } from "./http";
+import { deviceLabels, deviceStatus, offIssue, type DeviceRow, type OffRow } from "./offs";
 import { getUser, type Change, type UserRow } from "./users";
 import { iso, newId, sha256hex } from "./util";
 
@@ -71,16 +72,28 @@ export async function sendDigest(deps: Deps, u: UserRow, periodStart: string) {
   const minutesOff = gapMinutes(gapRows, end);
   const changes = JSON.parse(u.settings_changes) as Change[];
   const urgent = events.filter((e) => e.category !== "test" && e.tier === "urgent");
-  const { n: devices } = (await deps.db.first<{ n: number }>("SELECT COUNT(*) AS n FROM devices WHERE user_id = ?", [u.id]))!;
-  const issues = digestIssues(changes, u, periodStart, end, devices);
+  const devices = await deps.db.all<DeviceRow>(
+    "SELECT id, platform, name, sharing, last_sync_at, created_at FROM devices WHERE user_id = ?", [u.id]);
+  const offs = await deps.db.all<OffRow>(
+    "SELECT id, device_id, kind, started_at, ended_at FROM device_offs WHERE user_id = ? AND started_at <= ? ORDER BY started_at", [u.id, end]);
+  const open = offs.filter((o) => !o.ended_at);
+  const signedOut = new Set(open.filter((o) => o.kind === "signed_out").map((o) => o.device_id));
+  const labels = deviceLabels(devices);
+  // Every device off is an issue, however short (the owner, Dec 15), in time order with the change lines.
+  const timed = [
+    ...digestIssues(changes, u, periodStart, end, devices.length - signedOut.size),
+    ...offs.flatMap((o) => (labels.has(o.device_id) ? [offIssue(o, labels.get(o.device_id)!)] : [])),
+  ];
+  const issues = [...timed.filter((i) => i.at).sort((a, b) => a.at!.localeCompare(b.at!)), ...timed.filter((i) => !i.at)];
+  const deviceList = deviceStatus(devices, open, end, u.tz);
 
   // The key covers exactly what this report says, so a retry of the same report dedupes but a concurrent send with
   // more in it (scheduler vs send-now) is never dropped as a duplicate while its extra events get deleted.
-  const content = (await sha256hex([...events.map((e) => `${e.id}${e.false_alarm_at ? "!" : ""}`), u.settings_changes, String(issues.length)].join("|"))).slice(0, 16);
+  const content = (await sha256hex([...events.map((e) => `${e.id}${e.false_alarm_at ? "!" : ""}`), u.settings_changes, ...offs.map((o) => `${o.id}${o.ended_at ?? ""}`), String(issues.length)].join("|"))).slice(0, 16);
   let delivered = 0;
   for (const p of partners) {
     const m = digestEmail({
-      name: u.name, tz: u.tz, freq: u.digest_freq, start: periodStart, end, events, issues,
+      name: u.name, tz: u.tz, freq: u.digest_freq, start: periodStart, end, events, issues, devices: deviceList,
       stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: emailBase(deps),
     });
     if (await deps.mail.send({ ...m, to: p.email, replyTo: u.email ?? undefined, idempotencyKey: `digest:${u.id}:${periodStart}:${content}:${p.id}` }))
@@ -121,6 +134,8 @@ export async function sendDigest(deps: Deps, u: UserRow, periodStart: string) {
     ...chunks(gapRows.filter((g) => !g.ended_at).map((g) => g.id)).map((ids) => ({
       sql: `UPDATE gaps SET started_at = ? WHERE ended_at IS NULL AND id IN (${marks(ids)})`, params: [end, ...ids],
     })),
+    // An off that ended is reported once; one still open is reported again ("still off") until it ends.
+    ...chunks(offs.filter((o) => o.ended_at).map((o) => o.id)).map((ids) => ({ sql: `DELETE FROM device_offs WHERE id IN (${marks(ids)})`, params: ids })),
     { sql: "UPDATE users SET settings_changes = '[]' WHERE id = ? AND settings_changes = ?", params: [u.id, u.settings_changes] },
   ]);
   return true;

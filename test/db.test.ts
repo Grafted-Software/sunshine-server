@@ -9,7 +9,7 @@ test("migrations create every table", async () => {
   const db = sqliteDb(":memory:");
   const rows = await db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name");
   expect(rows.map((r) => r.name)).toEqual([
-    "alerts", "credentials", "devices", "gaps", "login_codes", "partners", "pending_events", "reports", "users",
+    "alerts", "credentials", "device_offs", "devices", "gaps", "login_codes", "partners", "pending_events", "reports", "users",
   ]);
 });
 
@@ -36,7 +36,7 @@ test("a file DB at user_version 1 gets 0002 applied, and reopening is a no-op", 
   for (let i = 0; i < 2; i++) {
     const db = sqliteDb(path);
     expect(await db.all("SELECT invited_at FROM partners")).toEqual([]);
-    expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 9 });
+    expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 10 });
   }
   rmSync(dir, { recursive: true });
 });
@@ -52,7 +52,7 @@ test("a file DB at user_version 2 gets 0003 applied", async () => {
   old.close();
   const db = sqliteDb(path);
   expect(await db.first<{ monitoring_off_emailed_at: null }>("SELECT monitoring_off_emailed_at FROM users")).toEqual({ monitoring_off_emailed_at: null });
-  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 9 });
+  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 10 });
   rmSync(dir, { recursive: true });
 });
 
@@ -70,7 +70,7 @@ test("a file DB at user_version 3 gets 0004 applied", async () => {
   const db = sqliteDb(path);
   expect(await db.first<object>("SELECT safari_seen_at, safari_enabled, safari_enabled_at FROM users")).toEqual({ safari_seen_at: null, safari_enabled: 0, safari_enabled_at: null });
   expect(await db.first<object>("SELECT channel FROM pending_events")).toEqual({ channel: "screen" });
-  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 9 });
+  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 10 });
   rmSync(dir, { recursive: true });
 });
 
@@ -85,6 +85,6 @@ test("a file DB at user_version 4 gets 0005 applied", async () => {
   old.close();
   const db = sqliteDb(path);
   expect(await db.first<object>("SELECT blocked_apps, apps_blocking FROM users")).toEqual({ blocked_apps: 0, apps_blocking: 0 });
-  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 9 });
+  expect(await db.first<{ user_version: number }>("PRAGMA user_version")).toEqual({ user_version: 10 });
   rmSync(dir, { recursive: true });
 });

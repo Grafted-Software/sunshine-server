@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { checkOff, dueOffChecks } from "../src/offs";
 import { runScheduler } from "../src/scheduler";
 import { registered, setup, withPartner, type T } from "./helpers";
 
@@ -46,46 +47,132 @@ test("screen sharing off writes a change line and emails nobody", async () => {
   expect(await (await off(t, tok, "safari")).json()).toEqual({ ok: true, emailed: true });
 });
 
-const computerToken = async (t: T, platform: "windows" | "macos" | "android") => {
-  const r = await t.call("POST", "/v1/auth/login", { username: "alex", password: "correct horse battery", device: { platform, name: "Computer" } });
+const computerToken = async (t: T, platform: "windows" | "macos" | "android" | "ios", install_id = "install-1") => {
+  const r = await t.call("POST", "/v1/auth/login", { username: "alex", password: "correct horse battery", device: { platform, name: "Computer", install_id } });
   return ((await r.json()) as { token: string }).token;
 };
+/** What the queue (or the scheduler's backstop) runs once the grace has passed. */
+const graceChecks = async (t: T) => {
+  for (const o of await dueOffChecks(t.deps, 100)) await checkOff(t.deps, o.id);
+};
+const report = async (t: T) => {
+  t.sent.length = 0;
+  t.setTime("2026-10-20T21:00:00.000Z");
+  await runScheduler(t.deps);
+  return t.sent.find((m) => m.subject.includes("report"))!;
+};
 
-test("a computer's screen off is deliberate: partners are emailed and the digest lists it", async () => {
-  for (const [platform, pc] of [["macos", "Mac"], ["windows", "Windows"], ["android", "Android"]] as const) {
+test("a computer's monitoring off emails partners only once it's still off after 2 minutes, and the report lists it", async () => {
+  for (const [platform, pc, kind] of [["macos", "Mac", "Mac"], ["windows", "Windows", "Windows PC"], ["android", "Android", "Android"]] as const) {
     const t = setup();
     const tok = await registered(t);
     await withPartner(t, tok);
     const comp = await computerToken(t, platform);
     t.sent.length = 0;
-    expect(await (await off(t, comp, "screen")).json()).toEqual({ ok: true, emailed: true });
+    expect(await (await off(t, comp, "screen")).json()).toEqual({ ok: true, emailed: false });
+    t.advance(1);
+    await graceChecks(t);
+    expect(t.sent).toEqual([]);
+    t.advance(1);
+    await graceChecks(t);
     expect(t.sent.length).toBe(1);
     expect(t.sent[0]!.subject).toBe("Alex turned off monitoring");
     expect(t.sent[0]!.text).toContain(`Alex turned off ${pc} monitoring on Tue, Oct 20, 12:00 PM.`);
-    expect(await emailedAt(t)).toBe("2026-10-20T12:00:00.000Z");
-    t.advance(5);
+    expect(await emailedAt(t)).toBe("2026-10-20T12:02:00.000Z");
+    // The check runs once: the scheduler's backstop sends nothing more.
+    await graceChecks(t);
+    expect(t.sent.length).toBe(1);
+    t.advance(3);
     expect(await (await post(t, comp, { source: "screen", state: "on" })).json()).toEqual({ ok: true, emailed: false });
-    expect(await changes(t)).toEqual([`${pc} monitoring turned off`, `${pc} monitoring turned on`]);
-    t.sent.length = 0;
-    t.setTime("2026-10-20T21:00:00.000Z");
-    await runScheduler(t.deps);
-    const digest = t.sent.find((m) => m.subject.includes("report"))!;
-    expect(digest.text).toContain(`${pc} monitoring turned off`);
+    const digest = await report(t);
+    expect(digest.text).toContain(`${kind}: monitoring turned off for 5 min`);
+    expect(digest.text).toContain("Devices:");
+    expect(digest.text).toContain(`  ${kind}: Not monitoring, hasn't checked in yet`);
+    expect(digest.text).toContain("  iPhone: Signed in, hasn't checked in yet");
     expect(digest.text).not.toContain(`${pc} monitoring turned on`);
   }
 });
 
-test("a second off within 30 minutes sends nothing but still writes the change line", async () => {
+test("signing out and straight back in emails nobody, but the report still lists it with its length", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  const mac = await computerToken(t, "macos");
+  t.sent.length = 0;
+  await off(t, mac, "account");
+  t.setTime("2026-10-20T12:00:40.000Z");
+  await computerToken(t, "macos"); // the same install signs in again
+  t.advance(5);
+  await graceChecks(t);
+  expect(t.sent).toEqual([]);
+  expect(await emailedAt(t)).toBeNull();
+  const digest = await report(t);
+  expect(digest.subject).toBe("Alex's daily report: 1 issue");
+  expect(digest.text).toContain("Tue, Oct 20, 12:00 PM: Mac: signed out of Sunshine for 40 s");
+  expect(digest.html).toContain("Mac: signed out of Sunshine for 40 s");
+  // Reported once: the next report doesn't list it again.
+  t.setTime("2026-10-21T21:00:00.000Z");
+  t.sent.length = 0;
+  await runScheduler(t.deps);
+  expect(t.sent.find((m) => m.subject.includes("report"))!.text).not.toContain("signed out");
+});
+
+test("a quit becomes a sign-out if the user signs out too, and only a sign-in ends it", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  const mac = await computerToken(t, "macos");
+  await off(t, mac, "screen");
+  await off(t, mac, "account");
+  const rows = await t.deps.db.all<{ kind: string }>("SELECT kind FROM device_offs");
+  expect(rows).toEqual([{ kind: "signed_out" }]);
+  // A sharing heartbeat doesn't end a sign-out.
+  await t.call("POST", "/v1/sync", { heartbeat: { sharing: true, at: "2026-10-20T12:00:00.000Z", os: "macOS", app_version: "1" }, events: [] }, mac);
+  expect((await t.deps.db.first<{ ended_at: string | null }>("SELECT ended_at FROM device_offs"))!.ended_at).toBeNull();
+});
+
+test("a sharing heartbeat ends a computer's monitoring off within the grace", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  const win = await computerToken(t, "windows");
+  t.sent.length = 0;
+  await off(t, win, "screen");
+  t.advance(1);
+  await t.call("POST", "/v1/sync", { heartbeat: { sharing: true, at: "2026-10-20T12:01:00.000Z", os: "Windows", app_version: "1" }, events: [] }, win);
+  t.advance(5);
+  await graceChecks(t);
+  expect(t.sent).toEqual([]);
+  expect((await report(t)).text).toContain("Windows PC: monitoring turned off for 1 min");
+});
+
+test("the grace check is handed to offCheck with the 2-minute delay", async () => {
+  const calls: [string, number][] = [];
+  const t = setup({ offCheck: async (id, s) => { calls.push([id, s]); } });
+  const tok = await registered(t);
+  await off(t, tok, "account");
+  await off(t, tok, "account"); // already signed out: no second off
+  const ids = await t.deps.db.all<{ id: string }>("SELECT id FROM device_offs");
+  expect(calls).toEqual([[ids[0]!.id, 120]]);
+});
+
+test("a second off within 30 minutes sends nothing but is still reported", async () => {
   const t = setup();
   const tok = await registered(t);
   await withPartner(t, tok);
   await off(t, tok);
   t.sent.length = 0;
-  t.advance(29);
+  t.advance(27);
   expect(await (await off(t, tok, "account")).json()).toEqual({ ok: true, emailed: false });
+  t.advance(2);
+  await graceChecks(t);
   expect(t.sent).toEqual([]);
   expect(await emailedAt(t)).toBe("2026-10-20T12:00:00.000Z");
-  expect(await changes(t)).toEqual(["Safari monitoring turned off", "Signed out of Sunshine"]);
+  expect(await changes(t)).toEqual(["Safari monitoring turned off"]);
+  const digest = await report(t);
+  expect(digest.text).toContain("iPhone: signed out of Sunshine, still signed out");
+  expect(digest.text).toContain("  iPhone: Signed out since Tue, Oct 20, 12:27 PM");
+  expect(digest.text).toContain("No signed-in devices");
 });
 
 test("off 30 minutes after the last email emails again", async () => {
@@ -112,13 +199,21 @@ test("on writes a change line and sends nothing", async () => {
   expect(await changes(t)).toEqual(["Screen sharing turned on", "Safari monitoring turned on"]);
 });
 
-test("account off emails 'signed out of Sunshine' and records it", async () => {
+test("a sign-out still in place after 2 minutes emails 'signed out of Sunshine'", async () => {
   const t = setup();
   const tok = await registered(t);
   await withPartner(t, tok);
   await off(t, tok, "account");
+  expect(t.sent).toEqual([]);
+  t.advance(2);
+  await graceChecks(t);
   expect(t.sent[0]!.text).toContain("Alex signed out of Sunshine on Tue, Oct 20, 12:00 PM.");
-  expect(await changes(t)).toEqual(["Signed out of Sunshine"]);
+  const uid = (await t.deps.db.first<{ id: string }>("SELECT id FROM users"))!.id;
+  const oid = (await t.deps.db.first<{ id: string }>("SELECT id FROM device_offs"))!.id;
+  const pid = (await t.deps.db.first<{ id: string }>("SELECT id FROM partners"))!.id;
+  expect(uid).toBeTruthy();
+  expect(t.sent[0]!.idempotencyKey).toBe(`off:${oid}:${pid}`);
+  expect(await changes(t)).toEqual([]);
 });
 
 test("invalid body is 400 and writes nothing; no token is 401", async () => {
@@ -291,12 +386,15 @@ test("apps off shares the 30-minute gate with safari and account offs", async ()
   const tok = await registered(t);
   await withPartner(t, tok);
   await off(t, tok, "account");
+  t.advance(2);
+  await graceChecks(t);
+  expect(t.sent.length).toBe(1);
   t.sent.length = 0;
-  t.advance(10);
+  t.advance(8);
   expect(await (await apps(t, tok, "on", 3, 5)).json()).toEqual({ ok: true, emailed: false });
   expect(t.sent).toEqual([]);
-  expect(await changes(t)).toEqual(["Signed out of Sunshine", "Removed 2 apps from blocking (5 → 3)"]);
-  t.advance(20);
+  expect(await changes(t)).toEqual(["Removed 2 apps from blocking (5 → 3)"]);
+  t.advance(22);
   expect(await (await apps(t, tok, "off", 0)).json()).toEqual({ ok: true, emailed: true });
   expect(await (await off(t, tok, "safari")).json()).toEqual({ ok: true, emailed: false });
 });

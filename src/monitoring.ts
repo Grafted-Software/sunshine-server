@@ -5,9 +5,8 @@ import { APPS_OFF, appsRemovedLine, computer, nApps, offEmail } from "./emails";
 import { body, type Env } from "./http";
 import { activePartners, emailBase, stopUrl } from "./partners";
 import { changeStmt, getUser, type UserRow } from "./users";
+import { endOff, OFF_EMAIL_GAP_MINUTES, openOff, scheduleOffCheck } from "./offs";
 import { addMinutes, iso } from "./util";
-
-const OFF_EMAIL_GAP_MINUTES = 30;
 
 const Count = z.number().int().min(0).max(500);
 const Body = z
@@ -18,13 +17,12 @@ const Body = z
 
 // Screen sharing on a phone stops on its own (lock, reboot, iOS ending the broadcast), so it's recorded but never
 // emailed. A computer (Windows, Mac) sends screen off only for something deliberate: Quit, uninstall, or on the Mac the
-// Screen Recording permission taken away. That is emailed (Dec 7) and goes in the digest. Android (Dec 9) is the same:
-// its accessibility service stays on, so screen off means the user turned the service off.
+// Screen Recording permission taken away. Android (Dec 9) is the same: its accessibility service stays on, so screen
+// off means the user turned the service off. Since Dec 15 that off, like a sign-out, is a device off (offs.ts).
 const computerLine = (pc: string) => ({ off: `${pc} monitoring turned off`, on: `${pc} monitoring turned on`, what: `turned off ${pc} monitoring` });
 const LINE = {
   screen: { off: "Screen sharing turned off", on: "Screen sharing turned on", what: "turned off screen sharing" },
   safari: { off: "Safari monitoring turned off", on: "Safari monitoring turned on", what: "turned off Safari monitoring" },
-  account: { off: "Signed out of Sunshine", on: "Signed out of Sunshine", what: "signed out of Sunshine" },
 };
 
 /**
@@ -57,12 +55,20 @@ export function monitoringRoutes(app: Hono<Env>, deps: Deps) {
     const pc = b.source === "screen"
       ? computer((await deps.db.first<{ platform: string }>("SELECT platform FROM devices WHERE id = ?", [dev.id]))?.platform)
       : null;
+    // A sign-out anywhere, or monitoring off on a computer or Android, is a device off (offs.ts): the report lists it
+    // with how long it lasted, and partners are emailed only if it's still off after the grace.
+    if (b.state === "off" && (b.source === "account" || pc)) {
+      const off = await openOff(deps, id, dev.id, b.source === "account" ? "signed_out" : "screen");
+      if (off.stmts.length) await deps.db.batch(off.stmts);
+      if (off.id) await scheduleOffCheck(deps, off.id);
+      return c.json({ ok: true, emailed: false });
+    }
     const words = pc ? computerLine(pc) : LINE[b.source as keyof typeof LINE];
     const line = apps ?? { ...words, text: words[b.state], subject: undefined };
     const now = deps.now();
     const nowIso = iso(now);
     let emailed = false;
-    if ((apps?.email ?? (b.state === "off" && (b.source !== "screen" || pc !== null))) && (!u.monitoring_off_emailed_at || u.monitoring_off_emailed_at <= iso(addMinutes(now, -OFF_EMAIL_GAP_MINUTES)))) {
+    if ((apps?.email ?? (b.state === "off" && b.source === "safari")) && (!u.monitoring_off_emailed_at || u.monitoring_off_emailed_at <= iso(addMinutes(now, -OFF_EMAIL_GAP_MINUTES)))) {
       // No retry here: while emailed_at stays null, the next off tries again. The change line is written either way.
       for (const p of await activePartners(deps, id)) {
         const m = offEmail({ name: u.name, subject: line.subject, tz: u.tz, at: nowIso, what: line.what, stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: emailBase(deps) });
@@ -72,6 +78,7 @@ export function monitoringRoutes(app: Hono<Env>, deps: Deps) {
     }
     await deps.db.batch([
       changeStmt(deps, id, line.text),
+      ...(pc && b.state === "on" ? [endOff(deps, dev.id, ["screen"])] : []),
       ...(apps ? [{ sql: "UPDATE users SET blocked_apps = ?, apps_blocking = ? WHERE id = ?", params: [apps.k, apps.blocking, id] }] : []),
       ...(b.source === "safari" ? [{ sql: "UPDATE users SET safari_enabled = ?, safari_enabled_at = ? WHERE id = ?", params: [b.state === "on" ? 1 : 0, b.state === "on" ? nowIso : null, id] }] : []),
       ...(emailed ? [{ sql: "UPDATE users SET monitoring_off_emailed_at = ? WHERE id = ?", params: [nowIso, id] }] : []),

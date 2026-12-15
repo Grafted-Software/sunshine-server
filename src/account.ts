@@ -5,6 +5,7 @@ import { deletedEmail, hm } from "./emails";
 import type { Deps } from "./deps";
 import type { Env } from "./http";
 import { activePartners, emailBase } from "./partners";
+import { endOff } from "./offs";
 import { changeStmt, getUser } from "./users";
 import { iso, newId, randomToken, sha256hex } from "./util";
 
@@ -34,6 +35,7 @@ export async function createDevice(deps: Deps, userId: string, info: z.infer<typ
       await deps.db.batch([
         { sql: "UPDATE devices SET token_hash = ?, name = ? WHERE id = ?", params: [await sha256hex(token), info.name, existing.id] },
         changeStmt(deps, userId, line),
+        endOff(deps, existing.id, ["signed_out"]),
       ]);
       return token;
     }
@@ -66,6 +68,7 @@ export function accountRoutes(app: Hono<Env>, deps: Deps) {
     await deps.db.batch([
       changeStmt(deps, userId, `Device removed: ${d.name}${off > 0 ? ` (screen sharing off ${hm(off)} since the last report)` : ""}`),
       { sql: "DELETE FROM gaps WHERE device_id = ?", params: [d.id] },
+      { sql: "DELETE FROM device_offs WHERE device_id = ?", params: [d.id] },
       { sql: "DELETE FROM devices WHERE id = ?", params: [d.id] },
     ]);
     return c.body(null, 204);
@@ -93,7 +96,7 @@ export function accountRoutes(app: Hono<Env>, deps: Deps) {
       { sql: "DELETE FROM pending_events WHERE user_id = ?", params: [userId] },
       { sql: "DELETE FROM alerts WHERE user_id = ?", params: [userId] },
       { sql: `DELETE FROM gaps WHERE device_id IN (${devices})`, params: [userId] },
-      ...["devices", "partners", "reports", "credentials", "login_codes"].map((tbl) => ({
+      ...["device_offs", "devices", "partners", "reports", "credentials", "login_codes"].map((tbl) => ({
         sql: `DELETE FROM ${tbl} WHERE user_id = ?`, params: [userId],
       })),
       { sql: "DELETE FROM users WHERE id = ?", params: [userId] },
