@@ -56,7 +56,11 @@ export const offIssue = (o: OffRow, label: string) => ({
 /** A device whose computer screen channel is always on (Windows, Mac, Android); an iPhone's share stops on its own. */
 const alwaysOn = (platform: string) => platform !== "ios";
 
-/** The report's Devices list: every device by kind, with where its monitoring stands at the end of the period. */
+/**
+ * The report's Devices list: every device by kind, with where its monitoring stands at the end of the period. A computer
+ * that was monitoring when it last checked in and then went quiet is powered off, asleep or without internet: a shutdown
+ * or sleep sends nothing, so it isn't "Not monitoring" (Dec 16). That label is for a device that said it wasn't.
+ */
 export function deviceStatus(devices: DeviceRow[], open: OffRow[], end: string, tz: string) {
   const labels = deviceLabels(devices);
   const recent = iso(addMinutes(new Date(end), -30));
@@ -66,7 +70,9 @@ export function deviceStatus(devices: DeviceRow[], open: OffRow[], end: string, 
     const status = off
       ? `${off.kind === "signed_out" ? "Signed out" : "Monitoring off"} since ${fmt(off.started_at, tz)}`
       : alwaysOn(d.platform)
-        ? d.sharing && d.last_sync_at && d.last_sync_at >= recent ? "Monitoring" : `Not monitoring, ${last}`
+        ? !d.last_sync_at || !d.sharing
+          ? `Not monitoring, ${last}`
+          : d.last_sync_at >= recent ? "Monitoring" : `Off, asleep or offline, ${last}`
         : `Signed in, ${last}`;
     return { label: labels.get(d.id)!, status };
   });
