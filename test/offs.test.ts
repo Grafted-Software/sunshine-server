@@ -17,18 +17,20 @@ test("span reads as seconds, minutes, then hours and minutes", () => {
   expect([span(40_000), span(59_499), span(60_000), span(59 * 60_000), span(134 * 60_000)]).toEqual(["40 s", "59 s", "1 min", "59 min", "2h 14m"]);
 });
 
-test("status: monitoring, not monitoring, signed out, and a phone's last check-in", () => {
+test("status: monitoring, off or asleep, not monitoring, signed out, and a phone's last check-in", () => {
   const end = "2026-10-20T21:00:00.000Z";
   const list = deviceStatus([
     d("m", "macos", "x", "1", { sharing: 1, last_sync_at: "2026-10-20T20:50:00.000Z" }),
     d("w", "windows", "x", "2", { sharing: 1, last_sync_at: "2026-10-20T18:00:00.000Z" }),
     d("a", "android", "x", "3", { sharing: 1, last_sync_at: "2026-10-20T20:59:00.000Z" }),
     d("i", "ios", "x", "4", { last_sync_at: "2026-10-20T20:00:00.000Z" }),
+    d("w2", "windows", "x", "5", { sharing: 0, last_sync_at: "2026-10-20T20:55:00.000Z" }),
   ], [{ id: "o", device_id: "a", kind: "signed_out", started_at: "2026-10-20T20:00:00.000Z", ended_at: null }], end, "UTC");
   expect(list).toEqual([
     { label: "Android", status: "Signed out since Tue, Oct 20, 8:00 PM" },
     { label: "iPhone", status: "Signed in, last checked in Tue, Oct 20, 8:00 PM" },
     { label: "Mac", status: "Monitoring" },
-    { label: "Windows PC", status: "Not monitoring, last checked in Tue, Oct 20, 6:00 PM" },
+    { label: "Windows PC 1", status: "Off, asleep or offline, last checked in Tue, Oct 20, 6:00 PM" },
+    { label: "Windows PC 2", status: "Not monitoring, last checked in Tue, Oct 20, 8:55 PM" },
   ]);
 });

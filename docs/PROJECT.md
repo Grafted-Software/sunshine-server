@@ -28,7 +28,7 @@ The Sunshine accountability app (called Soulair from Oct to Nov 16; several iden
   - For apps, a lower count is reported as a removal.
 - **Scheduler** (`scheduler.ts`, `digest.ts`): daily or weekly digests in the user's time zone, plus monitoring gaps, retries and retention.
   - **Retention:** an event is kept only until the digest that reports it; report counts are kept 90 days.
-  - **Devices** (Dec 15): every report, all clear included, ends with each device by kind (iPhone, iPad, Mac, Windows PC, Android, numbered when there are two; never the device's own name) and its status: Monitoring, Not monitoring or Signed out since, and for a phone its last check-in.
+  - **Devices** (Dec 15): every report, all clear included, ends with each device by kind (iPhone, iPad, Mac, Windows PC, Android, numbered when there are two; never the device's own name) and its status: Monitoring, Off, asleep or offline (quiet since its last check-in while monitoring; Dec 16), Not monitoring or Signed out since, and for a phone its last check-in.
   - **Content:** alerts (flagged events) and issues only (`digestIssues` in `digest.ts`, `issueLine` in `emails.ts`): Safari off or not reporting, app blocking off, apps removed, device offs (signed out, computer or Android monitoring off), Screen Time access revoked, sensitivity changes. Nothing else is listed; no alerts or issues gives an "All clear" report.
 - **Settings and test mode** (`settings.ts`): thresholds, digest frequency and hour. Test mode adds to real monitoring.
 - **Rate limits** (`limiter.ts`): keyed on the client IP from the entry point. `TRUST_PROXY` is `0`, `1` or `cloudflare`.

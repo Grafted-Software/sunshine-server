@@ -2,6 +2,12 @@
 
 All dates are 2026. New entries go at the top.
 
+## Quiet computers read "Off, asleep or offline" (Dec 16)
+- In the report's Devices list, a computer or Android that was monitoring when it last checked in and has been quiet for
+  30 minutes now reads "Off, asleep or offline, last checked in …" instead of "Not monitoring". A shutdown or sleep sends
+  nothing, so a powered-off PC was shown as not monitoring. "Not monitoring" stays for a device whose last check-in said
+  it wasn't (`offs.ts` `deviceStatus`).
+
 ## Device list in reports; short offs aren't emailed (Dec 15)
 - Every report ends with a Devices list: each device by kind (iPhone, iPad, Mac, Windows PC, Android; never its own
   name) with its status (Monitoring, Not monitoring, Signed out since, or a phone's last check-in).
