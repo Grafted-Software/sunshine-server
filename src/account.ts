@@ -3,9 +3,9 @@ import { z } from "zod";
 import { gapMinutes } from "./digest";
 import { deletedEmail, hm } from "./emails";
 import type { Deps } from "./deps";
-import type { Env } from "./http";
+import { body, ip, type Env } from "./http";
 import { activePartners, emailBase } from "./partners";
-import { endOff } from "./offs";
+import { endOff, openOff, scheduleOffCheck } from "./offs";
 import { changeStmt, getUser } from "./users";
 import { iso, newId, randomToken, sha256hex } from "./util";
 
@@ -46,6 +46,34 @@ export async function createDevice(deps: Deps, userId: string, info: z.infer<typ
     [newId(), userId, info.platform, info.name, await sha256hex(token), iso(deps.now()), info.install_id ?? null],
   );
   return token;
+}
+
+const LostSignIn = DeviceInfo.pick({ platform: true }).extend({ install_id: z.string().regex(/^[A-Za-z0-9-]{8,64}$/) });
+
+/**
+ * Public (no token): a device that lost its sign-in without the user choosing it, a refused token or a wiped keychain
+ * (Dec 16), says so by its install ID, the only thing it still has. It's a sign-out like one from Settings: an issue in
+ * the report, and partners are emailed if it's still signed out after the 2-minute grace; signing in on that install
+ * ends it. The answer is the same whatever happened, so it says nothing about which install IDs exist. A false report
+ * can only err toward telling partners.
+ */
+export function lostSignInRoute(app: Hono<Env>, deps: Deps) {
+  app.post("/v1/devices/lost-sign-in", async (c) => {
+    if (!(await deps.authLimiter.limit(`ip:${ip(c)}`))) return c.json({ error: "rate_limited" }, 429);
+    const b = await body(c, LostSignIn);
+    if (!b) return c.json({ error: "invalid" }, 400);
+    const d = await deps.db.first<{ id: string; user_id: string; last_sync_at: string | null }>(
+      "SELECT id, user_id, last_sync_at FROM devices WHERE install_id = ? AND platform = ? ORDER BY COALESCE(last_sync_at, created_at) DESC LIMIT 1",
+      [b.install_id, b.platform]);
+    // A device that synced in the last minute has a working token: the refused one was replaced by a sign-in just now.
+    const recent = iso(new Date(deps.now().getTime() - 60_000));
+    if (d && !(d.last_sync_at && d.last_sync_at > recent)) {
+      const off = await openOff(deps, d.user_id, d.id, "signed_out");
+      if (off.stmts.length) await deps.db.batch(off.stmts);
+      if (off.id) await scheduleOffCheck(deps, off.id);
+    }
+    return c.json({ ok: true });
+  });
 }
 
 export function accountRoutes(app: Hono<Env>, deps: Deps) {

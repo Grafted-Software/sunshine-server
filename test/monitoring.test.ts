@@ -525,3 +525,56 @@ test("off never leaves blocking on, even with previous > count", async () => {
   expect(await appsRow(t)).toEqual({ blocked_apps: 1, apps_blocking: 0 });
   expect(await digestOf(t)).toContain("App blocking turned off");
 });
+
+const lost = (t: T, body: unknown) => t.call("POST", "/v1/devices/lost-sign-in", body);
+
+test("a lost sign-in reported by install ID emails partners after the grace, without a token", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  await computerToken(t, "macos", "mac-install-1");
+  t.sent.length = 0;
+  t.advance(5); // its last sync was at sign-in
+  const r = await lost(t, { install_id: "mac-install-1", platform: "macos" });
+  expect(r.status).toBe(200);
+  expect(await r.json()).toEqual({ ok: true });
+  expect(t.sent).toEqual([]);
+  t.advance(2);
+  await graceChecks(t);
+  expect(t.sent.map((m) => m.text).join()).toContain("Alex signed out of Sunshine on Tue, Oct 20, 12:05 PM.");
+  const digest = await report(t);
+  expect(digest.text).toContain("Mac: signed out of Sunshine, still signed out");
+});
+
+test("signing back in on the same install within 2 minutes emails nobody", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  await computerToken(t, "macos", "mac-install-1");
+  t.sent.length = 0;
+  t.advance(5);
+  await lost(t, { install_id: "mac-install-1", platform: "macos" });
+  t.advance(1);
+  await computerToken(t, "macos", "mac-install-1");
+  t.advance(5);
+  await graceChecks(t);
+  expect(t.sent).toEqual([]);
+  expect((await report(t)).text).toContain("Mac: signed out of Sunshine for 1 min");
+});
+
+test("a lost sign-in report is ignored for an unknown install, another platform, or a device that just synced", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok);
+  const mac = await computerToken(t, "macos", "mac-install-1");
+  t.advance(5);
+  for (const b of [{ install_id: "nobody-here", platform: "macos" }, { install_id: "mac-install-1", platform: "windows" }]) {
+    expect(await (await lost(t, b)).json()).toEqual({ ok: true });
+  }
+  await t.call("POST", "/v1/sync", { heartbeat: { sharing: true, at: "2026-10-20T12:05:00.000Z", os: "macOS", app_version: "1" }, events: [] }, mac);
+  await lost(t, { install_id: "mac-install-1", platform: "macos" });
+  expect(await t.deps.db.all("SELECT id FROM device_offs")).toEqual([]);
+  for (const b of [{}, { install_id: "short", platform: "macos" }, { install_id: "mac-install-1", platform: "tv" }]) {
+    expect((await lost(t, b)).status).toBe(400);
+  }
+});

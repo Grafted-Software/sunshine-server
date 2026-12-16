@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import { accountRoutes } from "./account";
+import { accountRoutes, lostSignInRoute } from "./account";
 import { alertRoutes } from "./alerts";
 import { localAuth } from "./auth-local";
 import { workosAuth } from "./auth-workos";
@@ -51,6 +51,7 @@ export function createApp(deps: Deps) {
   app.get("/email/logo.png", (c) =>
     c.body(EMAIL_LOGO, 200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" }));
 
+  lostSignInRoute(app, deps); // public: the device has no token left
   app.use("/v1/*", bearer(deps));
   accountRoutes(app, deps);
   partnerRoutes(app, deps);
