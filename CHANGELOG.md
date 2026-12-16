@@ -2,6 +2,13 @@
 
 All dates are 2026. New entries go at the top.
 
+## Lost sign-ins are reported and graced (Dec 16)
+- New public `POST /v1/devices/lost-sign-in` (`account.ts`): a client whose token was refused or wiped (a Mac keychain
+  reset took one on Dec 16, and nothing reached partners) reports it by its install ID. It's a sign-out like one from
+  Settings: an issue in the report, and partners are emailed only if it's still signed out after 2 minutes. Signing in
+  on that install ends it. Ignored for an unknown install or a device that synced in the last minute; the answer is the
+  same either way, and it's rate-limited per IP like sign-in.
+
 ## Quiet computers read "Off, asleep or offline" (Dec 16)
 - In the report's Devices list, a computer or Android that was monitoring when it last checked in and has been quiet for
   30 minutes now reads "Off, asleep or offline, last checked in …" instead of "Not monitoring". A shutdown or sleep sends
