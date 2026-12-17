@@ -118,9 +118,9 @@ export async function sendDigest(deps: Deps, u: UserRow, periodStart: string) {
     // Kept for the app's Reports list before they go (alerts, pruned after ALERT_RETENTION_DAYS).
     ...chunks(events.map((e) => e.id)).map((ids) => ({
       sql: `INSERT INTO alerts (id, user_id, at, source, category, score, tier, channel, platform, cause, detail, found, looks,
-              agreement, emailed_at, reported_at)
+              agreement, shielded, emailed_at, reported_at)
             SELECT e.id, e.user_id, e.at, e.source, e.category, e.score, e.tier, e.channel, d.platform, e.cause, e.detail,
-              e.found, e.looks, e.agreement, e.emailed_at, ?
+              e.found, e.looks, e.agreement, e.shielded, e.emailed_at, ?
             FROM pending_events e LEFT JOIN devices d ON d.id = e.device_id WHERE e.id IN (${marks(ids)})
             ON CONFLICT (id) DO NOTHING`,
       params: [end, ...ids],

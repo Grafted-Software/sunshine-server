@@ -32,6 +32,8 @@ export const SyncBody = z.object({
         looks: z.number().int().min(1).max(2).optional().catch(undefined),
         /** Images: whether two independent models agreed, or one model decided. */
         agreement: z.enum(["two_models", "one_model"]).optional().catch(undefined),
+        /** Sunshine Shield covered every screen and muted audio for it (Windows 0.3.4): reported at digest level. */
+        shielded: z.boolean().optional().catch(undefined),
       }),
     )
     .max(500),

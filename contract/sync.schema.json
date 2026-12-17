@@ -121,6 +121,9 @@
               "two_models",
               "one_model"
             ]
+          },
+          "shielded": {
+            "type": "boolean"
           }
         },
         "required": [

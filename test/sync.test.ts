@@ -252,3 +252,19 @@ test("a resent event is stored once and only a new urgent event is emailed", asy
   expect(await count(t, "SELECT COUNT(*) AS n FROM pending_events")).toBe(2);
   expect(t.sent).toHaveLength(1);
 });
+
+test("a shielded event is stored at digest level and emails nobody at once (Sunshine Shield)", async () => {
+  const t = setup();
+  const tok = await registered(t);
+  await withPartner(t, tok, "a@example.com");
+  const sent = t.sent.length;
+  const e = ev({ tier: "urgent", score: 0.95, shielded: true });
+  expect((await sync(t, tok, [e, ev({ shielded: "yes" })])).status).toBe(200);
+  expect(t.sent.length).toBe(sent + 1); // only the event whose malformed flag was dropped is urgent
+  const row = await t.deps.db.first<{ tier: string; shielded: number | null; emailed_at: string | null }>(
+    "SELECT tier, shielded, emailed_at FROM pending_events WHERE id = ?", [e.id]);
+  expect(row).toEqual({ tier: "digest", shielded: 1, emailed_at: null });
+  const list = await (await t.call("GET", "/v1/reports", undefined, tok)).json() as { items: { id: string; note?: string }[] };
+  expect(list.items.find((i) => i.id === e.id)!.note).toContain("Sunshine Shield automatically blocked all screens and audio");
+  expect(list.items.find((i) => i.id !== e.id)!.note).toBeUndefined();
+});
