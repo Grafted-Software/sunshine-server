@@ -2,6 +2,7 @@
   "version": "2026-12-07.1 windows built-in defaults",
   "sampleIntervalSeconds": 5,
   "episodeWindowSeconds": 120,
+  "shieldWindowMinutes": 5,
   "stage2": {
     "mode": "flags",
     "model": "freepik",
