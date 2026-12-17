@@ -2,6 +2,11 @@
 
 All dates are 2026. New entries go at the top.
 
+## Test mode reaches only the user (Dec 17)
+- The owner: "test email to the user only, not in flagged events". A test event's urgent email goes to the user's own
+  address (no stop link, no reply-to), never to partners (`urgent.ts`). Test events stay out of the partners' report
+  (`digest.ts`; `reports.flags_test` still counts them) and out of `GET /v1/reports` (`alerts.ts`).
+
 ## Sunshine Shield alerts (Dec 17)
 - Events take an optional `shielded: true` (Windows 0.3.3, Sunshine Shield): the alert was seen while Shield covered
   every screen and muted audio. It's stored at digest level whatever tier the app sent, so it never sends an urgent

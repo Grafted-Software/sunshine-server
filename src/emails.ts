@@ -43,7 +43,7 @@ export function issueLine(t: string): string | null {
 export const footer = (stopUrl: string, replyName: string | null) =>
   [
     replyName ? `Reply to this email to reach ${replyName}.` : "",
-    `Stop receiving these emails: ${stopUrl}`,
+    stopUrl ? `Stop receiving these emails: ${stopUrl}` : "",
   ].filter(Boolean).join("\n");
 
 export const confirmEmail = (name: string, confirmUrl: string, base: string) => {

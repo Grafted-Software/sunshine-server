@@ -93,7 +93,9 @@ export async function sendDigest(deps: Deps, u: UserRow, periodStart: string) {
   let delivered = 0;
   for (const p of partners) {
     const m = digestEmail({
-      name: u.name, tz: u.tz, freq: u.digest_freq, start: periodStart, end, events, issues, devices: deviceList,
+      // Test-mode events never reach partners: the test email went to the user alone (the owner, Dec 17).
+      name: u.name, tz: u.tz, freq: u.digest_freq, start: periodStart, end, events: events.filter((e) => e.category !== "test"),
+      issues, devices: deviceList,
       stopUrl: stopUrl(deps, p.token), replyName: u.email ? u.name : null, base: emailBase(deps),
     });
     if (await deps.mail.send({ ...m, to: p.email, replyTo: u.email ?? undefined, idempotencyKey: `digest:${u.id}:${periodStart}:${content}:${p.id}` }))
