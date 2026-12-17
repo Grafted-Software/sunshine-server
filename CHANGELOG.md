@@ -3,7 +3,7 @@
 All dates are 2026. New entries go at the top.
 
 ## Sunshine Shield alerts (Dec 17)
-- Events take an optional `shielded: true` (Windows 0.3.4, Sunshine Shield): the alert was seen while Shield covered
+- Events take an optional `shielded: true` (Windows 0.3.3, Sunshine Shield): the alert was seen while Shield covered
   every screen and muted audio. It's stored at digest level whatever tier the app sent, so it never sends an urgent
   email, and the report and the app's Reports list (`note`) carry the owner's line under it: "Sunshine Shield
   automatically blocked all screens and audio during this event, but we still recommend you check in with [name]."
