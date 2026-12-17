@@ -21,7 +21,8 @@ export type EventContext = {
 
 export const MAX_EMAIL_ATTEMPTS = 6;
 
-/** Emails every active partner about one urgent event. Safe to call repeatedly. */
+/** Emails every active partner about one urgent event; a test-mode event goes to the user alone (the owner, Dec 17).
+ *  Safe to call repeatedly. */
 export async function sendUrgent(deps: Deps, eventId: string) {
   const e = await deps.db.first<EventRow & { name: string; user_email: string | null; tz: string }>(
     `SELECT e.*, u.name, u.email AS user_email, u.tz, d.platform FROM pending_events e JOIN users u ON u.id = e.user_id
@@ -30,12 +31,19 @@ export async function sendUrgent(deps: Deps, eventId: string) {
   );
   if (!e || e.emailed_at || e.email_attempts >= MAX_EMAIL_ATTEMPTS) return;
   let ok = true;
-  for (const p of await activePartners(deps, e.user_id)) {
-    const m = urgentEmail({ ...e, stopUrl: stopUrl(deps, p.token), replyName: e.user_email ? e.name : null, base: emailBase(deps) });
-    const sent = await deps.mail.send({
-      ...m, to: p.email, replyTo: e.user_email ?? undefined, idempotencyKey: `urgent:${e.id}:${p.id}`,
-    });
-    ok = sent && ok;
+  if (e.category === "test") {
+    if (e.user_email) {
+      const m = urgentEmail({ ...e, stopUrl: "", replyName: null, base: emailBase(deps) });
+      ok = await deps.mail.send({ ...m, to: e.user_email, idempotencyKey: `urgent:${e.id}:self` });
+    }
+  } else {
+    for (const p of await activePartners(deps, e.user_id)) {
+      const m = urgentEmail({ ...e, stopUrl: stopUrl(deps, p.token), replyName: e.user_email ? e.name : null, base: emailBase(deps) });
+      const sent = await deps.mail.send({
+        ...m, to: p.email, replyTo: e.user_email ?? undefined, idempotencyKey: `urgent:${e.id}:${p.id}`,
+      });
+      ok = sent && ok;
+    }
   }
   await deps.db.run("UPDATE pending_events SET email_attempts = email_attempts + 1, emailed_at = ? WHERE id = ?", [
     ok ? iso(deps.now()) : null, e.id,

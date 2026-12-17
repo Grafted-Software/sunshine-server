@@ -94,18 +94,24 @@ test("no partners: digest is skipped and events wait until a partner confirms", 
   expect(await count(t, "reports")).toBe(0);
   expect(await count(t, "pending_events")).toBe(1);
 });
-test("test events are counted separately and listed under test mode", async () => {
+test("test events go to the user alone: never to partners, never in the report or the Reports list", async () => {
   const t = setup();
   const tok = await registered(t);
   await withPartner(t, tok);
   await t.call("POST", "/v1/test-mode", undefined, tok);
-  await t.call("POST", "/v1/sync", { heartbeat: hb(true, "2026-10-20T12:00:00.000Z"), events: [ev({ category: "test" })] }, tok);
+  await t.call("POST", "/v1/sync", {
+    heartbeat: hb(true, "2026-10-20T12:00:00.000Z"), events: [ev({ category: "test", tier: "urgent", score: 0.95 })],
+  }, tok);
+  const urgent = t.sent.filter((m) => /alert/.test(m.subject));
+  expect(urgent.map((m) => [m.to, m.subject])).toEqual([["alex@example.com", "[TEST] Sunshine alert for Alex"]]);
+  expect(urgent[0].text).not.toContain("Stop receiving");
+  const list = (await (await t.call("GET", "/v1/reports", undefined, tok)).json()) as { items: unknown[] };
+  expect(list.items).toEqual([]);
   t.setTime("2026-10-20T21:00:00.000Z");
   await runScheduler(t.deps);
   const digest = t.sent.find((m) => /report/.test(m.subject))!;
-  expect(digest.subject).toBe("Alex's daily report: 1 test event");
-  expect(digest.text).toContain("Test mode events: 1");
-  expect(digest.text).not.toContain("Test mode turned on");
+  expect(digest.to).toBe("pat@example.com");
+  expect(digest.text).not.toContain("Test mode events");
   expect((await t.deps.db.first<{ flags_test: number }>("SELECT flags_test FROM reports"))!.flags_test).toBe(1);
 });
 

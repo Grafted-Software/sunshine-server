@@ -29,9 +29,9 @@ export function alertRoutes(app: Hono<Env>, deps: Deps) {
     const rows = await deps.db.all<AlertRow>(
       `SELECT * FROM (
          SELECT ${columns}, d.platform, NULL AS reported_at FROM pending_events e LEFT JOIN devices d ON d.id = e.device_id
-         WHERE e.user_id = ?
+         WHERE e.user_id = ? AND e.category != 'test'
          UNION ALL
-         SELECT ${columns}, e.platform, e.reported_at FROM alerts e WHERE e.user_id = ? AND e.at >= ?
+         SELECT ${columns}, e.platform, e.reported_at FROM alerts e WHERE e.user_id = ? AND e.at >= ? AND e.category != 'test'
        ) ORDER BY at DESC LIMIT ?`,
       [userId, userId, since, MAX_LISTED],
     );
