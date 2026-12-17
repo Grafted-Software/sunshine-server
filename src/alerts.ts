@@ -1,6 +1,7 @@
 import type { Hono } from "hono";
 import type { Deps } from "./deps";
-import { confidence, evidence, what, where } from "./emails";
+import { confidence, evidence, shieldNote, what, where } from "./emails";
+import { getUser } from "./users";
 import type { Env } from "./http";
 
 /** Reported alerts are kept this long for the app's Reports list (`alerts`, pruned by the scheduler). */
@@ -10,7 +11,7 @@ const MAX_LISTED = 200;
 type AlertRow = {
   id: string; at: string; source: string; category: string; score: number; tier: string; channel: string;
   platform: string | null; cause: string | null; detail: string | null; found: string | null; looks: number | null;
-  agreement: string | null; emailed_at: string | null; reported_at: string | null;
+  agreement: string | null; shielded: number | null; emailed_at: string | null; reported_at: string | null;
   false_alarm_at: string | null;
 };
 
@@ -24,7 +25,7 @@ export function alertRoutes(app: Hono<Env>, deps: Deps) {
     const userId = c.get("device").user_id;
     const since = new Date(deps.now().getTime() - ALERT_RETENTION_DAYS * 86_400_000).toISOString();
     const columns = `e.id, e.at, e.source, e.category, e.score, e.tier, e.channel, e.cause, e.detail, e.found, e.looks,
-      e.agreement, e.emailed_at, e.false_alarm_at`;
+      e.agreement, e.shielded, e.emailed_at, e.false_alarm_at`;
     const rows = await deps.db.all<AlertRow>(
       `SELECT * FROM (
          SELECT ${columns}, d.platform, NULL AS reported_at FROM pending_events e LEFT JOIN devices d ON d.id = e.device_id
@@ -34,6 +35,7 @@ export function alertRoutes(app: Hono<Env>, deps: Deps) {
        ) ORDER BY at DESC LIMIT ?`,
       [userId, userId, since, MAX_LISTED],
     );
+    const { name } = await getUser(deps, userId);
     const items = rows.map((r) => ({
       id: r.id,
       at: r.at,
@@ -41,6 +43,8 @@ export function alertRoutes(app: Hono<Env>, deps: Deps) {
       what: what(r),
       evidence: evidence(r),
       confidence: confidence(r),
+      // The partners' note on a shielded alert, word for word; omitted otherwise.
+      ...(r.shielded ? { note: shieldNote(name) } : {}),
       tier: r.tier,
       test: r.category === "test",
       status: r.reported_at ? "reported" : r.tier === "urgent" && r.emailed_at ? "emailed" : "next_report",

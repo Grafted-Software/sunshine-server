@@ -15,6 +15,8 @@ export type EventRow = {
 /** What decided an alert (the contract's `trigger`, stored as `cause`, … `agreement`); null from older apps. */
 export type EventContext = {
   cause?: string | null; detail?: string | null; found?: string | null; looks?: number | null; agreement?: string | null;
+  /** 1 when Sunshine Shield covered the screens for it (migration 0011). */
+  shielded?: number | null;
 };
 
 export const MAX_EMAIL_ATTEMPTS = 6;

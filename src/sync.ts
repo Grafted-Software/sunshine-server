@@ -58,12 +58,13 @@ export function syncRoutes(app: Hono<Env>, deps: Deps) {
       // under the Free plan's 50 queries per invocation.
       const changed = await deps.db.batch(take.map((e) => ({
         sql: `INSERT INTO pending_events (id, user_id, device_id, at, source, category, score, tier, channel,
-                cause, detail, found, looks, agreement)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
-        params: [e.id, d.user_id, d.id, e.at, e.source, e.category, e.score, e.tier, e.channel ?? "screen",
-          e.trigger ?? null, e.detail ?? null, e.found ?? null, e.looks ?? null, e.agreement ?? null],
+                cause, detail, found, looks, agreement, shielded)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
+        // A shielded alert is never urgent: Shield already took it off every screen (the owner, Dec 17).
+        params: [e.id, d.user_id, d.id, e.at, e.source, e.category, e.score, e.shielded ? "digest" : e.tier, e.channel ?? "screen",
+          e.trigger ?? null, e.detail ?? null, e.found ?? null, e.looks ?? null, e.agreement ?? null, e.shielded ? 1 : null],
       })));
-      const urgent = take.filter((e, i) => changed[i] && e.tier === "urgent").map((e) => e.id);
+      const urgent = take.filter((e, i) => changed[i] && e.tier === "urgent" && !e.shielded).map((e) => e.id);
       if (dropped) deps.log({ route: "/v1/sync", dropped });
       for (const id of urgent.slice(0, INLINE_URGENT)) await sendUrgent(deps, id);
       return c.json({ settings: toSettings(user, now, deps) });

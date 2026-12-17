@@ -109,7 +109,12 @@ const channelName = (e: { channel?: string; platform?: string | null }) =>
 /** What decided an alert (`EventContext`, stored as `cause` … `agreement`; none from older apps). */
 type Context = {
   category: string; cause?: string | null; detail?: string | null; found?: string | null; looks?: number | null; agreement?: string | null;
+  shielded?: number | null;
 };
+
+/** Under an alert that Sunshine Shield covered (the owner's words, Dec 17). */
+export const shieldNote = (name: string) =>
+  `Sunshine Shield automatically blocked all screens and audio during this event, but we still recommend you check in with ${name}.`;
 const SUGGESTIVE: Record<string, string> = { swimwear: "swimwear", underwear: "underwear", revealing: "revealing clothing" };
 const FOUND: Record<string, string> = {
   image: "in an image", video: "in a video", page_text: "in the page text", address: "in the site address", screen: "on screen",
@@ -235,7 +240,8 @@ export const digestEmail = (x: {
     const score = confidence(e) ? `, ${confidence(e)}` : "";
     // An older app's alert has no context: its line stays as it was.
     const said = e.cause ? `  ${what(e)}` : "";
-    return `  ${fmt(e.at, x.tz)}  ${unlink(where(e))}${said}  ${tierName(e.tier)}${score}${e.false_alarm_at ? ` — ${markedBy}` : ""}`;
+    return `  ${fmt(e.at, x.tz)}  ${unlink(where(e))}${said}  ${tierName(e.tier)}${score}${e.false_alarm_at ? ` — ${markedBy}` : ""}` +
+      (e.shielded ? `\n    ${shieldNote(x.name)}` : "");
   };
   const issue = (i: Issue) => (i.at ? `${fmt(i.at, x.tz)}: ${i.text}` : i.text);
   const list = <T>(a: T[], f: (v: T) => string) => [...a.slice(0, MAX_LISTED).map(f), ...(more(a.length) ? [`  ${more(a.length)}`] : [])];
@@ -269,6 +275,7 @@ export const digestEmail = (x: {
         e.cause ? esc(cap(what(e))) : "",
         esc(`${channelName(e)} · ${fmt(e.at, x.tz)}`),
         confidence(e) ? esc(cap(confidence(e))) : "",
+        e.shielded ? esc(shieldNote(x.name)) : "",
         e.false_alarm_at ? `<span style="color:${C.ink};font-weight:700">${esc(cap(markedBy))}</span>` : "",
       ].filter(Boolean),
     })).join("") + moreRow(a.length));

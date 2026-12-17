@@ -238,3 +238,12 @@ test("each alert is stacked in one column for phones: badges, site, what, where 
   expect(html).not.toContain('<td align="right"');
   expect(html).toContain(">Issue</span>");
 });
+
+test("a shielded alert carries the owner's note in the report, text and HTML", () => {
+  const shielded = { ...ev, tier: "digest", score: 0.92, cause: "explicit", found: "screen", shielded: 1 };
+  const plain = { ...ev, tier: "digest", score: 0.7, cause: "explicit", found: "screen" };
+  const d = digestEmail({ ...common, name: "Alex", freq: "daily", start: at, end: at, events: [shielded, plain], issues: [] });
+  const note = "Sunshine Shield automatically blocked all screens and audio during this event, but we still recommend you check in with Alex.";
+  expect(d.text.split(note).length).toBe(2);
+  expect(d.html).toContain(note);
+});
