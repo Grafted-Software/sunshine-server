@@ -2,6 +2,10 @@
 
 All dates are 2026. New entries go at the top.
 
+## CPU cap of 5 seconds per invocation (Dec 18)
+- `wrangler.toml` sets `[limits] cpu_ms = 5000` (the Workers Paid default is 30 s). A runaway loop now fails with error 1102 after 5 s of CPU instead of
+  billing up to 30 s per request, cron run or queue batch. Peak CPU over the last 30 days was 35 ms, so normal traffic is far below the cap.
+
 ## No seam in the Shield, and the old sun icon gone everywhere (Dec 18)
 - The Shield's two halves were drawn as separately clipped shapes, which left a thin line down the middle. The
   generator now paints the whole shield in one colour and lays the other half over it; `site/shield.svg`, the favicon,

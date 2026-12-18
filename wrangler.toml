@@ -21,6 +21,10 @@ routes = [
 [assets]
 directory = "./site"
 
+# Cap CPU per invocation at 5 s (default 30 s) so a runaway loop fails fast instead of billing CPU time. Peak use is well under 0.5 s.
+[limits]
+cpu_ms = 5000
+
 [observability]
 enabled = true
 
