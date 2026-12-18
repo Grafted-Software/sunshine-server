@@ -1,4 +1,4 @@
-// Regenerates src/email-logo.ts from assets/email-logo.png (128×128, made from the app's AppIcon.png with PIL) and
+// Regenerates src/email-logo.ts from assets/email-logo.png (128×128, made from the dark dune app icon with PIL) and
 // assets/email-shield.png (the owner's Shield mark without its sun, 125×150, rendered from assets/email-shield.svg).
 // Base64 in a .ts module so the PNGs ship in both entry points: the Docker image copies only src/, and the Worker bundles imports.
 const b64 = async (name: string) =>

@@ -73,7 +73,7 @@ test("email links and the logo use emailUrl when it is set, and the stop link an
   await sync(t, tok, [ev()]);
   const m = t.sent.at(-1)!;
   const link = m.text.match(/https:\/\/site\.test\/p\/stop\/\S+/)![0];
-  expect(m.html).toContain('src="https://site.test/email/logo.png"');
+  expect(m.html).toContain('src="https://site.test/email/logo.png?v=2"');
   expect(m.text).not.toContain("https://sun.test/");
   // The Worker answers /p/* the same on the website host and the old API hosts, so old emails keep working.
   expect((await t.app.request(link.replace("https://site.test", "https://sun.test"))).status).toBe(200);

@@ -22,7 +22,7 @@ test("every email has an on-brand HTML part: status halo first, logo with the wo
     expect(m.text, k).toBeTruthy();
     expect(m.html, k).toContain("Ann &#38; Bo");
     expect(m.html, k).not.toContain("Ann & Bo");
-    expect(m.html, k).toContain(`src="${base}/email/logo.png" width="28" height="28"`);
+    expect(m.html, k).toContain(`src="${base}/email/logo.png?v=2" width="28" height="28"`);
     expect(m.html, k).toContain(">sunshine</td>");
     // The halo opens the card; the logo comes after it, beside the wordmark.
     expect(m.html.indexOf('width="68" height="68"'), k).toBeGreaterThan(0);

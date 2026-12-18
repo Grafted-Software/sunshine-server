@@ -2,6 +2,15 @@
 
 All dates are 2026. New entries go at the top.
 
+## No seam in the Shield, and the old sun icon gone everywhere (Dec 18)
+- The Shield's two halves were drawn as separately clipped shapes, which left a thin line down the middle. The
+  generator now paints the whole shield in one colour and lays the other half over it; `site/shield.svg`, the favicon,
+  `icon.png`, `apple-touch-icon.png` and the report's shield are redrawn from it.
+- The email footer logo (`assets/email-logo.png`, served at `/email/logo.png`) and the social preview (`site/og.png`)
+  still showed the old sun icon; they now show the dune icon and the dune Shield.
+- Browsers and mail clients keep the old images (the email images are served `immutable`), so every page and email now
+  links them with `?v=2`. Bump the number when an icon changes again.
+
 ## The dune Shield on the website and in reports (Dec 18)
 - The owner picked the "dune" Shield (a sand-amber shield, cream outline, white sun) as Sunshine's icon. The landing
   page's hero shows it (`site/shield.svg`) in place of the app icon; `icon.png`, `apple-touch-icon.png` and the
