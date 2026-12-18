@@ -2,6 +2,12 @@
 
 All dates are 2026. New entries go at the top.
 
+## The dune Shield on the website and in reports (Dec 18)
+- The owner picked the "dune" Shield (a sand-amber shield, cream outline, white sun) as Sunshine's icon. The landing
+  page's hero shows it (`site/shield.svg`) in place of the app icon; `icon.png`, `apple-touch-icon.png` and the
+  favicon are the new icon (the first two in its dark version, the owner's default), and the report's shield (`assets/email-shield.*`, regenerated into `src/email-logo.ts`)
+  is the dune shield without its sun.
+
 ## Shielded alerts say what Shield did (Dec 18)
 - The owner wanted the Shield mark on shielded alerts and a clearer sign the screens were covered on their own until
   the content passed. A shielded alert in the report gets a "Shielded" badge and a green box with the Shield mark
