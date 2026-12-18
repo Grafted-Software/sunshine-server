@@ -5,8 +5,10 @@ All dates are 2026. New entries go at the top.
 ## Shielded alerts say what Shield did (Dec 18)
 - The owner wanted the Shield mark on shielded alerts and a clearer sign the screens were covered on their own until
   the content passed. A shielded alert in the report gets a "Shielded" badge and a green box with the Shield mark
-  (no sun; `/email/shield.png`, from `assets/email-shield.png` via `bun run email-logo`): "Covered automatically",
-  what Shield did (`SHIELD_DID`), then the owner's note. The text version says the same.
+  (no sun; `/email/shield.png`, from `assets/email-shield.png` via `bun run email-logo`): "Covered automatically" and
+  the owner's reworded note, one line (Dec 18): "Sunshine Shield automatically blocked all screens and audio during
+  this event until the content was gone. But we still recommend checking in with [name]." The text version and the
+  Reports list's `note` say the same.
 
 ## Test mode reaches only the user (Dec 17)
 - The owner: "test email to the user only, not in flagged events". A test event's urgent email goes to the user's own
