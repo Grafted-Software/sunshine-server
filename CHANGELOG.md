@@ -5,7 +5,7 @@ All dates are 2026. New entries go at the top.
 ## The Shield in sage, on the website and in reports (Dec 18)
 - The owner moved the Shield mark to the app's sage and amber. The report's shield (`assets/email-shield.*`, regenerated
   into `src/email-logo.ts`) uses it, the landing page's hero shows the Shield (`site/shield.svg`) in place of the app
-  icon, the landing page's buttons are sage (`--sage-btn`, white text), and the favicon is the small Shield.
+  icon, and the favicon is the small Shield (a sage shield with an amber sun).
 
 ## Shielded alerts say what Shield did (Dec 18)
 - The owner wanted the Shield mark on shielded alerts and a clearer sign the screens were covered on their own until
