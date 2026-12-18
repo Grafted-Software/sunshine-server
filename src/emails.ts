@@ -1,4 +1,4 @@
-import { badge, button, C, esc, FONT, guideCard, h1, halo, label, layout, p, row, rows, stackRow, sub, tiles } from "./email-layout";
+import { badge, button, C, esc, FONT, guideCard, h1, halo, label, layout, p, row, rows, shieldUrl, stackRow, sub, tiles } from "./email-layout";
 
 export const fmt = (at: string, tz: string) =>
   new Intl.DateTimeFormat("en-US", {
@@ -113,6 +113,18 @@ type Context = {
 };
 
 /** Under an alert that Sunshine Shield covered (the owner's words, Dec 17). */
+/** What Shield did, said plainly in the report (the owner, Dec 18: a clearer sign the screens were covered on their
+ *  own until the content passed). */
+export const SHIELD_DID = "Sunshine Shield covered every screen and muted the sound automatically, as soon as this was seen, until the content had passed.";
+
+/** Under a shielded alert: the Shield mark, what it did, and the owner's note. */
+const shieldBox = (base: string, name: string) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 2px;width:100%;border-collapse:separate;background:#E8F2EC;border-radius:14px">` +
+  `<tr><td style="padding:12px 0 12px 14px;width:28px;vertical-align:top"><img src="${shieldUrl(base)}" width="28" height="34" alt="" style="display:block;border:0"></td>` +
+  `<td style="padding:11px 14px 12px 12px;font-family:${FONT};font-size:13px;line-height:1.45;color:${C.ink}">` +
+  `<div style="font-weight:700;font-size:14px">Covered automatically</div><div>${esc(SHIELD_DID)}</div>` +
+  `<div style="margin-top:4px;color:${C.muted}">${esc(shieldNote(name))}</div></td></tr></table>`;
+
 export const shieldNote = (name: string) =>
   `Sunshine Shield automatically blocked all screens and audio during this event, but we still recommend you check in with ${name}.`;
 const SUGGESTIVE: Record<string, string> = { swimwear: "swimwear", underwear: "underwear", revealing: "revealing clothing" };
@@ -241,7 +253,7 @@ export const digestEmail = (x: {
     // An older app's alert has no context: its line stays as it was.
     const said = e.cause ? `  ${what(e)}` : "";
     return `  ${fmt(e.at, x.tz)}  ${unlink(where(e))}${said}  ${tierName(e.tier)}${score}${e.false_alarm_at ? ` — ${markedBy}` : ""}` +
-      (e.shielded ? `\n    ${shieldNote(x.name)}` : "");
+      (e.shielded ? `\n    Shielded: ${SHIELD_DID}\n    ${shieldNote(x.name)}` : "");
   };
   const issue = (i: Issue) => (i.at ? `${fmt(i.at, x.tz)}: ${i.text}` : i.text);
   const list = <T>(a: T[], f: (v: T) => string) => [...a.slice(0, MAX_LISTED).map(f), ...(more(a.length) ? [`  ${more(a.length)}`] : [])];
@@ -268,6 +280,7 @@ export const digestEmail = (x: {
     rows(a.slice(0, MAX_LISTED).map((e) => stackRow({
       badges: [
         e.category === "test" ? badge("Test", "test") : e.tier === "urgent" ? badge("Urgent", "coral") : badge("Concerning", "amber"),
+        e.shielded ? badge("Shielded", "sage") : "",
         e.false_alarm_at ? badge("False alarm", "sage") : "",
       ].filter(Boolean),
       title: esc(unlink(e.source)),
@@ -275,7 +288,7 @@ export const digestEmail = (x: {
         e.cause ? esc(cap(what(e))) : "",
         esc(`${channelName(e)} · ${fmt(e.at, x.tz)}`),
         confidence(e) ? esc(cap(confidence(e))) : "",
-        e.shielded ? esc(shieldNote(x.name)) : "",
+        e.shielded ? shieldBox(x.base, x.name) : "",
         e.false_alarm_at ? `<span style="color:${C.ink};font-weight:700">${esc(cap(markedBy))}</span>` : "",
       ].filter(Boolean),
     })).join("") + moreRow(a.length));

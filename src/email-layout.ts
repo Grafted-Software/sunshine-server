@@ -13,6 +13,7 @@ export const FONT = `ui-rounded,'SF Pro Rounded',-apple-system,system-ui,'Segoe 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
 export const logoUrl = (base: string) => `${base}/email/logo.png`;
+export const shieldUrl = (base: string) => `${base}/email/shield.png`;
 
 /** Bulletproof button: the table cell carries the color, so it shows even where the link's padding is ignored. Full width. */
 export const button = (href: string, label: string) =>

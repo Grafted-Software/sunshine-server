@@ -9,7 +9,7 @@ import { bearer, type Env } from "./http";
 import { reportRoutes } from "./digest";
 import { monitoringRoutes } from "./monitoring";
 import { partnerLinks, partnerRoutes } from "./partners";
-import { EMAIL_LOGO_PNG_B64 } from "./email-logo";
+import { EMAIL_LOGO_PNG_B64, EMAIL_SHIELD_PNG_B64 } from "./email-logo";
 import { safariCheck } from "./safari-check";
 import { siteRoutes } from "./site";
 import { modelRoutes } from "./models";
@@ -17,6 +17,7 @@ import { settingsRoutes } from "./settings";
 import { syncRoutes } from "./sync";
 
 const EMAIL_LOGO = Uint8Array.from(atob(EMAIL_LOGO_PNG_B64), (ch) => ch.charCodeAt(0));
+const EMAIL_SHIELD = Uint8Array.from(atob(EMAIL_SHIELD_PNG_B64), (ch) => ch.charCodeAt(0));
 
 export function createApp(deps: Deps) {
   const app = new Hono<Env>();
@@ -50,6 +51,9 @@ export function createApp(deps: Deps) {
   // Public: the logo every HTML email loads (PUBLIC_URL + /email/logo.png). Regenerate with `bun run email-logo`.
   app.get("/email/logo.png", (c) =>
     c.body(EMAIL_LOGO, 200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" }));
+  // The Shield mark beside a shielded alert in the report.
+  app.get("/email/shield.png", (c) =>
+    c.body(EMAIL_SHIELD, 200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" }));
 
   lostSignInRoute(app, deps); // public: the device has no token left
   app.use("/v1/*", bearer(deps));
