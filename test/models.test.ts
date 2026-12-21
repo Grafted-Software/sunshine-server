@@ -57,6 +57,32 @@ describe("models", () => {
     expect((await t.call("GET", "/v1/model?slot=other", undefined, tok)).status).toBe(404);
   });
 
+  test("features=1 asks for the version with features, and a developerOnly entry is for developers", async () => {
+    const entry = (name: string, developerOnly?: boolean): ModelManifest => ({ ...manifest, name, key: name, developerOnly });
+    let manifests: Record<string, ModelManifest> = {
+      stage2: manifest, "stage2-features": entry("WithFeatures", true), "freepik-head": entry("FreepikHead", true),
+    };
+    const t = setup({ models: { ...store, manifests: async () => manifests }, developerEmails: ["alex@example.com"] });
+    const developer = await registered(t);
+    const other = await registered(t, "pat");
+    const asked = async (query: string, tok: string) => {
+      const r = await t.call("GET", `/v1/model?${query}`, undefined, tok);
+      return r.status === 200 ? (await r.json()).name : r.status;
+    };
+    expect(await asked("slot=stage2&features=1", developer)).toBe("WithFeatures");
+    expect(await asked("slot=stage2", developer)).toBe("FreepikNSFW");
+    expect(await asked("slot=freepik-head", developer)).toBe("FreepikHead");
+    // Everyone else keeps the model they have, and the head's slot is empty for them.
+    expect(await asked("slot=stage2&features=1", other)).toBe("FreepikNSFW");
+    expect(await asked("slot=freepik-head", other)).toBe(404);
+    // Without the flag it's for everyone who can run it; a slot with no such version answers with its own.
+    manifests = { ...manifests, "stage2-features": entry("WithFeatures") };
+    expect(await asked("slot=stage2&features=1", other)).toBe("WithFeatures");
+    manifests = { stage2: manifest };
+    expect(await asked("slot=stage2&features=1", developer)).toBe("FreepikNSFW");
+    expect(await asked("slot=other&features=1", developer)).toBe(404);
+  });
+
   test("streams every slot's bundle with its own size and tag", async () => {
     const t = setup({ models: store });
     const tok = await registered(t);
