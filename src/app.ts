@@ -1,7 +1,8 @@
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { accountRoutes, lostSignInRoute } from "./account";
 import { alertRoutes } from "./alerts";
+import { CAPTURE_MAX_BODY, CAPTURE_PATH, captureRoutes } from "./captures";
 import { localAuth } from "./auth-local";
 import { workosAuth } from "./auth-workos";
 import type { Deps } from "./deps";
@@ -22,7 +23,11 @@ const EMAIL_SHIELD = Uint8Array.from(atob(EMAIL_SHIELD_PNG_B64), (ch) => ch.char
 export function createApp(deps: Deps) {
   const app = new Hono<Env>();
 
-  app.use(bodyLimit({ maxSize: 1024 * 1024, onError: (c) => c.json({ error: "too_large" }, 413) }));
+  const tooLarge = { onError: (c: Context) => c.json({ error: "too_large" }, 413) };
+  const small = bodyLimit({ maxSize: 1024 * 1024, ...tooLarge });
+  // A developer's flagged capture (`captures.ts`) is a JPEG: the one route allowed a bigger body.
+  const capture = bodyLimit({ maxSize: CAPTURE_MAX_BODY, ...tooLarge });
+  app.use((c, next) => (c.req.path === CAPTURE_PATH ? capture : small)(c, next));
 
   app.use(async (c, next) => {
     c.set("clientIp", deps.clientIp(c));
@@ -65,6 +70,7 @@ export function createApp(deps: Deps) {
   monitoringRoutes(app, deps);
   reportRoutes(app, deps);
   alertRoutes(app, deps);
+  captureRoutes(app, deps);
 
   return app;
 }

@@ -28,6 +28,8 @@ type Env = {
   DEVELOPER_EMAILS?: string;
   /** R2 bucket `soulair-models` (wrangler.toml): models/manifest.json and the bundles it names. */
   MODELS?: R2BucketLike;
+  /** R2 bucket `sunshine-dev-captures` (wrangler.toml): developers' uploaded flagged captures (`captures.ts`). */
+  DEV_CAPTURES?: R2PutBucket;
   /** Queue `soulair-digests` (wrangler.toml). Absent: the scheduler sends up to schedulerBudget.digests per run itself. */
   DIGEST_QUEUE?: QueueBinding;
   /** The website's Donate destination (wrangler.toml `[vars]`); empty until the payment link exists. */
@@ -46,6 +48,8 @@ const cfQueue = (q: QueueBinding) => ({
       await q.sendBatch(userIds.slice(i, i + 100).map((userId) => ({ body: { userId } })));
   },
 });
+
+type R2PutBucket = { put(key: string, value: Uint8Array, options: { httpMetadata: { contentType: string } }): Promise<unknown> };
 
 const log = (line: Record<string, unknown>) => console.log(JSON.stringify(line));
 
@@ -74,6 +78,9 @@ const deps = (env: Env): Deps => ({
   donateUrl: env.DONATE_URL || undefined,
   clientIp: (c) => c.req.header("cf-connecting-ip") ?? "unknown",
   developerEmails: hostList(env.DEVELOPER_EMAILS),
+  captures: env.DEV_CAPTURES
+    ? { put: async (key, data, contentType) => { await env.DEV_CAPTURES!.put(key, data, { httpMetadata: { contentType } }); } }
+    : undefined,
   log,
 });
 

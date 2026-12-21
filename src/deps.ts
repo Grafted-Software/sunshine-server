@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import type { Db } from "./db";
 import type { Mail } from "./mail";
+import type { CaptureStore } from "./captures";
 import type { ModelStore } from "./models";
 
 export type Limiter = { limit(key: string): Promise<boolean> };
@@ -54,5 +55,7 @@ export type Deps = {
   donateUrl?: string;
   /** Lowercased emails of the accounts that see Settings → Developer in the app (`DEVELOPER_EMAILS`, comma-separated). */
   developerEmails?: string[];
+  /** Settings → Developer → Upload flagged captures (`POST /v1/dev/captures`). Absent: the route answers 404. */
+  captures?: CaptureStore;
   log: (line: Record<string, unknown>) => void;
 };

@@ -2,6 +2,13 @@
 
 All dates are 2026. New entries go at the top.
 
+## Developer accounts can upload flagged captures (Dec 21)
+- `POST /v1/dev/captures` (`src/captures.ts`) takes a JPEG and its scores from an app with Settings → Developer →
+  Upload flagged captures on (off by default), so a false alarm can be looked at even when the owner missed the
+  notification. Only accounts in `DEVELOPER_EMAILS`; every other account gets a 403, so its screenshots still never
+  leave the device. Stored in the private R2 bucket `sunshine-dev-captures` (binding `DEV_CAPTURES`, 14-day lifecycle),
+  or `DEV_CAPTURE_DIR` on Docker. The route takes bodies up to about 2 MB; the rest of the API keeps its 1 MB limit.
+
 ## CPU cap of 5 seconds per invocation (Dec 18)
 - `wrangler.toml` sets `[limits] cpu_ms = 5000` (the Workers Paid default is 30 s). A runaway loop now fails with error 1102 after 5 s of CPU instead of
   billing up to 30 s per request, cron run or queue batch. Peak CPU over the last 30 days was 35 ms, so normal traffic is far below the cap.
