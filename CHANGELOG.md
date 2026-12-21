@@ -2,6 +2,14 @@
 
 All dates are 2026. New entries go at the top.
 
+## Models offered to developer accounts first, and the head's slots (Dec 21)
+- A manifest entry with `"developerOnly": true` is offered only to the accounts in `DEVELOPER_EMAILS`; everyone else gets
+  a 404 for that slot, as if it weren't there. Removing the field offers it to everyone.
+- `GET /v1/model?slot=<slot>&features=1` answers with `<slot>-features` when this account is offered one, else with the
+  slot's own model. The apps ask for Freepik this way: its other version also outputs the features the head reads
+  (slot `freepik-head`). Clients that don't send it get what they always did.
+- README: the tuning's `stage2.headVeto`, `headMedium`, `headHigh` and their `safari.` twins, off by default.
+
 ## Developer accounts can upload flagged captures (Dec 21)
 - `POST /v1/dev/captures` (`src/captures.ts`) takes a JPEG and its scores from an app with Settings → Developer →
   Upload flagged captures on (off by default), so a false alarm can be looked at even when the owner missed the

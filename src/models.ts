@@ -1,9 +1,15 @@
 import type { Hono } from "hono";
 import type { Deps } from "./deps";
 import type { Env } from "./http";
+import { getUser, isDeveloper } from "./users";
 
-/** One downloadable model: the app fetches `key` and checks `sha256` before it trusts the file. */
-export type ModelManifest = { name: string; version: string; key: string; sha256: string; bytes: number };
+/**
+ * One downloadable model: the app fetches `key` and checks `sha256` before it trusts the file. `developerOnly`: offered
+ * to the accounts in `DEVELOPER_EMAILS` alone (a model on trial); drop it from the manifest to offer it to everyone.
+ */
+export type ModelManifest = {
+  name: string; version: string; key: string; sha256: string; bytes: number; developerOnly?: boolean;
+};
 
 /**
  * The manifest's slots: `stage2` (Freepik, what the app asked for first) and `mobilenet`
@@ -63,13 +69,22 @@ const hex = (buffer: ArrayBuffer) => [...new Uint8Array(buffer)].map((b) => b.to
 
 /**
  * Behind the device token, like every /v1 route:
- * GET /v1/model?slot= describes a slot's current model (`stage2` when no slot is given),
+ * GET /v1/model?slot= describes a slot's current model (`stage2` when no slot is given); with `features=1`, from a
+ *   client that can run it, `<slot>-features` when the manifest offers this account one, else the slot's own,
  * GET /v1/model/:key streams any bundle the manifest names.
  */
 export function modelRoutes(app: Hono<Env>, deps: Deps) {
   app.get("/v1/model", async (c) => {
     const slot = c.req.query("slot") ?? "stage2";
-    const m = (await deps.models?.manifests())?.[slot];
+    const manifests = (await deps.models?.manifests()) ?? {};
+    let developer: boolean | undefined;
+    const offered = async (name: string) => {
+      const entry = manifests[name];
+      if (!entry?.developerOnly) return entry;
+      developer ??= isDeveloper(await getUser(deps, c.get("device").user_id), deps);
+      return developer ? entry : undefined;
+    };
+    const m = (c.req.query("features") === "1" ? await offered(`${slot}-features`) : undefined) ?? (await offered(slot));
     if (!m) return c.json({ error: "no_model" }, 404);
     return c.json({ name: m.name, version: m.version, url: `${deps.publicUrl}/v1/model/${m.key}`, sha256: m.sha256, bytes: m.bytes });
   });
