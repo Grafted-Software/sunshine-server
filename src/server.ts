@@ -66,6 +66,10 @@ const deps: Deps = {
   offCheck: async (offId, delaySeconds) => {
     setTimeout(() => checkOff(deps, offId).catch((e) => log({ off_check: "error", error: e instanceof Error ? e.name : "unknown" })), delaySeconds * 1000);
   },
+  // DEV_CAPTURE_DIR: where a developer account's uploaded flagged captures go (`captures.ts`). Unset = not stored.
+  captures: env.DEV_CAPTURE_DIR
+    ? { put: async (key, data) => { await Bun.write(`${env.DEV_CAPTURE_DIR}/${key}`, data); } }
+    : undefined,
   developerEmails: (env.DEVELOPER_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean),
   log,
 };
