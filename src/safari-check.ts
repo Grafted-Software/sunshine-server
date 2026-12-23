@@ -3,10 +3,16 @@ import type { Deps } from "./deps";
 import type { Env } from "./http";
 
 /**
- * Public Safari setup page: GET /safari-check (no auth, no JS, no external resources).
- * The app opens it in Safari during onboarding. Loading it in a regular tab is
- * the regular-tab half of the setup proof (the extension pings from any page);
- * it tells the user to open a Private tab (or on a Mac, `?on=mac`, a private window) next. It never talks to the app.
+ * Public Safari setup page: GET /safari-check (no auth, no JS, no external resources). The app opens it in Safari
+ * during onboarding, and it never talks to the app or the server.
+ *
+ * `?v=2` (the apps from Dec 23) says whether Safari is monitored. Sunshine's Safari extension answers on the page: its
+ * content script sets `data-sunshine` on `<html>`, "on", or "private-off" while Allow in Private Browsing is off, and
+ * the styles show the line for it. It answers only on the server the device is signed in to. After 8 s without an
+ * answer the page says that Sunshine can't see it.
+ *
+ * Without it, the older apps' page: they also need a page in a Private tab (on a Mac, `?on=mac`, a private window), and
+ * this one says to open that next.
  */
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
@@ -40,17 +46,56 @@ const STEPS = {
 };
 const LEAD = { ios: "Open a private tab next", mac: "Open a private window next" };
 
+// Every state is stacked in one place and one is visible, so nothing moves when the answer comes.
+const ANSWER_CSS = `
+.states{display:grid}
+.states>*{grid-area:1/1;visibility:hidden}
+.icons>*{justify-self:center;width:64px;height:64px}
+.wait{color:var(--amber)}
+.on{color:var(--sage)}
+.missing,.private-off{color:var(--amber)}
+.card .states>*{display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--ink);text-align:center}
+.card p{margin:0;color:var(--muted)}
+.back{visibility:hidden;display:block;padding:15px;border-radius:999px;background:var(--amber);color:#1C1A17;font-weight:700;text-align:center;text-decoration:none}
+html:not([data-sunshine]) .wait{visibility:visible;animation:hide 0s 8s forwards}
+html:not([data-sunshine]) :is(.missing,.back){animation:show 0s 8s forwards}
+html[data-sunshine="on"] :is(.on,.back),html[data-sunshine="private-off"] :is(.private-off,.back){visibility:visible}
+@keyframes hide{to{visibility:hidden}}
+@keyframes show{to{visibility:visible}}`;
+
+const CHECK =
+  `<svg class="on" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="currentColor"/>` +
+  `<path d="M20 33l8.5 8.5L45 25" stroke="var(--card)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const ANSWERS = [
+  ["wait", "Checking Safari…", ""],
+  ["on", "Safari is monitored", ""],
+  ["private-off", "Almost there", "Allow in Private Browsing is still off."],
+  ["missing", "Sunshine can’t see this page", "Check the three steps in Sunshine again."],
+];
+
 export function safariCheck(app: Hono<Env>, _deps: Deps) {
-  const page = (on: "ios" | "mac") =>
+  const page = (body: string, css = "") =>
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">` +
-    `<title>Safari setup</title><style>${CSS}</style><body>${SUN}<main class="card"><h1>Safari setup</h1>` +
-    `<p class="lead">${LEAD[on]}</p>` +
-    `<ol>${STEPS[on].map((s) => `<li>${s}</li>`).join("")}</ol>` +
-    `</main><p class="brand">sunshine</p>`;
-  const html = { ios: page("ios"), mac: page("mac") };
+    `<title>Safari setup</title><style>${CSS}${css}</style><body>${body}<p class="brand">sunshine</p>`;
+  const steps = (on: "ios" | "mac") =>
+    page(
+      `${SUN}<main class="card"><h1>Safari setup</h1><p class="lead">${LEAD[on]}</p>` +
+        `<ol>${STEPS[on].map((s) => `<li>${s}</li>`).join("")}</ol></main>`,
+    );
+  const sun = (state: string) => SUN.replace(`class="sun"`, `class="${state}"`);
+  const answer = page(
+    `<div class="states icons">${sun("wait")}${CHECK}${sun("private-off")}${sun("missing")}</div>` +
+      `<main class="card"><div class="states" role="status">` +
+      ANSWERS.map(([state, title, line]) => `<div class="${state}"><h1>${title}</h1>${line && `<p>${line}</p>`}</div>`).join("") +
+      `</div><a class="back" href="sunshine://safari-check">Return to Sunshine</a></main>`,
+    ANSWER_CSS,
+  );
+  const older = { ios: steps("ios"), mac: steps("mac") };
   app.get("/safari-check", (c) => {
     c.header("Cache-Control", "no-store");
     c.header("Content-Security-Policy", CSP);
-    return c.html(html[c.req.query("on") === "mac" ? "mac" : "ios"]);
+    if (c.req.query("v") === "2") return c.html(answer);
+    return c.html(older[c.req.query("on") === "mac" ? "mac" : "ios"]);
   });
 }

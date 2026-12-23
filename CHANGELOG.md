@@ -2,6 +2,14 @@
 
 All dates are 2026. New entries go at the top.
 
+## The Safari setup page says whether Safari is monitored (Dec 23)
+- `GET /safari-check?v=2` shows what Sunshine's Safari extension answers on it: "Safari is monitored", or that Allow in
+  Private Browsing is still off, or, after 8 seconds without an answer, that Sunshine can't see the page. A button goes
+  back to the app. The page is still static, without a script: the extension's content script sets `data-sunshine` on
+  `<html>` and the styles do the rest. It never says anything to the server.
+- The apps from Dec 23 on open it, on iPhone and Mac. The older ones still get the page that says to open a Private tab
+  next, which they need for their own proof. A self-hosted server has to be updated for the new page to show.
+
 ## Models offered to developer accounts first, and the head's slots (Dec 21)
 - A manifest entry with `"developerOnly": true` is offered only to the accounts in `DEVELOPER_EMAILS`; everyone else gets
   a 404 for that slot, as if it weren't there. Removing the field offers it to everyone.
