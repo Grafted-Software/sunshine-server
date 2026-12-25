@@ -3,14 +3,14 @@ import type { Deps } from "./deps";
 import { isDue, sendDigest } from "./digest";
 import { checkOff, dueOffChecks } from "./offs";
 import { MAX_EMAIL_ATTEMPTS, sendUrgent } from "./urgent";
-import type { UserRow } from "./users";
+import { NOT_HELD, type UserRow } from "./users";
 import { addMinutes, iso } from "./util";
 
 export const STALE_MINUTES = 30;
 
 type DigestUser = UserRow & { last_end: string | null };
 const WITH_PARTNER = `SELECT u.*, (SELECT MAX(period_end) FROM reports r WHERE r.user_id = u.id) AS last_end FROM users u
-     WHERE EXISTS (SELECT 1 FROM partners p WHERE p.user_id = u.id AND p.status = 'active')`;
+     WHERE EXISTS (SELECT 1 FROM partners p WHERE p.user_id = u.id AND p.status = 'active') AND ${NOT_HELD}`;
 
 /** A random v4-style UUID in SQL, same shape as `newId()`, for rows inserted by INSERT ... SELECT. */
 const SQL_UUID = `lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-' ||

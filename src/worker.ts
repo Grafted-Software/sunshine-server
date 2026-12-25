@@ -77,6 +77,7 @@ const deps = (env: Env): Deps => ({
   models: env.MODELS ? r2Models(env.MODELS) : undefined,
   donateUrl: env.DONATE_URL || undefined,
   clientIp: (c) => c.req.header("cf-connecting-ip") ?? "unknown",
+  country: (c) => c.req.header("cf-ipcountry"),
   developerEmails: hostList(env.DEVELOPER_EMAILS),
   captures: env.DEV_CAPTURES
     ? { put: async (key, data, contentType) => { await env.DEV_CAPTURES!.put(key, data, { httpMetadata: { contentType } }); } }

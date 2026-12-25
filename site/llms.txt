@@ -12,6 +12,7 @@ Key facts:
 - Partners: get an invitation they confirm first, an urgent email for explicit content, notices for milder content, a daily or weekly summary, and a note when protection is turned off. They need only an email address. They never see screenshots.
 - What the server receives: the time, the kind of content, how sure the match was, and the website or app name. No pictures, page text or full web addresses.
 - Open source: Apache 2.0. Apps: https://github.com/Grafted-Software/sunshine-app. Server: https://github.com/Grafted-Software/sunshine-server. The server can be self-hosted with Docker.
+- Ages: 13 and up. For ages 13 to 17 a parent or guardian confirms first. Adults only in the EU, the EEA and the UK for now.
 - Contact: team@freesunshine.app
 
 ## Pages
@@ -19,6 +20,7 @@ Key facts:
 - [Home](https://freesunshine.app/): what Sunshine is, how it works, what partners see, downloads for each device
 - [Pricing](https://freesunshine.app/pricing): every cost is $0, with questions about cost
 - [Privacy policy](https://freesunshine.app/privacy): what stays on the device, what is sent, who processes it, how long it is kept
+- [Terms of use](https://freesunshine.app/terms): who can use Sunshine, parents and guardians, what it can't promise
 - [Support](https://freesunshine.app/support): setup on iPhone, iPad, Mac, Windows and Android, partners, deleting an account
 - [Self-host](https://freesunshine.app/self-host): run your own Sunshine server with Docker
 

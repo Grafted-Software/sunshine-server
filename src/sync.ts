@@ -41,6 +41,8 @@ export function syncRoutes(app: Hono<Env>, deps: Deps) {
       const user = await getUser(deps, d.user_id);
       // No heartbeat (the Safari extension) means no device or gap changes at all.
       if (b.heartbeat) await recordHeartbeat(deps, d.id, b.heartbeat.sharing, clamp(b.heartbeat.at, now));
+      // Nothing about a teen is kept until a parent or guardian confirms, so their events stop here.
+      if (user.held) return c.json({ settings: toSettings(user, now, deps) });
       if (b.safari_seen_at)
         await deps.db.run("UPDATE users SET safari_seen_at = ? WHERE id = ? AND (safari_seen_at IS NULL OR safari_seen_at < ?)", [
           clamp(b.safari_seen_at, now), d.user_id, clamp(b.safari_seen_at, now),

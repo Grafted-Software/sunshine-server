@@ -23,8 +23,19 @@ export type UserRow = {
   safari_enabled_at: string | null;
   blocked_apps: number;
   apps_blocking: number;
+  /** Migration 0012. Null: an account from before the age question, treated as an adult. */
+  age_group: "adult" | "teen" | "teen_region" | null;
+  /** From `getUser`: 1 when nothing may be reported for this account (`NOT_HELD`). */
+  held?: number;
   created_at: string;
 };
+
+/**
+ * SQL, true when `u` (a users row) may have reports: an adult, or a teen while a parent or guardian is a confirmed
+ * partner. While it's false, events are dropped on arrival and no partner is emailed.
+ */
+export const NOT_HELD = `(u.age_group IS NULL OR u.age_group = 'adult' OR (u.age_group = 'teen' AND EXISTS (
+  SELECT 1 FROM partners g WHERE g.user_id = u.id AND g.status = 'active' AND g.guardian_at IS NOT NULL)))`;
 
 export type Settings = {
   name: string;
@@ -35,12 +46,16 @@ export type Settings = {
   test_until: string | null;
   /** Present (true) only for an account in `DEVELOPER_EMAILS`: the app shows Settings → Developer to it. */
   developer?: true;
+  /** Present once the age question is answered. */
+  age?: "adult" | "teen";
+  /** Present while a teen's reports are held: `needed` until a parent or guardian confirms, `region` where teens can't use Sunshine yet. */
+  guardian?: "needed" | "region";
 };
 
 export type Change = { at: string; text: string };
 
 export const getUser = async (deps: Deps, id: string) =>
-  (await deps.db.first<UserRow>("SELECT * FROM users WHERE id = ?", [id]))!;
+  (await deps.db.first<UserRow>(`SELECT u.*, NOT ${NOT_HELD} AS held FROM users u WHERE u.id = ?`, [id]))!;
 
 export const toSettings = (u: UserRow, now: Date, deps?: Pick<Deps, "developerEmails">): Settings => ({
   name: u.name,
@@ -50,6 +65,8 @@ export const toSettings = (u: UserRow, now: Date, deps?: Pick<Deps, "developerEm
   thresholds: { digest: u.threshold_digest, urgent: u.threshold_urgent },
   test_until: u.test_until && u.test_until > iso(now) ? u.test_until : null,
   ...(isDeveloper(u, deps) ? { developer: true as const } : {}),
+  ...(u.age_group ? { age: u.age_group === "adult" ? "adult" as const : "teen" as const } : {}),
+  ...(u.held ? { guardian: u.age_group === "teen_region" ? "region" as const : "needed" as const } : {}),
 });
 
 /**
