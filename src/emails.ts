@@ -70,6 +70,25 @@ export const confirmEmail = (name: string, confirmUrl: string, base: string) => 
   };
 };
 
+/** A teen's first invite: only a parent or guardian can say yes to it. */
+export const guardianEmail = (name: string, confirmUrl: string, base: string) => {
+  const subject = `${name} needs a parent or guardian to say yes to Sunshine`;
+  const n = esc(name);
+  const lead = " is under 18 and wants to use Sunshine, a free accountability app. A parent or guardian needs to agree first and receive the reports: a regular summary, plus an email right away if something serious is flagged.";
+  const rest = "If you aren't their parent or guardian, or you don't want this, ignore this email. Nothing is reported until you confirm.";
+  return {
+    subject,
+    text: [`${name}${lead}`, "", `Read more and confirm here: ${confirmUrl}`, "", rest].join("\n"),
+    html: layout({
+      base, title: subject, preheader: `Confirm that you're ${name}'s parent or guardian.`,
+      body: halo("amber", "&#9728;&#65038;") + h1(`${n} needs a parent or guardian to say yes`) +
+        p(`${n}${lead}`, C.ink, "margin:10px 0 4px;text-align:center") +
+        button(confirmUrl, "Read and confirm") +
+        p(rest, C.muted, "margin:14px 0 0;font-size:14px;text-align:center"),
+    }),
+  };
+};
+
 const notice = (base: string, subject: string, lead: string, rest: string) => ({
   subject,
   text: `${lead}\n${rest}`,

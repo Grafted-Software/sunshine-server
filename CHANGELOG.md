@@ -2,6 +2,17 @@
 
 All dates are 2026. New entries go at the top.
 
+## Ages 13 to 17, and a terms page (Dec 24)
+- Sunshine asks for an age group. `GET /v1/age-rules` (public) says the minimum age and whether teens can join from the
+  caller's country (`cf-ipcountry`; not in the EU, EEA or UK). `PUT /v1/age {group: adult|teen}` stores the answer
+  (migration `0012_age.sql`). Accounts from before the question have none and work as they did.
+- A teen's reports are held until a parent or guardian confirms as a partner, on a page with a box to tick. While held,
+  events are dropped on arrival and no partner is emailed (`NOT_HELD` in `users.ts`). The settings say so:
+  `age`, and `guardian: needed|region`. If the parent stops or is removed, everything is held again.
+- A teen can't change to an adult through the API. At 18 they write to support, who changes `users.age_group`.
+- The reports themselves are the same as an adult's.
+- `/terms` is new, and the privacy policy covers teens.
+
 ## The Safari setup page says whether Safari is monitored (Dec 23)
 - `GET /safari-check?v=2` shows what Sunshine's Safari extension answers on it: "Safari is monitored", or that Allow in
   Private Browsing is still off, or, after 8 seconds without an answer, that Sunshine can't see the page. A button goes

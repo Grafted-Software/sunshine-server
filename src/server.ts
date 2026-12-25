@@ -62,6 +62,7 @@ const deps: Deps = {
       : env.TRUST_PROXY === "1"
         ? (c.req.header("x-forwarded-for")?.split(",").pop()?.trim() || "unknown")
         : (getConnInfo(c).remote.address ?? "unknown"),
+  country: (c) => (env.TRUST_PROXY === "cloudflare" ? c.req.header("cf-ipcountry") : undefined),
   // Lost on a restart; the scheduler's backstop sends it within 15 minutes then.
   offCheck: async (offId, delaySeconds) => {
     setTimeout(() => checkOff(deps, offId).catch((e) => log({ off_check: "error", error: e instanceof Error ? e.name : "unknown" })), delaySeconds * 1000);

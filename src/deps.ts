@@ -12,6 +12,8 @@ export type Deps = {
   now: () => Date;
   /** Client address for rate limiting. Each entry point decides which headers to trust. */
   clientIp: (c: Context) => string;
+  /** Two-letter country of the request, when the entry point can tell (Cloudflare). Decides whether teens can join (age.ts). */
+  country?: (c: Context) => string | undefined;
   mode: "managed" | "self";
   /** Public base URL, no trailing slash. Used in partner email links. */
   publicUrl: string;

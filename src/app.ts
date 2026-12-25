@@ -1,6 +1,7 @@
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { accountRoutes, lostSignInRoute } from "./account";
+import { ageRoutes, ageRulesRoute } from "./age";
 import { alertRoutes } from "./alerts";
 import { CAPTURE_MAX_BODY, CAPTURE_PATH, captureRoutes } from "./captures";
 import { localAuth } from "./auth-local";
@@ -61,8 +62,10 @@ export function createApp(deps: Deps) {
     c.body(EMAIL_SHIELD, 200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" }));
 
   lostSignInRoute(app, deps); // public: the device has no token left
+  ageRulesRoute(app, deps); // public: asked before sign-in
   app.use("/v1/*", bearer(deps));
   accountRoutes(app, deps);
+  ageRoutes(app, deps);
   partnerRoutes(app, deps);
   settingsRoutes(app, deps);
   modelRoutes(app, deps);
